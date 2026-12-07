@@ -1,0 +1,13 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Subwoofer crossover",
+    "de": "Subwoofer-Frequenzweiche",
+    "cs": "Dělicí filtr subwooferu"
+  },
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "uiComponent": "toggle",
+  "icon": "/assets/tone.svg"
+}

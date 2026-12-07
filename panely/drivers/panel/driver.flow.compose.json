@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "id": "panel_wake",
+      "title": { "en": "Probudit obrazovku" },
+      "hint": { "en": "Rozsvítí obrazovku panelu, jako by se jí někdo dotkl. Hodí se třeba při pohybu nebo otevření dveří. Panel zase sám zhasne podle nastavení openHASP." }
+    },
+    {
+      "id": "panel_sleep",
+      "title": { "en": "Uspat obrazovku" },
+      "hint": { "en": "Hned ztlumí a zhasne obrazovku panelu. Dotykem se zase probudí." }
+    }
+  ]
+}

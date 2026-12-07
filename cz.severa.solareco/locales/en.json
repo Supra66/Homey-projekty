@@ -1,0 +1,28 @@
+{
+  "pair": {
+    "title": "Connect regulator",
+    "intro": "Enter the IP address of the SolarEco regulator's Wi-Fi module. Data is read locally on your network from port 8899, without any cloud.",
+    "host": "IP address",
+    "port": "Port",
+    "connect": "Connect",
+    "discover": "Search network",
+    "discovering": "Searching for Wi-Fi modules…",
+    "discover_none": "No module answered. Enter the IP address manually (you can find it in your router).",
+    "discover_found": "Modules found (tap to select):",
+    "connecting": "Connecting and waiting for data from the regulator…",
+    "connected": "Connection works.",
+    "today": "today",
+    "error_no_host": "Enter the IP address of the Wi-Fi module.",
+    "error_connect": "Could not read data from __endpoint__ (__error__). Check the IP address and port. The regulator only sends data while producing, it is usually off at night.",
+    "device_name": "Solar water heating"
+  },
+  "device": {
+    "no_host": "The Wi-Fi module IP address is not set.",
+    "unreachable": "The Wi-Fi module at __endpoint__ does not respond.",
+    "state_connected": "Connected",
+    "state_error": "Error"
+  },
+  "settings": {
+    "invalid_host": "Invalid IP address."
+  }
+}

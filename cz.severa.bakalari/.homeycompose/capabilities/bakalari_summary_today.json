@@ -1,0 +1,10 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Summary today"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/lessons_today.svg"
+}

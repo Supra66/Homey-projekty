@@ -1,0 +1,562 @@
+[
+ {
+  "ratingKey": "304228",
+  "section": "6",
+  "type": "episode",
+  "title": "Školní vzpomínky!",
+  "summary": "Clemont se vrací do školních let a setká se s několika starými přáteli – lidmi i pokémony!"
+ },
+ {
+  "ratingKey": "304229",
+  "section": "6",
+  "type": "episode",
+  "title": "Bonnie jde do obrany!",
+  "summary": "Zatímco naši hrdinové pokračují ke stadionu v Coumarine, Bonnie si najde nové přátele – a ti jsou silou, se kterou je třeba počítat!"
+ },
+ {
+  "ratingKey": "304231",
+  "section": "6",
+  "type": "episode",
+  "title": "Cesty k partnerskému představení!",
+  "summary": "Po hádce mezi Panchamem a Chespinem potká Serena Nini, další performerku. Obě dívky se rozhodnou společně trénovat. Když to přeruší Tým Raketa, aby pokémony ukradl, musí Serena a Nini spojit síly a zachránit je."
+ },
+ {
+  "ratingKey": "304232",
+  "section": "6",
+  "type": "episode",
+  "title": "Domov hluboko pod hladinou moře!",
+  "summary": "Před Ashovým soubojem na stadionu v Cyllage se naši hrdinové při návštěvě pobřeží Muraille vydávají na vodní dobrodružství plné podmořských pokémonů!"
+ },
+ {
+  "ratingKey": "304233",
+  "section": "6",
+  "type": "episode",
+  "title": "Když se světlo střetne s temnotou!",
+  "summary": "Poté co Ash udělá chybu, ocitne se jeho Hawlucha ve vystoupení svého života!"
+ },
+ {
+  "ratingKey": "304234",
+  "section": "6",
+  "type": "episode",
+  "title": "Neviditelná výzva!",
+  "summary": "Ash a jeho přátelé se znovu setkají se Sanpeiem a jeho nově vyvinutým Greninjou. Rozhodnou se mu pomoci dopravit svitek k jeho mistrovi na vrcholu hory, ale do cesty se jim postaví tajemný nindža a jeho Barbaracle."
+ },
+ {
+  "ratingKey": "304235",
+  "section": "6",
+  "type": "episode",
+  "title": "Honem domů!",
+  "summary": "Návštěva ranče Skiddů přinese našim hrdinům nečekané výzvy!"
+ },
+ {
+  "ratingKey": "304236",
+  "section": "6",
+  "type": "episode",
+  "title": "Setkání s velkým tvůrcem!",
+  "summary": "Celý svět je v nebezpečí a nepravděpodobná skupina dávných nepřátel musí spojit síly, aby ho zachránila!"
+ },
+ {
+  "ratingKey": "304238",
+  "section": "6",
+  "type": "episode",
+  "title": "Jedna pro Goomyho!",
+  "summary": "Nejnovější člen pokémoní rodiny našich hrdinů je v potížích, ale na pomoc mu přispěchá ten nejmenší z nich!"
+ },
+ {
+  "ratingKey": "304239",
+  "section": "6",
+  "type": "episode",
+  "title": "Rozmrazení ledové paniky!",
+  "summary": "Naši hrdinové dorazili do Coumarine a okamžitě čelí krizi s mrazivými následky!"
+ },
+ {
+  "ratingKey": "304240",
+  "section": "6",
+  "type": "episode",
+  "title": "Zelený domov travních typů!",
+  "summary": "Nadešel čas na Ashův souboj na stadionu v Coumarine a s ním i příležitost se učit a růst!"
+ },
+ {
+  "ratingKey": "304241",
+  "section": "6",
+  "type": "episode",
+  "title": "Pod slibovým stromem!",
+  "summary": "Tradice Coumarine je v ohrožení a naši hrdinové musí odvrátit velkou krizi!"
+ },
+ {
+  "ratingKey": "304243",
+  "section": "6",
+  "type": "episode",
+  "title": "Oáza naděje!",
+  "summary": "V Lumiosských pustinách řádí tyran a mnoho bezbranných pokémonů závisí na našich hrdinech, že jim vrátí svobodu!"
+ },
+ {
+  "ratingKey": "304244",
+  "section": "6",
+  "type": "episode",
+  "title": "Budoucnost přichází už teď díky odhodlání!",
+  "summary": "Když je obležena kaloská elektrárna, visí bezpečnost Lumiose a mnoha pokémonů na vlásku!"
+ },
+ {
+  "ratingKey": "304245",
+  "section": "6",
+  "type": "episode",
+  "title": "Na křižovatce, kde se cesty rozcházejí!",
+  "summary": "Konflikt upřímných citů ohrožuje budoucnost dlouholetého partnerství!"
+ },
+ {
+  "ratingKey": "304246",
+  "section": "6",
+  "type": "episode",
+  "title": "Zápas plný elegance a úsměvů!",
+  "summary": "Náhodné setkání s tajemnou pokémoní performerkou přinese Sereně a jejím pokémonům k nezaplacení cenné rady a podporu!"
+ },
+ {
+  "ratingKey": "304247",
+  "section": "6",
+  "type": "episode",
+  "title": "Dobří přátelé, skvělý trénink!",
+  "summary": "Nečekané shledání se starým přítelem dá Ashovi dokonalou příležitost k tréninku – a ještě víc překvapení!"
+ },
+ {
+  "ratingKey": "304248",
+  "section": "6",
+  "type": "episode",
+  "title": "Střet s temnotou!",
+  "summary": "Ash je konečně v Lumiose na souboji na stadionu s Clemontem, ale vše ohrožuje velká krize!"
+ },
+ {
+  "ratingKey": "304249",
+  "section": "6",
+  "type": "episode",
+  "title": "Přichází chvíle Lumiosské pravdy!",
+  "summary": "Dlouho očekávaný souboj na stadionu mezi Ashem a vedoucím stadionu Clemontem je v plném proudu a spousta intenzivního tréninku se teď prověřuje!"
+ },
+ {
+  "ratingKey": "304250",
+  "section": "6",
+  "type": "episode",
+  "title": "Garchompovo mega pouto!",
+  "summary": "Když naši hrdinové při odjezdu z Lumiose navštíví profesora Sycamora, čeká je překvapení mega rozměrů!"
+ },
+ {
+  "ratingKey": "304251",
+  "section": "6",
+  "type": "episode",
+  "title": "Obrana domova!",
+  "summary": "Goodřiny milované mokřady jsou v bezprostředním nebezpečí a naši hrdinové musí kvůli mnoha pokémonům, kteří tam žijí, za každou cenu zvítězit!"
+ },
+ {
+  "ratingKey": "304252",
+  "section": "6",
+  "type": "episode",
+  "title": "Tam, za tou duhou!",
+  "summary": "Tým Raketa podvodem přiměje Florges ke spojenectví a pak ji zradí, když se pokusí vysát všechnu pramenitou vodu z mokřadů."
+ },
+ {
+  "ratingKey": "304253",
+  "section": "6",
+  "type": "episode",
+  "title": "No, tak máš špatný den!",
+  "summary": "Denní horoskop v Serenině průvodci předpovídá našim hrdinům špatný den – a předpověď se ukáže jako přesná!"
+ },
+ {
+  "ratingKey": "304254",
+  "section": "6",
+  "type": "episode",
+  "title": "Strašidelná pohostinnost!",
+  "summary": "Parta zabloudí v lese a narazí na strašidelný dům. Hostitel Lon je pozve dál, ale přes jeho vřelé přivítání číhá v domě něco dalšího, co je chce pořádně vyděsit."
+ },
+ {
+  "ratingKey": "304255",
+  "section": "6",
+  "type": "episode",
+  "title": "Módní zápas!",
+  "summary": "Naši hrdinové dorazili do Laverre a vedoucí místního stadionu má v šatníku připravena překvapení!"
+ },
+ {
+  "ratingKey": "304256",
+  "section": "6",
+  "type": "episode",
+  "title": "Vílí švindl!",
+  "summary": "Je čas na Ashův souboj s Valerií na stadionu v Laverre a zdá se, že klíčem k vítězství bude pohotovost našeho hrdiny!"
+ },
+ {
+  "ratingKey": "304257",
+  "section": "6",
+  "type": "episode",
+  "title": "Soupeři dnes i zítra!",
+  "summary": "Po Ashově zuřivém souboji s Valerií na stadionu v Laverre má mladý Sawyer spoustu otázek!"
+ },
+ {
+  "ratingKey": "304258",
+  "section": "6",
+  "type": "episode",
+  "title": "Nepříliš vzletný start!",
+  "summary": "Náhodný objev cestou do Anistaru přinese našim hrdinům náročnou příležitost něco naučit!"
+ },
+ {
+  "ratingKey": "304259",
+  "section": "6",
+  "type": "episode",
+  "title": "Nebeská štafeta!",
+  "summary": "Nečekaný závod dá našim hrdinům příležitost nechat svého nejnovějšího člena roztáhnout křídla!"
+ },
+ {
+  "ratingKey": "304260",
+  "section": "6",
+  "type": "episode",
+  "title": "Světla, kamera, Pikachu!",
+  "summary": "Vzniká mistrovské dílo a naši hrdinové se nemohou dočkat, až se do něj zapojí!"
+ },
+ {
+  "ratingKey": "304262",
+  "section": "6",
+  "type": "episode",
+  "title": "Přehlídka s ohnivým šarmem!",
+  "summary": "Serenino další vystoupení na pokémoní přehlídce se koná v Dendemille Townu a čeká ji tvrdá konkurence!"
+ },
+ {
+  "ratingKey": "304263",
+  "section": "6",
+  "type": "episode",
+  "title": "Rotomovo přání!",
+  "summary": "Návštěva podivného hotelu dá našim hrdinům šanci napravit dávnou křivdu!"
+ },
+ {
+  "ratingKey": "304264",
+  "section": "6",
+  "type": "episode",
+  "title": "Festivalová výměna, festivalové sbohem!",
+  "summary": "Během návštěvy oblíbeného festivalu se naši hrdinové stanou obětí několika záměn!"
+ },
+ {
+  "ratingKey": "304265",
+  "section": "6",
+  "type": "episode",
+  "title": "Tam za horou sněhu!",
+  "summary": "Cesta přes zasněženou horu dá našim hrdinům šanci skutečně pomoci těm v nouzi!"
+ },
+ {
+  "ratingKey": "304267",
+  "section": "6",
+  "type": "episode",
+  "title": "Jak uzdravit zlomeného ducha!",
+  "summary": "Krize sebedůvěry vede k obnovené síle a odhodlání!"
+ },
+ {
+  "ratingKey": "304268",
+  "section": "6",
+  "type": "episode",
+  "title": "Legendární foto-seance!",
+  "summary": "Náhodné shledání se starým přítelem přinese našim hrdinům zážitek legendárních rozměrů!"
+ },
+ {
+  "ratingKey": "304270",
+  "section": "6",
+  "type": "episode",
+  "title": "Vzpomínka na dávné vlakové setkání!",
+  "summary": "Nouzová situace je dokonalou příležitostí připomenout si dojemný příběh z dávných časů!"
+ },
+ {
+  "ratingKey": "304271",
+  "section": "6",
+  "type": "episode",
+  "title": "Fascinující nález v květinách!",
+  "summary": "Krásná louka poskytne našim hrdinům dokonalé místo k odpočinku a k překvapivému vystoupení!"
+ },
+ {
+  "ratingKey": "304272",
+  "section": "6",
+  "type": "episode",
+  "title": "Inspirace týmovým párovým zápasem!",
+  "summary": "Přátelský týmový souboj dodá Eevee a Sereně sebedůvěru a inspiraci!"
+ },
+ {
+  "ratingKey": "304273",
+  "section": "6",
+  "type": "episode",
+  "title": "Vědomostní soutěž na představení!",
+  "summary": "Je čas na pokémoní přehlídku v Anistaru a pro Serenu je ve hře druhý Klíč princezny!"
+ },
+ {
+  "ratingKey": "304274",
+  "section": "6",
+  "type": "episode",
+  "title": "Zamlžený osud, jasná budoucnost!",
+  "summary": "Zatímco se naši hrdinové chystají na Ashův další souboj na stadionu v Anistaru, objeví o jeho vedoucí věci, které by si nikdy nedokázali představit!"
+ },
+ {
+  "ratingKey": "304275",
+  "section": "6",
+  "type": "episode",
+  "title": "Všechny zraky se upírají do budoucnosti!",
+  "summary": "Nadešel čas na Ashův souboj na stadionu v Anistaru, ale tentokrát má čas nečekané významy!"
+ },
+ {
+  "ratingKey": "304277",
+  "section": "6",
+  "type": "episode",
+  "title": "Od A do Z",
+  "summary": "Zatímco naši hrdinové pokračují v cestě do Snowbelle, najde Bonnie v tašce jádro Zygarda, kterému dá přezdívku „Squishy“. Ash i Serena se podívají do svých zbrusu nových pokédexů a zjistí, že o tomto pokémonovi nejsou žádná data. Naši hrdinové nakonec narazí na Sawyera a bojují s Týmem Flare, který jde po jádru Zygarda."
+ },
+ {
+  "ratingKey": "304278",
+  "section": "6",
+  "type": "episode",
+  "title": "Láska útočí, s Eeveem zatočí",
+  "summary": "Zatímco Eevee čelí nevítané pozornosti, Tým Raketa obrací pozornost na Squishyho!"
+ },
+ {
+  "ratingKey": "304279",
+  "section": "6",
+  "type": "episode",
+  "title": "Giga zápas s mega důsledky",
+  "summary": "Ash a jeho přátelé narazí na sestru Joy, která uvízla v rozsedlině. Když jí pomohou, zjistí, že sestra Joy a její Audino spolu ne vždy vycházejí. Sestra Joy doufá, že mega kámen, který našla, pomůže mezi nimi vytvořit hlubší pouto."
+ },
+ {
+  "ratingKey": "304280",
+  "section": "6",
+  "type": "episode",
+  "title": "Ohnivý obřad přechodu",
+  "summary": "Zatímco naši hrdinové pokračují v cestě do Snowbelle, narazí na mladého pokémona, který čelí výzvám dospívání!"
+ },
+ {
+  "ratingKey": "304281",
+  "section": "6",
+  "type": "episode",
+  "title": "Zkus snít můj malý sen",
+  "summary": "Když hrdinové i Tým Raketa usnou, objeví se Darkrai a sešle na ně snová kouzla. Pikachu a Meowth se tak ocitnou ve Squishyho snech. Oba začnou vidět minulost i budoucnost Squishyho i pokémonů party."
+ },
+ {
+  "ratingKey": "304282",
+  "section": "6",
+  "type": "episode",
+  "title": "Legenda o ninjovi hrdinovi",
+  "summary": "Parta se setká se svým nindžovským přítelem Sanpeiem, který je pozve do své vesnice na festival. Brzy je však vyruší útok nindžovské armády, která unese náčelníka vesnice. Ashova Frogadiera čeká nečekaný zvrat."
+ },
+ {
+  "ratingKey": "304283",
+  "section": "6",
+  "type": "episode",
+  "title": "Slavnost plná rozhodnutí",
+  "summary": "V předvečer vesnického festivalu visí osud Vesnice nindžů na vlásku!"
+ },
+ {
+  "ratingKey": "304284",
+  "section": "6",
+  "type": "episode",
+  "title": "Taneční debut",
+  "summary": "Naši hrdinové jsou v Couriway Townu na Serenině další pokémoní přehlídce a ve hře je její třetí Klíč princezny!"
+ },
+ {
+  "ratingKey": "304286",
+  "section": "6",
+  "type": "episode",
+  "title": "Buněčné spojení",
+  "summary": "Odvážná záchrana během pátrání našich hrdinů po Squishym přivede jednoho z jejich přátel do nebezpečí!"
+ },
+ {
+  "ratingKey": "304287",
+  "section": "6",
+  "type": "episode",
+  "title": "Větrné setkání",
+  "summary": "Rozlehlé květinové pole je pro naše hrdiny nádherným místem, kde mohou být svědky rozkvétajícího přátelství!"
+ },
+ {
+  "ratingKey": "304290",
+  "section": "6",
+  "type": "episode",
+  "title": "Výbušná operace",
+  "summary": "Tým Flare pokračuje v Operaci Z a dostává pomoc z nečekaného zdroje!"
+ },
+ {
+  "ratingKey": "304291",
+  "section": "6",
+  "type": "episode",
+  "title": "Okamžik růstu",
+  "summary": "Při cestě pustou krajinou narazí Ash, Serena, Clemont a Bonnie na robota, který spolu se svým ochráncem Chesnaughtem sází semena ve snaze vytvořit stromy, ale v oblasti chybí potřebná voda."
+ },
+ {
+  "ratingKey": "304293",
+  "section": "6",
+  "type": "episode",
+  "title": "Elektrizující hněv",
+  "summary": "Naši hrdinové se chystají zúčastnit vzrušující oslavy, ale čestný host není spokojený!"
+ },
+ {
+  "ratingKey": "304294",
+  "section": "6",
+  "type": "episode",
+  "title": "Odemykání respektu",
+  "summary": "Naši hrdinové plánují navštívit výstavu drahokamů – místo toho však narazí na záhadu!"
+ },
+ {
+  "ratingKey": "304295",
+  "section": "6",
+  "type": "episode",
+  "title": "Třída mistryň zápolí",
+  "summary": "Mistrovská třída pokémoních přehlídek začíná a Serena soutěží se spoustou přátel i rivalek!"
+ },
+ {
+  "ratingKey": "304296",
+  "section": "6",
+  "type": "episode",
+  "title": "Přehlídková cesta do budoucnosti",
+  "summary": "Mistrovská třída pokémoních přehlídek je v plném proudu a Serenina snaha stát se královnou Kalosu přeřazuje na vyšší rychlost!"
+ },
+ {
+  "ratingKey": "304297",
+  "section": "6",
+  "type": "episode",
+  "title": "Clemont se žení",
+  "summary": "Bonnie hledá někoho, kdo by se postaral o jejího staršího bratra – ale co se stane, až takového člověka najde?"
+ },
+ {
+  "ratingKey": "304298",
+  "section": "6",
+  "type": "episode",
+  "title": "Hlasité zápasení",
+  "summary": "Rockový kytarista Jimmy a jeho Pikachu Spike neustále hledají další silné trenéry Pikachuů, se kterými by se utkali. Ash však leží v posteli s horečkou, a když se Jimmy objeví, rozhodne se Serena převléknout za Ashe a Pikachu hraje s ní."
+ },
+ {
+  "ratingKey": "304299",
+  "section": "6",
+  "type": "episode",
+  "title": "Test synchronicity",
+  "summary": "Ash a Greninja v souboji předvedli úžasné a záhadné vlastnosti a Clemont chce zjistit proč!"
+ },
+ {
+  "ratingKey": "304301",
+  "section": "6",
+  "type": "episode",
+  "title": "Výzkumný zápas šampionů",
+  "summary": "Ash se chce dozvědět víc o tom, co se děje, když s Greninjou během souboje splynou, a šampionka Diantha je ta pravá, kdo mu může pomoci!"
+ },
+ {
+  "ratingKey": "304302",
+  "section": "6",
+  "type": "episode",
+  "title": "Zápasové překvapení plné síly",
+  "summary": "Během poslední etapy cesty našich hrdinů do Snowbelle dá náhodné setkání se starým přítelem a rivalem Ashovi překvapivou příležitost k souboji!"
+ },
+ {
+  "ratingKey": "304303",
+  "section": "6",
+  "type": "episode",
+  "title": "Smršť na ledovém zápasišti",
+  "summary": "Nadešel čas na Ashův souboj na stadionu ve Snowbelle a ve hře je jeho osmý odznak!"
+ },
+ {
+  "ratingKey": "304304",
+  "section": "6",
+  "type": "episode",
+  "title": "Les plný stromů",
+  "summary": "Po Ashově porážce na stadionu ve Snowbelle se ne zrovna tiché zpytování svědomí promění ve skutečnou inspiraci!"
+ },
+ {
+  "ratingKey": "304305",
+  "section": "6",
+  "type": "episode",
+  "title": "Opravdový ledoborec",
+  "summary": "Ash je zpátky na stadionu ve Snowbelle k odvetě – ale pocítí vedoucí stadionu Wulfric žár?"
+ },
+ {
+  "ratingKey": "304306",
+  "section": "6",
+  "type": "episode",
+  "title": "Diamant v surovém stavu",
+  "summary": "Návštěva u přátel postaví naše hrdiny před velmi neobvyklou skupinu výzev!"
+ },
+ {
+  "ratingKey": "304307",
+  "section": "6",
+  "type": "episode",
+  "title": "Zástup zázračných zařízení",
+  "summary": "Clemont pozval ostatní hrdiny, aby zažili jednu z jeho skutečných vášní, zatímco jistá skupina nezvaných hostů se veze s nimi!"
+ },
+ {
+  "ratingKey": "304308",
+  "section": "6",
+  "type": "episode",
+  "title": "Jeho vlastní liga",
+  "summary": "Liga Kalos právě začíná a teplota soubojů už je pořádně vysoko!"
+ },
+ {
+  "ratingKey": "304309",
+  "section": "6",
+  "type": "episode",
+  "title": "Cenná zkušenost pro všechny",
+  "summary": "Liga Kalos se valí k semifinále a rozžhavené souboje nepřestávají vzrušovat a ohromovat!"
+ },
+ {
+  "ratingKey": "304310",
+  "section": "6",
+  "type": "episode",
+  "title": "Analýza versus vášeň",
+  "summary": "Semifinále ligy Kalos je tady a přináší dva intenzivní souboje!"
+ },
+ {
+  "ratingKey": "304311",
+  "section": "6",
+  "type": "episode",
+  "title": "Senzační soupeři",
+  "summary": "Zatímco semifinále ligy Kalos mezi Ashem a Sawyerem pokračuje, jsou diváci svědky rivality, jakou zažil málokdo!"
+ },
+ {
+  "ratingKey": "304312",
+  "section": "6",
+  "type": "episode",
+  "title": "Vášeň pro Kalosskou ligu v plné záři",
+  "summary": "Finálové kolo ligy Kalos se chystá začít a v zákulisí se toho děje hodně!"
+ },
+ {
+  "ratingKey": "304313",
+  "section": "6",
+  "type": "episode",
+  "title": "Finále jen pro silné povahy",
+  "summary": "Finále ligy Kalos pokračuje a napětí roste. Alainovi zbývají jen Bisharp a Charizard, zatímco Ash má navrch se Goodrou, Pikachuem a Greninjou stále v záloze. Pikachu je však po vyřazení Tyranitara a Metagrosse už vyčerpaný a nemusí vydržet dlouho. Kdo v tomto souboji zvítězí a stane se šampionem ligy Kalos?"
+ },
+ {
+  "ratingKey": "304314",
+  "section": "6",
+  "type": "episode",
+  "title": "Vzhůru do ohnivého závěru",
+  "summary": "Finálové kolo ligy Kalos je v plném proudu a překvapení je spousta – od první vteřiny až po tu úplně poslední!"
+ },
+ {
+  "ratingKey": "304315",
+  "section": "6",
+  "type": "episode",
+  "title": "Vřava ve věži",
+  "summary": "Plán Lysandra a Týmu Flare na krásný nový svět konečně začal. Všichni od Ashe po Alaina se ocitnou v křížové palbě a Lysandre brzy Ashe zajme. Squishy se mezitím připravuje na boj se Z-2, aby ho vymanil z kontroly Týmu Flare."
+ },
+ {
+  "ratingKey": "304316",
+  "section": "6",
+  "type": "episode",
+  "title": "Konec všech snů",
+  "summary": "Lumiose je na pokraji zkázy a Lysandre šokovanému a provinilému Alainovi řekne, že mu pomohl tu zkázu způsobit. Na zemi se Zygardové utkávají v ulicích, ale Xerosic brzy dostane pod kontrolu Týmu Flare i Squishyho."
+ },
+ {
+  "ratingKey": "304317",
+  "section": "6",
+  "type": "episode",
+  "title": "Správný hrdina pro správný úkol",
+  "summary": "Zatímco osud Kalosu dál závisí na výsledku plánů Týmu Flare, pronikne Clemont do Prizmatické věže, kde na něj čeká Xerosic se zlověstným plánem. Bonnie je mezitím smutná kvůli zajatému Zygardovi a Serena, Mairin a profesor Sycamore míří do Sycamorovy laboratoře zachránit Mairinina Chespieho."
+ },
+ {
+  "ratingKey": "304318",
+  "section": "6",
+  "type": "episode",
+  "title": "Nejistá obrana oblasti Kalos",
+  "summary": "Právě když si všichni mysleli, že je svět v bezpečí, objeví se nová hrozba – Mairinina Chespieho pohltí obří megalit a vytvoří kamenného Zygarda. Ten míří ke slunečním hodinám v Anistaru (což by mohlo zničit svět) a čas se krátí. Všichni včetně vedoucích stadionů Kalosu a šampionů Dianthy a Stevena Stonea se musí spojit, aby zachránili Chespieho i svět před jistou zkázou."
+ },
+ {
+  "ratingKey": "304319",
+  "section": "6",
+  "type": "episode",
+  "title": "Formování dokonalejšího spojení",
+  "summary": "Nadešla chvíle pravdy – naši hrdinové a jejich přátelé musí čelit poslední výzvě, která rozhodne o osudu světa!"
+ }
+]

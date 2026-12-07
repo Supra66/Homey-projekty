@@ -1,0 +1,11 @@
+{
+  "name": "cz.severa.solareco",
+  "version": "1.0.0",
+  "description": "Homey app for SolarEco OPL photovoltaic water heating regulators (local TCP)",
+  "main": "app.js",
+  "scripts": {
+    "test": "node test/run-tests.js"
+  },
+  "license": "MIT",
+  "dependencies": {}
+}

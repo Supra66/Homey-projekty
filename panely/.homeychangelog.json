@@ -1,0 +1,150 @@
+{
+  "1.0.0": {
+    "en": "První verze."
+  },
+  "1.0.1": {
+    "en": "MQTT server aktualizován na opravenou verzi (bezpečnostní oprava)."
+  },
+  "1.0.2": {
+    "en": "Panel bez vybrané místnosti převezme zónu, do které je zařazený v Homey. Na panel jdou přidat i zásuvky a relé, které Homey nevede jako světla."
+  },
+  "1.0.3": {
+    "en": "Nadpis a názvy světel na panelu už nejsou useknuté. Dlaždice mají jednolité barvy místo přechodu."
+  },
+  "1.0.4": {
+    "en": "Světla na panel se vybírají ručně v nastavení aplikace, i z jiných místností, a jdou seřadit."
+  },
+  "1.1.0": {
+    "en": "Vlastní stránky se záložkami a smíšenými dlaždicemi: světla, spínače a zásuvky, termostaty, čidla, rádio, presety a tlačítka pro flow (např. TV přes SofaBaton)."
+  },
+  "1.2.0": {
+    "en": "Na stránce rádia je tlačítko vstupu (Wi-Fi / LINE…), potřebuje Arylic Presety 1.3."
+  },
+  "1.3.0": {
+    "en": "Dlaždice mají vycentrovanou ikonu, název a stav (stav už není oříznutý). Každé dlaždici jde v nastavení zvolit barvu."
+  },
+  "1.4.0": {
+    "en": "Nové dlaždice: vstup rádia (LINE), hlasitost − / +, ztlumit (MUTE) a všechna světla. Každé dlaždici jde dát vlastní název."
+  },
+  "1.4.1": {
+    "en": "Rádio s vlastní hlasitostí a ztlumením (Arylic Presety) slouží i jako reproduktor. Vstup NET se bere jako Wi-Fi."
+  },
+  "1.4.2": {
+    "en": "Jako reproduktor se berou jen přístroje Arylic, Echo a podobné se ignorují."
+  },
+  "1.5.0": {
+    "en": "Obrazovka se probudí při pohybu: v nastavení panelu vyber pohybové čidlo (nebo čidla v místnosti), dokud pohyb trvá, nezhasne. Nové karty do flow: Probudit / Uspat obrazovku."
+  },
+  "1.6.0": {
+    "en": "Dlaždice Skupina: víc světel nebo zásuvek pod jednou dlaždicí, ťuknutí zap/vyp nebo zap na 100 %, podržení otevře jas, barvy a bílé. Dlaždice Zhasnout vše v místnosti. Barevná světla mají při podržení i barvy. Nastavení panelu jde zálohovat a přenést jako text."
+  },
+  "1.7.0": {
+    "en": "Skupina umí scénu: nastaví jas a bílou (např. teplá bílá 10 %), další ťuknutí zhasne. Světlo nebo spínač může mít vlastní ikonu (ventilátor na reléové „světlo“ se pak chová jako vypínač). Pásky na zásuvkovém ovladači s barvami se berou jako světla."
+  },
+  "1.7.1": {
+    "en": "Nastavení: zařízení ve skupině jsou čitelná (světlé štítky)."
+  },
+  "1.8.0": {
+    "en": "Scéna umí i barvu (např. tmavě modrá až fialová na 30 %) a jas od 1 %. Dlaždice čidla může ukazovat jen vybranou hodnotu, takže jedno čidlo jde dát zvlášť jako Teplota a Vlhkost."
+  },
+  "1.9.0": {
+    "en": "Dlaždice Zhasnout vše může vybraná světla vynechat (např. pásek u umyvadla zůstane svítit)."
+  },
+  "1.10.0": {
+    "en": "Jako reproduktor jde ručně vybrat i Echo nebo jiný reproduktor (jen hlasitost a přehrávání, automaticky se dál berou jen přístroje Arylic). Nová dlaždice Přehrávání: play / pauza, podržení = další skladba."
+  },
+  "1.11.0": {
+    "en": "Spořič obrazovky: když se panel ztlumí, ukáže velké hodiny, datum, teplotu a vlhkost; po dotyku se vrátí na původní stránku. Teploměr se vybere sám nebo ho zvolíš v nastavení panelu."
+  },
+  "1.12.0": {
+    "en": "Presety: z názvu „STANICE - kanál“ je velký jen kanál, stanice je pod ním malým písmem. Hlasitost: celá levá polovina dlaždice ztiší, pravá zesílí."
+  },
+  "1.13.0": {
+    "en": "Nové dlaždice Ztišit a Zesílit (celá dlaždice, podržení = rychleji); dlaždice Ztlumit ukazuje hlasitost. Při 10–12 dlaždicích na stránce se už nepřekrývá název se stavem."
+  },
+  "1.14.0": {
+    "en": "Moje rádia z aplikace Arylic Plus 2.1: každé rádio může být samostatná dlaždice (Přidat → Moje rádia), stránka Rádio je ukazuje místo presetů (volitelně). Dlaždice rádia a presetu ukazují Hraje / Pauza."
+  },
+  "1.14.1": {
+    "en": "Rádio z Moje rádia pojmenované „STANICE - kanál“ ukazuje na dlaždici velký kanál a stanici malým písmem, stejně jako presety."
+  },
+  "1.15.0": {
+    "en": "Nové dlaždice Právě hraje (píseň a interpret přes celý řádek) a Basy a výšky (− / + na vlastní stránce, potřebuje Arylic Plus 2.2). Dlaždice Rádio se jmenuje Rádia a pod názvem ukazuje, co hraje."
+  },
+  "1.15.1": {
+    "en": "Oprava: po uložení nastavení nebo překreslení panelu přestávaly chodit změny ze zařízení (panel pak ukazoval starý stav, třeba LINE nebo Ztlumeno)."
+  },
+  "1.16.0": {
+    "en": "Nová volba Dokud je někdo v místnosti: čidlo přítomnosti může obrazovku jen probudit při příchodu nebo ji držet rozsvícenou nejdéle 10 / 30 minut, takže při sledování filmu přejde panel do spořiče. Obsahuje i opravu z 1.15.1."
+  },
+  "1.16.1": {
+    "en": "Když hraje LINE nebo jiný vstup, dlaždice Rádia zůstane tmavá (nehraje rádio)."
+  },
+  "1.16.2": {
+    "en": "Oprava: když se panel překreslil ve chvíli, kdy byl ztlumený (uložení nastavení, změna zařízení), zůstal svítit na první stránce místo spořiče."
+  },
+  "1.17.0": {
+    "en": "Záznam restartů panelů: v nastavení u každého panelu je vidět, kdy a proč se restartoval (výpadek napájení, pád softwaru, zamrznutí) nebo jen ztratil spojení."
+  },
+  "1.18.0": {
+    "en": "Panel bez Arylicu, jen s Echem nebo reproduktorem Google: dlaždice Rádia a stránka s Mými rádii hrají na něm (Echo přes TuneIn podle názvu, Google přímo z adresy streamu)."
+  },
+  "1.19.0": {
+    "en": "Stránka Basy a výšky má u Arylicu 2.1 řádek Subwoofer (dělicí frekvence − / + a vypínač filtru, potřebuje Arylic Plus 2.3). Nová volba Když v místnosti nikdo není: hudba se po 20 s, minutě nebo 5 minutách ztlumí a po návratu zase hraje."
+  },
+  "1.20.0": {
+    "en": "Podržení dlaždice čidla, spínače nebo termostatu může spustit flow (panel se nejdřív zeptá Spustit / Zrušit). Flow se vybírá v nastavení dlaždice."
+  },
+  "1.21.0": {
+    "en": "On an input (LINE IN fed by a central radio), Now playing and the radio page show what the device reports playing there. A long input name wraps on the radio page.",
+    "cs": "Na vstupu (LINE IN z centrálního rádia) ukazuje Právě hraje i stránka rádií, co tam přístroj hlásí, že hraje. Delší název vstupu se na stránce rádií zalomí."
+  },
+  "1.22.0": {
+    "en": "Screen brightness and a separate brightness for the screen saver (or screen off). Doorbell and motion outside: all panels wake and show a camera for a while (each event its own camera and number of pictures), then go back. Flow card to show a camera on all panels. Album art / station logo on Now playing and the radio page.",
+    "cs": "Jas obrazovky a zvlášť jas spořiče (nebo vypnutá obrazovka). Zvonek a pohyb venku: všechny panely se probudí, chvíli ukazují kameru (každá událost svou kameru a počet snímků) a pak se vrátí. Flow karta Ukázat kameru na všech panelech. Obal alba / logo rádia u Právě hraje a na stránce rádií."
+  },
+  "1.23.0": {
+    "en": "Weather page: now from the weather station in Homey, a four-day forecast from Open-Meteo (by Homey's location).",
+    "cs": "Stránka Počasí: teď z meteostanice v Homey, předpověď na 4 dny z Open-Meteo (podle polohy Homey)."
+  },
+  "1.23.1": {
+    "en": "Screen saver: the temperature outside (weather station) next to the one in the room, instead of the humidity. Album art is now an option (off by default). At full brightness with the saver as bright, no backlight commands are sent (as before 1.22).",
+    "cs": "Spořič: venkovní teplota z meteostanice vedle teploty v místnosti místo vlhkosti. Obal alba je volba (výchozí vypnuto). Při plném jasu a stejně jasném spořiči se panelu neposílají příkazy k podsvícení (jako před 1.22)."
+  },
+  "1.23.2": {
+    "en": "New tile Zhasnout dům: every light in the house that is on goes off after a yes on the panel (for leaving last); lights can be left out. A flow button can stay lit while a chosen device is on (a diffuser running…). The screen saver no longer takes the weather station as the room's thermometer.",
+    "cs": "Nová dlaždice Zhasnout dům: po potvrzení na panelu zhasne všechna světla, která v domě svítí (když odcházíš poslední); jednotlivá světla jde vynechat. Tlačítko pro flow může svítit, dokud je vybrané zařízení zapnuté (třeba běžící osvěžovač). Spořič už nebere meteostanici jako teploměr místnosti."
+  },
+  "1.23.3": {
+    "en": "A panel that only lost its connection (Wi-Fi, MQTT) is no longer deleted and drawn again when it is back: it gets only the current values. Drawing everything again could make a panel run out of memory and restart.",
+    "cs": "Panel, který jen ztratil spojení (Wi-Fi, MQTT), se po návratu už nemaže a nekreslí znovu celý: dostane jen aktuální hodnoty. Celé nové kreslení mohlo panelu vyčerpat paměť a shodit ho."
+  },
+  "1.23.4": {
+    "en": "The radio page shows the whole list of My radio stations: more than 12 are shown 11 at a time with a Další button (it lights up when the station that plays is on another page); the page opens where the playing station is.",
+    "cs": "Stránka rádií ukáže celý seznam Moje rádia: víc než 12 rádií se zobrazuje po 11 s tlačítkem Další (rozsvítí se, když hrající rádio je na jiné stránce); stránka se otevře tam, kde je hrající rádio."
+  },
+  "1.23.5": {
+    "en": "Diagnostics: the app's last log lines (GET /log) and playing a station on a panel's speaker from the API, for finding out why a speaker does not play.",
+    "cs": "Diagnostika: posledních řádků záznamu aplikace (GET /log) a spuštění rádia na reproduktoru panelu přes API, aby šlo zjistit, proč reproduktor nehraje."
+  },
+  "1.23.6": {
+    "en": "Radio on an Echo or Google speaker goes through a new flow trigger \"Panel pouští rádio na …\" (an app may not run other apps' cards). A panel that announced itself twice was drawn twice at once; now once.",
+    "cs": "Rádio na Echu nebo reproduktoru Google jde přes novou kartu flow „Panel pouští rádio na …“ (aplikace nesmí spouštět karty jiných aplikací). Panel, který se ohlásil dvakrát, se kreslil dvakrát najednou; teď jednou."
+  },
+  "1.23.7": {
+    "en": "Radio on a Google speaker goes through Homey (a plain stream address): the Chromecast app could not cast some radio servers directly.",
+    "cs": "Rádio na reproduktoru Google jde přes Homey (jednoduchá adresa streamu): aplikace Chromecast některé rádiové servery přímo přehrát neuměla."
+  },
+  "1.23.8": {
+    "en": "Watching the panels: a panel that froze (does not answer although connected) or is offline for more than 5 minutes fires the flow card \"Panel přestal fungovat\", its return \"Panel zase funguje\".",
+    "cs": "Hlídání panelů: panel, který zamrzl (neodpovídá, i když je připojený) nebo je déle než 5 minut offline, spustí kartu flow „Panel přestal fungovat“, jeho návrat kartu „Panel zase funguje“."
+  },
+  "1.24.0": {
+    "en": "After a restart or an update of the app, panels that still show the same drawing are no longer deleted and drawn again: they only get the current values (drawing everything again is what made panels freeze). An unexpected error no longer stops the app; it is logged. Radio relay for Google: a dropped stream no longer stops the app.",
+    "cs": "Po restartu nebo aktualizaci aplikace se panely, které mají stále stejnou kresbu, už nemažou a nekreslí znovu: dostanou jen aktuální hodnoty (celé nové kreslení je to, co panely zamrazovalo). Neočekávaná chyba už aplikaci nezastaví, jen se zapíše. Rádio přes Homey pro Google: přerušený stream už aplikaci neshodí."
+  },
+  "1.24.1": {
+    "en": "New panel setting \"Vypnout obrazovku ve spořiči\": 10, 30 or 60 minutes after the saver came on the screen goes off (for panels without a sensor); a touch, motion or the doorbell brings it back.",
+    "cs": "Nové nastavení panelu „Vypnout obrazovku ve spořiči“: 10, 30 nebo 60 minut po spuštění spořiče obrazovka úplně zhasne (pro panely bez čidla); rozsvítí ji dotyk, pohyb nebo zvonek."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Lessons tomorrow"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/lessons_tomorrow.svg",
+  "decimals": 0,
+  "insights": false
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Ložnice",
+  "radioId": "none",
+  "speakerId": "8e85ec2a-5858-47ea-99b9-910774c2eca5",
+  "wakeId": "none",
+  "pages": [
+    {
+      "name": "Světla",
+      "tiles": [
+        {
+          "type": "device",
+          "id": "2538648e-67a1-4ad0-a69a-02c6fbd90237",
+          "label": "Bedroom lamp"
+        },
+        {
+          "type": "device",
+          "id": "fcbe6037-7196-4c86-828a-b4aec0c1ff3c",
+          "label": "Postel Míša"
+        },
+        {
+          "type": "device",
+          "id": "89a0aa63-e559-4c0f-ad09-c4c57748bbf1",
+          "label": "Postel Tom"
+        },
+        {
+          "type": "device",
+          "id": "eb112649-fade-4937-8295-a499f7593863",
+          "label": "LED pásek"
+        },
+        {
+          "type": "device",
+          "id": "53001b01-153c-4628-8b88-3775c5aef4cd",
+          "label": "Salt lamp"
+        },
+        {
+          "type": "alloff"
+        },
+        {
+          "type": "device",
+          "id": "78c55049-c351-4861-b055-fce72c6fd49d",
+          "caps": [
+            "measure_temperature"
+          ],
+          "label": "Teplota"
+        },
+        {
+          "type": "device",
+          "id": "78c55049-c351-4861-b055-fce72c6fd49d",
+          "caps": [
+            "measure_humidity"
+          ],
+          "label": "Vlhkost"
+        }
+      ]
+    },
+    {
+      "name": "Hudba",
+      "tiles": [
+        {
+          "type": "nowplaying"
+        },
+        {
+          "type": "radio"
+        },
+        {
+          "type": "play"
+        },
+        {
+          "type": "voldown"
+        },
+        {
+          "type": "volup"
+        }
+      ]
+    }
+  ]
+}

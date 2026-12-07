@@ -1,0 +1,20 @@
+{
+  "pair": {
+    "missing_credentials": "Please enter the e-mail and password of your BYD account.",
+    "missing_country": "Please choose the country of your BYD account.",
+    "bad_pin": "The control PIN must be 4 to 8 digits.",
+    "no_vehicles": "Login worked, but there is no car on this BYD account.",
+    "pin_failed": "Login worked, but the control PIN was not accepted:",
+    "vehicle_not_on_account": "This car is not on the BYD account you entered.",
+    "login_first": "Please sign in first (go back one step)."
+  },
+  "errors": {
+    "no_pin": "Enter the control PIN from the BYD app in the device settings first.",
+    "login": "BYD login failed, please repair the device:",
+    "update": "Could not update car status:",
+    "no_data": "No battery level received from the car yet."
+  },
+  "settings": {
+    "saved": "Settings saved."
+  }
+}

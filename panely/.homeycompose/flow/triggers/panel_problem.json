@@ -1,0 +1,23 @@
+{
+  "id": "panel_problem",
+  "title": {
+    "en": "Panel přestal fungovat"
+  },
+  "hint": {
+    "en": "Aplikace panely hlídá: panel, který zamrzl (nereaguje, i když je připojený), nebo je déle než 5 minut offline. Sem dej upozornění, třeba push na telefon."
+  },
+  "tokens": [
+    {
+      "type": "string",
+      "name": "panel",
+      "title": { "en": "Panel" },
+      "example": { "en": "Panel wc" }
+    },
+    {
+      "type": "string",
+      "name": "problem",
+      "title": { "en": "Co se děje" },
+      "example": { "en": "zamrzl a nereaguje – odpoj ho na chvíli od napájení" }
+    }
+  ]
+}

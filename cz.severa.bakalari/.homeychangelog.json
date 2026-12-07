@@ -1,0 +1,26 @@
+{
+  "1.0.0": {
+    "en": "First version: timetable, cancelled lessons, marks, Komens messages and homework."
+  },
+  "1.1.0": {
+    "en": "New card 'Something new for any student' with a ready-made spoken announcement; setting 'Name in announcements'."
+  },
+  "1.2.0": {
+    "en": "Wall/fridge page with both children (timetable, homework, alerts) and rotation with the PoGo page; school events."
+  },
+  "1.3.0": {
+    "en": "Day summary lists all subjects, changes, school events and homework due, within 200 characters for speakers."
+  },
+  "1.3.1": {
+    "en": "Day summaries (today, next school day) as device values for use as tags in standard Flows."
+  },
+  "1.3.2": {
+    "en": "New messages are found even when already read in the Bakaláři app; a whole-day \"volno\" in the school calendar counts as a day without lessons."
+  },
+  "1.4.0": {
+    "en": "New action \"Read out\" (next school day in detail incl. PE kit reminder, or today's marks, homework and full messages) with the app trigger \"A text to read out is ready\" – longer texts go to the speaker in parts. Speech speed setting. Wall page: homework coloured by deadline (more than 2 days green, 2 days orange, tomorrow red). Each child on its own page (/?dite=1, /?dite=2); /stridani rotates the children's pages and PoGo, 30 s each."
+  },
+  "1.4.1": {
+    "en": "Wall page fits the screen: the whole timetable is always visible (font shrinks if needed), lists show only whole items with \"+ N další\"."
+  }
+}

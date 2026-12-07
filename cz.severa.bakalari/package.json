@@ -1,0 +1,17 @@
+{
+  "name": "cz.severa.bakalari",
+  "version": "1.4.1",
+  "description": "Unofficial Homey app for the Czech school system Bakaláři",
+  "main": "app.js",
+  "private": true,
+  "scripts": {
+    "test": "node test/run-tests.js",
+    "build": "homey app build",
+    "validate": "homey app validate"
+  },
+  "author": "Tomáš Severa",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  }
+}

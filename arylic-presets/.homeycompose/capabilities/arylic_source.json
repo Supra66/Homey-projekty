@@ -1,0 +1,111 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Input",
+    "cs": "Vstup",
+    "de": "Eingang"
+  },
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "uiComponent": "picker",
+  "icon": "/assets/source.svg",
+  "values": [
+    {
+      "id": "NET",
+      "title": {
+        "en": "Wi-Fi / network",
+        "cs": "Wi-Fi / síť",
+        "de": "WLAN / Netzwerk"
+      }
+    },
+    {
+      "id": "LINE-IN",
+      "title": {
+        "en": "LINE IN",
+        "cs": "LINE IN",
+        "de": "LINE IN"
+      }
+    },
+    {
+      "id": "BT",
+      "title": {
+        "en": "Bluetooth",
+        "cs": "Bluetooth",
+        "de": "Bluetooth"
+      }
+    },
+    {
+      "id": "USB",
+      "title": {
+        "en": "USB drive",
+        "cs": "USB disk",
+        "de": "USB-Stick"
+      }
+    },
+    {
+      "id": "OPT",
+      "title": {
+        "en": "Optical",
+        "cs": "Optický",
+        "de": "Optisch"
+      }
+    },
+    {
+      "id": "COAX",
+      "title": {
+        "en": "Coaxial",
+        "cs": "Koaxiální",
+        "de": "Koaxial"
+      }
+    },
+    {
+      "id": "LINE-IN2",
+      "title": {
+        "en": "LINE IN 2",
+        "cs": "LINE IN 2",
+        "de": "LINE IN 2"
+      }
+    },
+    {
+      "id": "HDMI",
+      "title": {
+        "en": "HDMI",
+        "cs": "HDMI",
+        "de": "HDMI"
+      }
+    },
+    {
+      "id": "USBDAC",
+      "title": {
+        "en": "USB DAC",
+        "cs": "USB DAC",
+        "de": "USB-DAC"
+      }
+    },
+    {
+      "id": "OPT2",
+      "title": {
+        "en": "Optical 2",
+        "cs": "Optický 2",
+        "de": "Optisch 2"
+      }
+    },
+    {
+      "id": "COAX2",
+      "title": {
+        "en": "Coaxial 2",
+        "cs": "Koaxiální 2",
+        "de": "Koaxial 2"
+      }
+    },
+    {
+      "id": "ARC",
+      "title": {
+        "en": "HDMI ARC",
+        "cs": "HDMI ARC",
+        "de": "HDMI ARC"
+      }
+    }
+  ]
+}

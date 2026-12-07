@@ -1,0 +1,86 @@
+{
+  "id": "cz.severa.panely",
+  "version": "1.24.1",
+  "compatibility": ">=12.9.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Nástěnné panely"
+  },
+  "description": {
+    "en": "Dotykové panely openHASP na zdi jako ovladač Homey: světla a skupiny světel s jasem a barvami, spínače, termostaty, čidla, rádio a tlačítka pro flow"
+  },
+  "category": [
+    "tools"
+  ],
+  "permissions": [
+    "homey:manager:api",
+    "homey:manager:geolocation"
+  ],
+  "brandColor": "#E8A33D",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Tomáš Severa",
+    "email": "tom.supra66@gmail.com"
+  },
+  "api": {
+    "getState": {
+      "method": "GET",
+      "path": "/state"
+    },
+    "getLights": {
+      "method": "GET",
+      "path": "/lights"
+    },
+    "putPanel": {
+      "method": "PUT",
+      "path": "/panel/:node"
+    },
+    "postRedraw": {
+      "method": "POST",
+      "path": "/panel/:node/redraw"
+    },
+    "postIdentify": {
+      "method": "POST",
+      "path": "/panel/:node/identify"
+    },
+    "putBroker": {
+      "method": "PUT",
+      "path": "/broker"
+    },
+    "getLog": {
+      "method": "GET",
+      "path": "/log"
+    },
+    "postPlay": {
+      "method": "POST",
+      "path": "/panel/:node/play"
+    },
+    "getFlows": {
+      "method": "GET",
+      "path": "/flows"
+    },
+    "putCamEvent": {
+      "method": "PUT",
+      "path": "/camevent/:kind"
+    },
+    "postCamEventTest": {
+      "method": "POST",
+      "path": "/camevent/:kind/test"
+    },
+    "putWeather": {
+      "method": "PUT",
+      "path": "/weather"
+    },
+    "putOptions": {
+      "method": "PUT",
+      "path": "/options"
+    }
+  }
+}

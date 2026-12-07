@@ -1,0 +1,614 @@
+{
+  "id": "cz.severa.solareco",
+  "version": "1.0.0",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "SolarEco PV Water Heating",
+    "cs": "SolarEco FV ohřev vody",
+    "de": "SolarEco PV-Warmwasser"
+  },
+  "description": {
+    "en": "Live data from your PV water heater, read locally",
+    "cs": "Živá data z fotovoltaického ohřevu vody, přímo z domácí sítě",
+    "de": "Live-Daten der PV-Warmwasserbereitung, lokal ausgelesen"
+  },
+  "category": [
+    "energy"
+  ],
+  "tags": {
+    "en": [
+      "solareco",
+      "opl",
+      "solar",
+      "photovoltaic",
+      "pv",
+      "water heater",
+      "boiler",
+      "mppt"
+    ],
+    "cs": [
+      "solareco",
+      "opl",
+      "fotovoltaika",
+      "fve",
+      "ohřev vody",
+      "bojler",
+      "mppt"
+    ],
+    "de": [
+      "solareco",
+      "opl",
+      "photovoltaik",
+      "pv",
+      "warmwasser",
+      "boiler",
+      "mppt"
+    ]
+  },
+  "permissions": [],
+  "brandColor": "#E8890C",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Tomáš Severa",
+    "email": "tom.supra66@gmail.com"
+  },
+  "drivers": [
+    {
+      "id": "regulator",
+      "name": {
+        "en": "SolarEco OPL regulator",
+        "cs": "Regulátor SolarEco OPL",
+        "de": "SolarEco OPL Regler"
+      },
+      "class": "solarpanel",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [
+        "measure_power",
+        "solareco_energy_today",
+        "meter_power",
+        "measure_voltage",
+        "measure_current",
+        "measure_temperature",
+        "solareco_target_voltage",
+        "solareco_pulse_width",
+        "solareco_relay",
+        "solareco_fan",
+        "solareco_running"
+      ],
+      "capabilitiesOptions": {
+        "measure_power": {
+          "title": {
+            "en": "PV power",
+            "cs": "Výkon FV",
+            "de": "PV-Leistung"
+          }
+        },
+        "meter_power": {
+          "title": {
+            "en": "Total produced",
+            "cs": "Celkem vyrobeno",
+            "de": "Gesamt erzeugt"
+          }
+        },
+        "measure_voltage": {
+          "title": {
+            "en": "PV voltage",
+            "cs": "Napětí FV",
+            "de": "PV-Spannung"
+          }
+        },
+        "measure_current": {
+          "title": {
+            "en": "PV current",
+            "cs": "Proud FV",
+            "de": "PV-Strom"
+          },
+          "decimals": 2
+        },
+        "measure_temperature": {
+          "title": {
+            "en": "Regulator temperature",
+            "cs": "Teplota regulátoru",
+            "de": "Reglertemperatur"
+          }
+        }
+      },
+      "energy": {
+        "meterPowerExportedCapability": "meter_power"
+      },
+      "images": {
+        "small": "/drivers/regulator/assets/images/small.png",
+        "large": "/drivers/regulator/assets/images/large.png",
+        "xlarge": "/drivers/regulator/assets/images/xlarge.png"
+      },
+      "icon": "/drivers/regulator/assets/icon.svg",
+      "pair": [
+        {
+          "id": "connect",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection",
+            "cs": "Připojení",
+            "de": "Verbindung"
+          },
+          "children": [
+            {
+              "id": "host",
+              "type": "text",
+              "label": {
+                "en": "Wi-Fi module IP address",
+                "cs": "IP adresa WiFi modulu",
+                "de": "IP-Adresse des WLAN-Moduls"
+              },
+              "value": "",
+              "hint": {
+                "en": "Tip: reserve this address for the module in your router, so it never changes.",
+                "cs": "Tip: zarezervuj modulu tuto adresu v routeru (DHCP rezervace), aby se neměnila.",
+                "de": "Tipp: Reserviere die Adresse im Router für das Modul, damit sie sich nicht ändert."
+              }
+            },
+            {
+              "id": "port",
+              "type": "number",
+              "label": {
+                "en": "Port",
+                "cs": "Port",
+                "de": "Port"
+              },
+              "value": 8899,
+              "min": 1,
+              "max": 65535
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Behaviour",
+            "cs": "Chování",
+            "de": "Verhalten"
+          },
+          "children": [
+            {
+              "id": "update_interval",
+              "type": "number",
+              "label": {
+                "en": "Update interval",
+                "cs": "Interval aktualizace",
+                "de": "Aktualisierungsintervall"
+              },
+              "units": {
+                "en": "s"
+              },
+              "value": 5,
+              "min": 1,
+              "max": 60,
+              "hint": {
+                "en": "The regulator sends data every second; Homey stores it at most this often.",
+                "cs": "Regulátor posílá data každou sekundu, Homey je ukládá nejvýš takhle často.",
+                "de": "Der Regler sendet jede Sekunde Daten; Homey speichert sie höchstens so oft."
+              }
+            },
+            {
+              "id": "offline_timeout",
+              "type": "number",
+              "label": {
+                "en": "Regulator off after",
+                "cs": "Regulátor vypnutý po",
+                "de": "Regler aus nach"
+              },
+              "units": {
+                "en": "s"
+              },
+              "value": 60,
+              "min": 10,
+              "max": 600,
+              "hint": {
+                "en": "Without data for this long, the regulator counts as switched off (power 0, the 'Regulator switched off' flow card fires).",
+                "cs": "Když tak dlouho nepřijdou data, bere se regulátor jako vypnutý (výkon 0, spustí se karta 'Regulátor se vypnul').",
+                "de": "Ohne Daten für diese Zeit gilt der Regler als ausgeschaltet (Leistung 0, die Karte 'Regler hat sich ausgeschaltet' wird ausgelöst)."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Diagnostics",
+            "cs": "Diagnostika",
+            "de": "Diagnose"
+          },
+          "children": [
+            {
+              "id": "connection_state",
+              "type": "label",
+              "label": {
+                "en": "Connection",
+                "cs": "Spojení",
+                "de": "Verbindung"
+              },
+              "value": "-"
+            },
+            {
+              "id": "last_seen",
+              "type": "label",
+              "label": {
+                "en": "Last data received",
+                "cs": "Poslední data",
+                "de": "Letzte Daten"
+              },
+              "value": "-"
+            },
+            {
+              "id": "last_line",
+              "type": "label",
+              "label": {
+                "en": "Last data line",
+                "cs": "Poslední řádek dat",
+                "de": "Letzte Datenzeile"
+              },
+              "value": "-"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "solareco_energy_today": {
+      "type": "number",
+      "title": {
+        "en": "Produced today",
+        "cs": "Vyrobeno dnes",
+        "de": "Heute erzeugt"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/energy_today.svg"
+    },
+    "solareco_target_voltage": {
+      "type": "number",
+      "title": {
+        "en": "MPPT voltage",
+        "cs": "MPPT napětí",
+        "de": "MPPT-Spannung"
+      },
+      "units": {
+        "en": "V"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/target_voltage.svg"
+    },
+    "solareco_pulse_width": {
+      "type": "number",
+      "title": {
+        "en": "Pulse width",
+        "cs": "Šířka pulzu",
+        "de": "Pulsbreite"
+      },
+      "units": {
+        "en": "µs"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/pulse_width.svg"
+    },
+    "solareco_relay": {
+      "type": "boolean",
+      "title": {
+        "en": "Relay",
+        "cs": "Relé",
+        "de": "Relais"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Relay switched on",
+        "cs": "Relé sepnulo",
+        "de": "Relais eingeschaltet"
+      },
+      "insightsTitleFalse": {
+        "en": "Relay switched off",
+        "cs": "Relé vypnulo",
+        "de": "Relais ausgeschaltet"
+      },
+      "icon": "/assets/capabilities/relay.svg"
+    },
+    "solareco_fan": {
+      "type": "boolean",
+      "title": {
+        "en": "Fan",
+        "cs": "Ventilátor",
+        "de": "Lüfter"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Fan switched on",
+        "cs": "Ventilátor zapnut",
+        "de": "Lüfter eingeschaltet"
+      },
+      "insightsTitleFalse": {
+        "en": "Fan switched off",
+        "cs": "Ventilátor vypnut",
+        "de": "Lüfter ausgeschaltet"
+      },
+      "icon": "/assets/capabilities/fan.svg"
+    },
+    "solareco_running": {
+      "type": "boolean",
+      "title": {
+        "en": "Regulator running",
+        "cs": "Regulátor běží",
+        "de": "Regler aktiv"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Regulator switched on",
+        "cs": "Regulátor se zapnul",
+        "de": "Regler eingeschaltet"
+      },
+      "insightsTitleFalse": {
+        "en": "Regulator switched off",
+        "cs": "Regulátor se vypnul",
+        "de": "Regler ausgeschaltet"
+      },
+      "icon": "/assets/capabilities/running.svg"
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "relay_turned_on",
+        "title": {
+          "en": "Relay switched on",
+          "cs": "Relé sepnulo",
+          "de": "Relais hat eingeschaltet"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=regulator"
+          }
+        ]
+      },
+      {
+        "id": "relay_turned_off",
+        "title": {
+          "en": "Relay switched off",
+          "cs": "Relé vypnulo",
+          "de": "Relais hat ausgeschaltet"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=regulator"
+          }
+        ]
+      },
+      {
+        "id": "regulator_started",
+        "title": {
+          "en": "Regulator switched on (production started)",
+          "cs": "Regulátor se zapnul (začala výroba)",
+          "de": "Regler hat eingeschaltet (Produktion begonnen)"
+        },
+        "tokens": [
+          {
+            "name": "energy_today",
+            "type": "number",
+            "title": {
+              "en": "Produced today (kWh)",
+              "cs": "Vyrobeno dnes (kWh)",
+              "de": "Heute erzeugt (kWh)"
+            },
+            "example": 0.0
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=regulator"
+          }
+        ]
+      },
+      {
+        "id": "regulator_stopped",
+        "title": {
+          "en": "Regulator switched off (production ended)",
+          "cs": "Regulátor se vypnul (konec výroby)",
+          "de": "Regler hat ausgeschaltet (Produktion beendet)"
+        },
+        "hint": {
+          "en": "Fires when no data arrives for the time set in the device settings, usually in the evening. The token holds the day's production.",
+          "cs": "Spustí se, když po dobu nastavenou v zařízení nepřijdou data, typicky večer. Token obsahuje denní výrobu.",
+          "de": "Wird ausgelöst, wenn für die eingestellte Zeit keine Daten kommen, meist abends. Das Token enthält die Tagesproduktion."
+        },
+        "tokens": [
+          {
+            "name": "energy_today",
+            "type": "number",
+            "title": {
+              "en": "Produced today (kWh)",
+              "cs": "Vyrobeno dnes (kWh)",
+              "de": "Heute erzeugt (kWh)"
+            },
+            "example": 4.2
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=regulator"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "relay_is_on",
+        "title": {
+          "en": "Relay !{{is|isn't}} on",
+          "cs": "Relé !{{je|není}} sepnuté",
+          "de": "Relais !{{ist|ist nicht}} eingeschaltet"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=regulator"
+          }
+        ]
+      },
+      {
+        "id": "fan_is_on",
+        "title": {
+          "en": "Fan !{{is|isn't}} running",
+          "cs": "Ventilátor !{{běží|neběží}}",
+          "de": "Lüfter !{{läuft|läuft nicht}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=regulator"
+          }
+        ]
+      },
+      {
+        "id": "regulator_running",
+        "title": {
+          "en": "Regulator !{{is|isn't}} running",
+          "cs": "Regulátor !{{běží|neběží}}",
+          "de": "Regler !{{ist|ist nicht}} aktiv"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=regulator"
+          }
+        ]
+      },
+      {
+        "id": "power_above",
+        "title": {
+          "en": "PV power !{{is|isn't}} above ...",
+          "cs": "Výkon FV !{{je|není}} nad ...",
+          "de": "PV-Leistung !{{ist|ist nicht}} über ..."
+        },
+        "titleFormatted": {
+          "en": "PV power !{{is|isn't}} above [[power]] W",
+          "cs": "Výkon FV !{{je|není}} nad [[power]] W",
+          "de": "PV-Leistung !{{ist|ist nicht}} über [[power]] W"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=regulator"
+          },
+          {
+            "type": "number",
+            "name": "power",
+            "min": 0,
+            "max": 10000,
+            "step": 1,
+            "placeholder": {
+              "en": "Watts",
+              "cs": "Watty",
+              "de": "Watt"
+            }
+          }
+        ]
+      },
+      {
+        "id": "energy_today_above",
+        "title": {
+          "en": "Produced today !{{is|isn't}} more than ...",
+          "cs": "Dnes vyrobeno !{{je|není}} víc než ...",
+          "de": "Heute erzeugt !{{ist|ist nicht}} mehr als ..."
+        },
+        "titleFormatted": {
+          "en": "Produced today !{{is|isn't}} more than [[kwh]] kWh",
+          "cs": "Dnes vyrobeno !{{je|není}} víc než [[kwh]] kWh",
+          "de": "Heute erzeugt !{{ist|ist nicht}} mehr als [[kwh]] kWh"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=regulator"
+          },
+          {
+            "type": "number",
+            "name": "kwh",
+            "min": 0,
+            "max": 100,
+            "step": 0.1,
+            "placeholder": {
+              "en": "kWh",
+              "cs": "kWh",
+              "de": "kWh"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

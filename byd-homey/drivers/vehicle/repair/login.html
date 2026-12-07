@@ -1,0 +1,110 @@
+<header class="homey-header">
+  <h1 class="homey-title">Sign in to your BYD account</h1>
+  <p class="homey-subtitle">Use the same e-mail and password as in the BYD app.</p>
+</header>
+
+<form id="byd-login" class="homey-form" onsubmit="return false;">
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="byd-username">E-mail</label>
+    <input class="homey-form-input" id="byd-username" type="email" autocomplete="username" placeholder="you@example.com" />
+  </div>
+
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="byd-password">Password</label>
+    <input class="homey-form-input" id="byd-password" type="password" autocomplete="current-password" />
+  </div>
+
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="byd-country">Country of the account</label>
+    <select class="homey-form-select" id="byd-country"></select>
+  </div>
+
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="byd-pin">Control PIN (optional)</label>
+    <input class="homey-form-input" id="byd-pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN from BYD app &gt; Settings &gt; Security" />
+  </div>
+
+  <p class="byd-note">
+    BYD allows only one active login per account. Homey stays logged in, so the BYD app on your phone
+    would get logged out. Best practice: in the BYD app, share the car with a second account (authorised user),
+    set a control PIN for that account too, and sign in here with it.
+  </p>
+
+  <p id="byd-error" class="byd-error" style="display:none"></p>
+
+  <button id="byd-submit" class="homey-button-primary-full" type="button">Sign in</button>
+</form>
+
+<style>
+  .byd-note { font-size: 0.85em; opacity: 0.75; margin: 12px 0; line-height: 1.4; }
+  .byd-error { color: #d32f2f; margin: 8px 0; white-space: pre-wrap; }
+</style>
+
+<script type="application/javascript">
+  (function () {
+    var form = {
+      username: document.getElementById('byd-username'),
+      password: document.getElementById('byd-password'),
+      country: document.getElementById('byd-country'),
+      pin: document.getElementById('byd-pin'),
+      error: document.getElementById('byd-error'),
+      submit: document.getElementById('byd-submit'),
+    };
+    var preferredCountry = 'CZ';
+
+    function showError(message) {
+      form.error.textContent = message || '';
+      form.error.style.display = message ? 'block' : 'none';
+    }
+
+    function fillCountries() {
+      Homey.emit('countries').then(function (countries) {
+        form.country.innerHTML = '';
+        countries.forEach(function (c) {
+          var option = document.createElement('option');
+          option.value = c.code;
+          option.textContent = c.name;
+          if (c.code === preferredCountry) option.selected = true;
+          form.country.appendChild(option);
+        });
+      }).catch(function (err) { showError(err.message || String(err)); });
+    }
+
+    var isRepair = false;
+
+    // During a repair the current account is pre-filled.
+    Homey.emit('current').then(function (current) {
+      isRepair = !!(current && current.repair === true);
+      if (current && current.username) form.username.value = current.username;
+      if (current && current.country) preferredCountry = current.country;
+    }).catch(function () { /* not a repair session */ }).then(fillCountries);
+
+    form.submit.addEventListener('click', function () {
+      showError('');
+      var data = {
+        username: form.username.value.trim(),
+        password: form.password.value,
+        country: form.country.value,
+        pin: form.pin.value.trim(),
+      };
+      if (!data.username || !data.password) {
+        showError('Please enter e-mail and password.');
+        return;
+      }
+      form.submit.disabled = true;
+      form.submit.classList.add('is-loading');
+      Homey.emit('login', data).then(function () {
+        if (isRepair) {
+          Homey.done();
+        } else {
+          Homey.showView('list_devices');
+        }
+      }).catch(function (err) {
+        showError(err.message || String(err));
+      }).then(function () {
+        form.submit.disabled = false;
+        form.submit.classList.remove('is-loading');
+      });
+    });
+  })();
+</script>

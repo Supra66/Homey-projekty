@@ -1,0 +1,98 @@
+{
+  "name": {
+    "en": "Wallbox Pulsar"
+  },
+  "class": "evcharger",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "capabilities": [
+    "evcharger_charging",
+    "evcharger_charging_state",
+    "car_connected",
+    "wallbox_status",
+    "measure_power",
+    "meter_power",
+    "meter_power.session",
+    "charge_current_limit",
+    "locked"
+  ],
+  "capabilitiesOptions": {
+    "meter_power": {
+      "title": {
+        "en": "Total charged",
+        "de": "Gesamt geladen"
+      }
+    },
+    "meter_power.session": {
+      "title": {
+        "en": "Charged this session",
+        "de": "In dieser Sitzung geladen"
+      },
+      "insights": false
+    }
+  },
+  "energy": {
+    "evCharger": true,
+    "meterPowerImportedCapability": "meter_power"
+  },
+  "images": {
+    "small": "/drivers/pulsar/assets/images/small.png",
+    "large": "/drivers/pulsar/assets/images/large.png",
+    "xlarge": "/drivers/pulsar/assets/images/xlarge.png"
+  },
+  "icon": "/drivers/pulsar/assets/icon.svg",
+  "pair": [
+    {
+      "id": "login_credentials",
+      "template": "login_credentials",
+      "options": {
+        "usernameLabel": {
+          "en": "Wallbox e-mail",
+          "de": "Wallbox E-Mail"
+        },
+        "usernamePlaceholder": {
+          "en": "you@example.com"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "de": "Passwort"
+        },
+        "passwordPlaceholder": {
+          "en": "Password",
+          "de": "Passwort"
+        }
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "repair": [
+    {
+      "id": "login_credentials",
+      "template": "login_credentials",
+      "options": {
+        "usernameLabel": {
+          "en": "Wallbox e-mail",
+          "de": "Wallbox E-Mail"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "de": "Passwort"
+        }
+      }
+    }
+  ]
+}

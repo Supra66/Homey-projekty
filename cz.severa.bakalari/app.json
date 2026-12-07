@@ -1,0 +1,1215 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "cz.severa.bakalari",
+  "version": "1.4.1",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Bakaláři"
+  },
+  "description": {
+    "en": "Timetable, cancelled lessons, marks and school messages from the Czech school system"
+  },
+  "category": [
+    "tools"
+  ],
+  "tags": {
+    "en": [
+      "school",
+      "timetable",
+      "marks",
+      "Bakaláři",
+      "rozvrh",
+      "známky"
+    ]
+  },
+  "permissions": [],
+  "brandColor": "#1F5FA8",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Tomáš Severa"
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "announcement",
+        "title": {
+          "en": "Something new for any student"
+        },
+        "titleFormatted": {
+          "en": "Something new for any student: [[kind]]"
+        },
+        "hint": {
+          "en": "One card for all children. The Announcement tag is a ready-made sentence with all details, meant for a speaker or a notification."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "kind",
+            "title": {
+              "en": "What"
+            },
+            "values": [
+              {
+                "id": "important",
+                "label": {
+                  "en": "mark, homework, message or cancelled lesson"
+                }
+              },
+              {
+                "id": "all",
+                "label": {
+                  "en": "anything, incl. substitutions and room changes"
+                }
+              },
+              {
+                "id": "mark",
+                "label": {
+                  "en": "new mark"
+                }
+              },
+              {
+                "id": "homework",
+                "label": {
+                  "en": "new homework"
+                }
+              },
+              {
+                "id": "message",
+                "label": {
+                  "en": "new message"
+                }
+              },
+              {
+                "id": "cancelled",
+                "label": {
+                  "en": "cancelled lesson or day"
+                }
+              },
+              {
+                "id": "change",
+                "label": {
+                  "en": "substitution, room change or added lesson"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "announcement",
+            "type": "string",
+            "title": {
+              "en": "Announcement"
+            },
+            "example": "Sofie: zítra odpadá 5. hodina, Fyzika, od 11:50."
+          },
+          {
+            "name": "student",
+            "type": "string",
+            "title": {
+              "en": "Student"
+            },
+            "example": "Sofie"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "title": {
+              "en": "Type"
+            },
+            "example": "odpadá"
+          }
+        ]
+      },
+      {
+        "id": "readout",
+        "title": {
+          "en": "A text to read out is ready"
+        },
+        "hint": {
+          "en": "Fired by the \"Read out\" action of a student, in parts of at most 200 characters (the limit of Cast a text to Google), one after another. Put your speaker's card here."
+        },
+        "tokens": [
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Text"
+            },
+            "example": "Zítra má Sofie 6 hodin, od 8:00 do 13:25."
+          },
+          {
+            "name": "student",
+            "type": "string",
+            "title": {
+              "en": "Student"
+            },
+            "example": "Sofie"
+          },
+          {
+            "name": "part",
+            "type": "number",
+            "title": {
+              "en": "Part"
+            },
+            "example": 1
+          },
+          {
+            "name": "parts",
+            "type": "number",
+            "title": {
+              "en": "Parts"
+            },
+            "example": 2
+          }
+        ]
+      },
+      {
+        "id": "lesson_cancelled",
+        "title": {
+          "en": "A lesson is cancelled"
+        },
+        "hint": {
+          "en": "Fires once as soon as a cancelled or removed lesson (today or later) appears in the timetable."
+        },
+        "tokens": [
+          {
+            "name": "student",
+            "type": "string",
+            "title": {
+              "en": "Student"
+            },
+            "example": "Anna"
+          },
+          {
+            "name": "subject",
+            "type": "string",
+            "title": {
+              "en": "Subject"
+            },
+            "example": "Matematika"
+          },
+          {
+            "name": "hours",
+            "type": "string",
+            "title": {
+              "en": "Lesson(s)"
+            },
+            "example": "3. hod"
+          },
+          {
+            "name": "time",
+            "type": "string",
+            "title": {
+              "en": "Time"
+            },
+            "example": "10:00 - 10:45"
+          },
+          {
+            "name": "date",
+            "type": "string",
+            "title": {
+              "en": "Date"
+            },
+            "example": "11. 11. 2026"
+          },
+          {
+            "name": "day",
+            "type": "string",
+            "title": {
+              "en": "Day"
+            },
+            "example": "zítra"
+          },
+          {
+            "name": "days_ahead",
+            "type": "number",
+            "title": {
+              "en": "Days ahead (0 = today)"
+            },
+            "example": 1
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "title": {
+              "en": "Description"
+            },
+            "example": "Odpadlá hodina"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=student"
+          }
+        ]
+      },
+      {
+        "id": "timetable_changed",
+        "title": {
+          "en": "Timetable changed"
+        },
+        "titleFormatted": {
+          "en": "Timetable changed: [[type]]"
+        },
+        "hint": {
+          "en": "Fires once for every new change in the timetable (today or later)."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=student"
+          },
+          {
+            "type": "dropdown",
+            "name": "type",
+            "title": {
+              "en": "Type"
+            },
+            "values": [
+              {
+                "id": "any",
+                "label": {
+                  "en": "any change"
+                }
+              },
+              {
+                "id": "cancelled",
+                "label": {
+                  "en": "cancelled lesson"
+                }
+              },
+              {
+                "id": "substitution",
+                "label": {
+                  "en": "substitution"
+                }
+              },
+              {
+                "id": "room",
+                "label": {
+                  "en": "room change"
+                }
+              },
+              {
+                "id": "added",
+                "label": {
+                  "en": "added lesson"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "student",
+            "type": "string",
+            "title": {
+              "en": "Student"
+            },
+            "example": "Anna"
+          },
+          {
+            "name": "subject",
+            "type": "string",
+            "title": {
+              "en": "Subject"
+            },
+            "example": "Matematika"
+          },
+          {
+            "name": "hours",
+            "type": "string",
+            "title": {
+              "en": "Lesson(s)"
+            },
+            "example": "3. hod"
+          },
+          {
+            "name": "time",
+            "type": "string",
+            "title": {
+              "en": "Time"
+            },
+            "example": "10:00 - 10:45"
+          },
+          {
+            "name": "date",
+            "type": "string",
+            "title": {
+              "en": "Date"
+            },
+            "example": "11. 11. 2026"
+          },
+          {
+            "name": "day",
+            "type": "string",
+            "title": {
+              "en": "Day"
+            },
+            "example": "zítra"
+          },
+          {
+            "name": "days_ahead",
+            "type": "number",
+            "title": {
+              "en": "Days ahead (0 = today)"
+            },
+            "example": 1
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "title": {
+              "en": "Description"
+            },
+            "example": "Odpadlá hodina"
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "title": {
+              "en": "Type of change"
+            },
+            "example": "odpadá"
+          }
+        ]
+      },
+      {
+        "id": "day_off",
+        "title": {
+          "en": "A whole school day is cancelled"
+        },
+        "hint": {
+          "en": "Fires when a day that had lessons now has none (school day off, class trip, added holiday)."
+        },
+        "tokens": [
+          {
+            "name": "student",
+            "type": "string",
+            "title": {
+              "en": "Student"
+            },
+            "example": "Anna"
+          },
+          {
+            "name": "date",
+            "type": "string",
+            "title": {
+              "en": "Date"
+            },
+            "example": "13. 11. 2026"
+          },
+          {
+            "name": "day",
+            "type": "string",
+            "title": {
+              "en": "Day"
+            },
+            "example": "v pátek"
+          },
+          {
+            "name": "days_ahead",
+            "type": "number",
+            "title": {
+              "en": "Days ahead (0 = today)"
+            },
+            "example": 3
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "title": {
+              "en": "Reason"
+            },
+            "example": "ředitelské volno"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=student"
+          }
+        ]
+      },
+      {
+        "id": "new_mark",
+        "title": {
+          "en": "A new mark was received"
+        },
+        "tokens": [
+          {
+            "name": "student",
+            "type": "string",
+            "title": {
+              "en": "Student"
+            },
+            "example": "Anna"
+          },
+          {
+            "name": "subject",
+            "type": "string",
+            "title": {
+              "en": "Subject"
+            },
+            "example": "Matematika"
+          },
+          {
+            "name": "mark",
+            "type": "string",
+            "title": {
+              "en": "Mark"
+            },
+            "example": "2"
+          },
+          {
+            "name": "caption",
+            "type": "string",
+            "title": {
+              "en": "Topic"
+            },
+            "example": "Zlomky"
+          },
+          {
+            "name": "mark_type",
+            "type": "string",
+            "title": {
+              "en": "Type"
+            },
+            "example": "písemka"
+          },
+          {
+            "name": "weight",
+            "type": "number",
+            "title": {
+              "en": "Weight"
+            },
+            "example": 5
+          },
+          {
+            "name": "date",
+            "type": "string",
+            "title": {
+              "en": "Date"
+            },
+            "example": "10. 11. 2026"
+          },
+          {
+            "name": "average",
+            "type": "string",
+            "title": {
+              "en": "Subject average"
+            },
+            "example": "1,75"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=student"
+          }
+        ]
+      },
+      {
+        "id": "new_message",
+        "title": {
+          "en": "A new Komens message arrived"
+        },
+        "tokens": [
+          {
+            "name": "student",
+            "type": "string",
+            "title": {
+              "en": "Student"
+            },
+            "example": "Anna"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "title": {
+              "en": "Title"
+            },
+            "example": "Třídní schůzky"
+          },
+          {
+            "name": "sender",
+            "type": "string",
+            "title": {
+              "en": "Sender"
+            },
+            "example": "Jana Nováková"
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Text"
+            },
+            "example": "Vážení rodiče, …"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=student"
+          }
+        ]
+      },
+      {
+        "id": "new_homework",
+        "title": {
+          "en": "New homework was assigned"
+        },
+        "tokens": [
+          {
+            "name": "student",
+            "type": "string",
+            "title": {
+              "en": "Student"
+            },
+            "example": "Anna"
+          },
+          {
+            "name": "subject",
+            "type": "string",
+            "title": {
+              "en": "Subject"
+            },
+            "example": "Český jazyk"
+          },
+          {
+            "name": "content",
+            "type": "string",
+            "title": {
+              "en": "Assignment"
+            },
+            "example": "Pracovní sešit str. 12"
+          },
+          {
+            "name": "due",
+            "type": "string",
+            "title": {
+              "en": "Due date"
+            },
+            "example": "12. 11. 2026"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=student"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "has_school",
+        "title": {
+          "en": "There !{{is|is no}} school"
+        },
+        "titleFormatted": {
+          "en": "There !{{is|is no}} school [[day]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=student"
+          },
+          {
+            "type": "dropdown",
+            "name": "day",
+            "title": {
+              "en": "Day"
+            },
+            "values": [
+              {
+                "id": "today",
+                "label": {
+                  "en": "today"
+                }
+              },
+              {
+                "id": "tomorrow",
+                "label": {
+                  "en": "tomorrow"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "has_cancelled",
+        "title": {
+          "en": "A lesson !{{is|is not}} cancelled"
+        },
+        "titleFormatted": {
+          "en": "A lesson !{{is|is not}} cancelled [[day]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=student"
+          },
+          {
+            "type": "dropdown",
+            "name": "day",
+            "title": {
+              "en": "Day"
+            },
+            "values": [
+              {
+                "id": "today",
+                "label": {
+                  "en": "today"
+                }
+              },
+              {
+                "id": "tomorrow",
+                "label": {
+                  "en": "tomorrow"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "has_subject",
+        "title": {
+          "en": "Subject !{{is|is not}} on the timetable"
+        },
+        "titleFormatted": {
+          "en": "[[subject]] !{{is|is not}} on the timetable [[day]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=student"
+          },
+          {
+            "type": "autocomplete",
+            "name": "subject",
+            "title": {
+              "en": "Subject"
+            },
+            "placeholder": {
+              "en": "Tělesná výchova"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "day",
+            "title": {
+              "en": "Day"
+            },
+            "values": [
+              {
+                "id": "today",
+                "label": {
+                  "en": "today"
+                }
+              },
+              {
+                "id": "tomorrow",
+                "label": {
+                  "en": "tomorrow"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "at_school",
+        "title": {
+          "en": "Lessons !{{are|are not}} in progress now"
+        },
+        "hint": {
+          "en": "True between the start of the first and the end of the last lesson today."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=student"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "refresh",
+        "title": {
+          "en": "Refresh data from Bakaláři"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=student"
+          }
+        ]
+      },
+      {
+        "id": "day_summary",
+        "title": {
+          "en": "Create a timetable summary"
+        },
+        "titleFormatted": {
+          "en": "Create a timetable summary for [[day]]"
+        },
+        "hint": {
+          "en": "Returns a sentence you can send as a notification or let a speaker read out."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=student"
+          },
+          {
+            "type": "dropdown",
+            "name": "day",
+            "title": {
+              "en": "Day"
+            },
+            "values": [
+              {
+                "id": "today",
+                "label": {
+                  "en": "today"
+                }
+              },
+              {
+                "id": "tomorrow",
+                "label": {
+                  "en": "tomorrow"
+                }
+              },
+              {
+                "id": "next",
+                "label": {
+                  "en": "the next school day"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "summary",
+            "type": "string",
+            "title": {
+              "en": "Summary"
+            },
+            "example": "Zítra má Anna 5 hodin, od 8:00 do 12:35. Změny: 3. hodina odpadá (Fyzika)."
+          }
+        ]
+      },
+      {
+        "id": "read_out",
+        "title": {
+          "en": "Read out an overview"
+        },
+        "titleFormatted": {
+          "en": "Read out [[what]]"
+        },
+        "hint": {
+          "en": "Builds a longer text and sends it, in parts, through the app card \"A text to read out is ready\". No 200-character limit: messages are read in full."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=student"
+          },
+          {
+            "type": "dropdown",
+            "name": "what",
+            "title": {
+              "en": "What"
+            },
+            "values": [
+              {
+                "id": "next",
+                "label": {
+                  "en": "the next school day (timetable, changes, homework, PE kit)"
+                }
+              },
+              {
+                "id": "today",
+                "label": {
+                  "en": "today's news (marks, homework, messages)"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Student"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "bakalari_next_lesson",
+        "bakalari_lessons_today",
+        "bakalari_school_start",
+        "bakalari_school_end",
+        "bakalari_cancelled_today",
+        "bakalari_lessons_tomorrow",
+        "bakalari_tomorrow_start",
+        "bakalari_cancelled_tomorrow",
+        "bakalari_average",
+        "bakalari_last_mark",
+        "bakalari_unread_messages",
+        "bakalari_open_homework",
+        "bakalari_summary_today",
+        "bakalari_summary_next"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/student/assets/images/small.png",
+        "large": "/drivers/student/assets/images/large.png",
+        "xlarge": "/drivers/student/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "login",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "prev": "login",
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "login"
+        }
+      ],
+      "id": "student",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Account"
+          },
+          "children": [
+            {
+              "id": "school_url",
+              "type": "label",
+              "label": {
+                "en": "School address"
+              },
+              "value": ""
+            },
+            {
+              "id": "username",
+              "type": "label",
+              "label": {
+                "en": "Username"
+              },
+              "value": ""
+            },
+            {
+              "id": "school_name",
+              "type": "label",
+              "label": {
+                "en": "School"
+              },
+              "value": ""
+            },
+            {
+              "id": "class_name",
+              "type": "label",
+              "label": {
+                "en": "Class"
+              },
+              "value": ""
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Behaviour"
+          },
+          "children": [
+            {
+              "id": "spoken_name",
+              "type": "text",
+              "label": {
+                "en": "Name in announcements"
+              },
+              "value": "",
+              "hint": {
+                "en": "Used in announcements, the day summary and the Student tag, e.g. 'Sofie'. Empty = device name."
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Update interval"
+              },
+              "value": 30,
+              "min": 10,
+              "max": 240,
+              "units": {
+                "en": "min"
+              },
+              "hint": {
+                "en": "How often Bakaláři is checked during the day. Between 22:00 and 5:30 it is checked at most every 2 hours."
+              }
+            },
+            {
+              "id": "text_language",
+              "type": "dropdown",
+              "label": {
+                "en": "Language of generated texts"
+              },
+              "value": "cs",
+              "values": [
+                {
+                  "id": "cs",
+                  "label": {
+                    "en": "Čeština"
+                  }
+                },
+                {
+                  "id": "en",
+                  "label": {
+                    "en": "English"
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Language of the day summary, the 'Next lesson' value and Flow tags such as the day ('zítra')."
+              }
+            },
+            {
+              "id": "komens_enabled",
+              "type": "checkbox",
+              "label": {
+                "en": "Check Komens messages"
+              },
+              "value": true
+            },
+            {
+              "id": "homework_enabled",
+              "type": "checkbox",
+              "label": {
+                "en": "Check homework"
+              },
+              "value": true
+            },
+            {
+              "id": "events_enabled",
+              "type": "checkbox",
+              "label": {
+                "en": "Check school events"
+              },
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "bakalari_average": {
+      "type": "number",
+      "title": {
+        "en": "Grade average"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/average.svg",
+      "decimals": 2,
+      "insights": true
+    },
+    "bakalari_cancelled_today": {
+      "type": "number",
+      "title": {
+        "en": "Cancelled today"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/cancelled_today.svg",
+      "decimals": 0,
+      "insights": false
+    },
+    "bakalari_cancelled_tomorrow": {
+      "type": "number",
+      "title": {
+        "en": "Cancelled tomorrow"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/cancelled_tomorrow.svg",
+      "decimals": 0,
+      "insights": false
+    },
+    "bakalari_last_mark": {
+      "type": "string",
+      "title": {
+        "en": "Latest mark"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/last_mark.svg"
+    },
+    "bakalari_lessons_today": {
+      "type": "number",
+      "title": {
+        "en": "Lessons today"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/lessons_today.svg",
+      "decimals": 0,
+      "insights": false
+    },
+    "bakalari_lessons_tomorrow": {
+      "type": "number",
+      "title": {
+        "en": "Lessons tomorrow"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/lessons_tomorrow.svg",
+      "decimals": 0,
+      "insights": false
+    },
+    "bakalari_next_lesson": {
+      "type": "string",
+      "title": {
+        "en": "Next lesson"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/next_lesson.svg"
+    },
+    "bakalari_open_homework": {
+      "type": "number",
+      "title": {
+        "en": "Open homework"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/open_homework.svg",
+      "decimals": 0,
+      "insights": false
+    },
+    "bakalari_school_end": {
+      "type": "string",
+      "title": {
+        "en": "School ends today"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/school_end.svg"
+    },
+    "bakalari_school_start": {
+      "type": "string",
+      "title": {
+        "en": "School starts today"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/school_start.svg"
+    },
+    "bakalari_summary_next": {
+      "type": "string",
+      "title": {
+        "en": "Summary next school day"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/lessons_tomorrow.svg"
+    },
+    "bakalari_summary_today": {
+      "type": "string",
+      "title": {
+        "en": "Summary today"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/lessons_today.svg"
+    },
+    "bakalari_tomorrow_start": {
+      "type": "string",
+      "title": {
+        "en": "School starts tomorrow"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/tomorrow_start.svg"
+    },
+    "bakalari_unread_messages": {
+      "type": "number",
+      "title": {
+        "en": "Unread messages"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/unread_messages.svg",
+      "decimals": 0,
+      "insights": false
+    }
+  }
+}

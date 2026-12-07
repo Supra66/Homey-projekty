@@ -1,0 +1,614 @@
+{
+  "actions": [
+    {
+      "id": "play_preset",
+      "title": {
+        "en": "Play preset",
+        "de": "Preset abspielen",
+        "cs": "Spustit preset"
+      },
+      "titleFormatted": {
+        "en": "Play preset [[preset]]",
+        "de": "Preset [[preset]] abspielen",
+        "cs": "Spustit preset [[preset]]"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "preset",
+          "placeholder": {
+            "en": "Preset",
+            "de": "Preset",
+            "cs": "Preset"
+          }
+        }
+      ]
+    },
+    {
+      "id": "play_preset_number",
+      "title": {
+        "en": "Play preset number",
+        "de": "Preset Nummer abspielen",
+        "cs": "Spustit preset číslo"
+      },
+      "titleFormatted": {
+        "en": "Play preset number [[number]]",
+        "de": "Preset Nummer [[number]] abspielen",
+        "cs": "Spustit preset číslo [[number]]"
+      },
+      "hint": {
+        "en": "Useful with a number tag, e.g. in Advanced Flows.",
+        "de": "Praktisch mit einem Zahlen-Tag, z. B. in erweiterten Flows.",
+        "cs": "Hodí se s číselnou proměnnou, např. v pokročilých Flow."
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "number",
+          "min": 1,
+          "max": 12,
+          "step": 1,
+          "placeholder": {
+            "en": "1–12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "play_station",
+      "title": {
+        "en": "Play a radio station",
+        "de": "Radiosender abspielen",
+        "cs": "Přehrát rádio"
+      },
+      "titleFormatted": {
+        "en": "Play [[station]]",
+        "de": "[[station]] abspielen",
+        "cs": "Přehrát [[station]]"
+      },
+      "hint": {
+        "en": "A station from My radio stations in the app settings.",
+        "de": "Ein Sender aus Meine Radiosender in den App-Einstellungen.",
+        "cs": "Rádio ze seznamu Moje rádia v nastavení aplikace."
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "station",
+          "placeholder": {
+            "en": "Station",
+            "de": "Sender",
+            "cs": "Rádio"
+          }
+        }
+      ]
+    },
+    {
+      "id": "refresh_presets",
+      "title": {
+        "en": "Reload preset names",
+        "de": "Preset-Namen neu laden",
+        "cs": "Znovu načíst názvy presetů"
+      }
+    },
+    {
+      "id": "set_source",
+      "title": {
+        "en": "Set input",
+        "cs": "Přepnout vstup",
+        "de": "Eingang wählen"
+      },
+      "titleFormatted": {
+        "en": "Set input to [[source]]",
+        "cs": "Přepnout vstup na [[source]]",
+        "de": "Eingang auf [[source]] stellen"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "source",
+          "placeholder": {
+            "en": "Input",
+            "cs": "Vstup",
+            "de": "Eingang"
+          }
+        }
+      ]
+    },
+    {
+      "id": "play_url",
+      "title": {
+        "en": "Play stream / file URL",
+        "cs": "Přehrát stream / soubor z URL",
+        "de": "Stream / Datei-URL abspielen"
+      },
+      "titleFormatted": {
+        "en": "Play [[url]]",
+        "cs": "Přehrát [[url]]",
+        "de": "[[url]] abspielen"
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "url",
+          "placeholder": {
+            "en": "http://…",
+            "cs": "http://…",
+            "de": "http://…"
+          }
+        }
+      ]
+    },
+    {
+      "id": "play_playlist",
+      "title": {
+        "en": "Play M3U playlist",
+        "cs": "Přehrát playlist M3U",
+        "de": "M3U-Playlist abspielen"
+      },
+      "titleFormatted": {
+        "en": "Play playlist [[url]]",
+        "cs": "Přehrát playlist [[url]]",
+        "de": "Playlist [[url]] abspielen"
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "url",
+          "placeholder": {
+            "en": "http://…",
+            "cs": "http://…",
+            "de": "http://…"
+          }
+        }
+      ]
+    },
+    {
+      "id": "play_announcement",
+      "title": {
+        "en": "Play announcement sound",
+        "cs": "Přehrát oznámení",
+        "de": "Durchsage abspielen"
+      },
+      "titleFormatted": {
+        "en": "Play announcement [[url]]",
+        "cs": "Přehrát oznámení [[url]]",
+        "de": "Durchsage [[url]] abspielen"
+      },
+      "hint": {
+        "en": "Plays a sound file over the current music, which is turned down meanwhile. Works on the Wi-Fi/USB input.",
+        "cs": "Přehraje zvukový soubor přes právě hrající hudbu, která se mezitím ztiší. Funguje na vstupu Wi-Fi/USB.",
+        "de": "Spielt eine Tondatei über die laufende Musik, die währenddessen leiser wird. Funktioniert am WLAN/USB-Eingang."
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "url",
+          "placeholder": {
+            "en": "http://…",
+            "cs": "http://…",
+            "de": "http://…"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_playback",
+      "title": {
+        "en": "Stop playback",
+        "cs": "Zastavit přehrávání",
+        "de": "Wiedergabe stoppen"
+      }
+    },
+    {
+      "id": "set_volume_relative",
+      "title": {
+        "en": "Change volume by",
+        "cs": "Změnit hlasitost o",
+        "de": "Lautstärke ändern um"
+      },
+      "titleFormatted": {
+        "en": "Change volume by [[delta]] %",
+        "cs": "Změnit hlasitost o [[delta]] %",
+        "de": "Lautstärke um [[delta]] % ändern"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "delta",
+          "placeholder": {
+            "en": "±",
+            "cs": "±",
+            "de": "±"
+          },
+          "min": -100,
+          "max": 100,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "fade_volume",
+      "title": {
+        "en": "Fade volume",
+        "cs": "Plynule změnit hlasitost",
+        "de": "Lautstärke überblenden"
+      },
+      "titleFormatted": {
+        "en": "Fade volume to [[volume]] % in [[seconds]] s",
+        "cs": "Plynule změnit hlasitost na [[volume]] % za [[seconds]] s",
+        "de": "Lautstärke in [[seconds]] s auf [[volume]] % überblenden"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "volume",
+          "placeholder": {
+            "en": "%",
+            "cs": "%",
+            "de": "%"
+          },
+          "min": 0,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "type": "number",
+          "name": "seconds",
+          "placeholder": {
+            "en": "s",
+            "cs": "s",
+            "de": "s"
+          },
+          "min": 1,
+          "max": 3600,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "set_bass",
+      "title": {
+        "en": "Set bass",
+        "cs": "Nastavit basy",
+        "de": "Bass einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set bass to [[value]] dB",
+        "cs": "Nastavit basy na [[value]] dB",
+        "de": "Bass auf [[value]] dB stellen"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "value",
+          "placeholder": {
+            "en": "dB",
+            "cs": "dB",
+            "de": "dB"
+          },
+          "min": -10,
+          "max": 10,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "set_treble",
+      "title": {
+        "en": "Set treble",
+        "cs": "Nastavit výšky",
+        "de": "Höhen einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set treble to [[value]] dB",
+        "cs": "Nastavit výšky na [[value]] dB",
+        "de": "Höhen auf [[value]] dB stellen"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "value",
+          "placeholder": {
+            "en": "dB",
+            "cs": "dB",
+            "de": "dB"
+          },
+          "min": -10,
+          "max": 10,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "set_balance",
+      "title": {
+        "en": "Set balance",
+        "cs": "Nastavit vyvážení",
+        "de": "Balance einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set balance to [[value]]",
+        "cs": "Nastavit vyvážení na [[value]]",
+        "de": "Balance auf [[value]] stellen"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "value",
+          "placeholder": {
+            "en": "−100…100",
+            "cs": "−100…100",
+            "de": "−100…100"
+          },
+          "min": -100,
+          "max": 100,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "set_virtual_bass",
+      "title": {
+        "en": "Virtual bass",
+        "cs": "Virtuální basy",
+        "de": "Virtueller Bass"
+      },
+      "titleFormatted": {
+        "en": "Switch virtual bass [[state]]",
+        "cs": "Virtuální basy: [[state]]",
+        "de": "Virtuellen Bass [[state]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "state",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "On",
+                "cs": "Zapnout",
+                "de": "Ein"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Off",
+                "cs": "Vypnout",
+                "de": "Aus"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_led",
+      "title": {
+        "en": "LED / display",
+        "cs": "LED / displej",
+        "de": "LED / Display"
+      },
+      "titleFormatted": {
+        "en": "Switch LED / display [[state]]",
+        "cs": "LED / displej: [[state]]",
+        "de": "LED / Display [[state]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "state",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "On",
+                "cs": "Zapnout",
+                "de": "Ein"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Off",
+                "cs": "Vypnout",
+                "de": "Aus"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_eq",
+      "title": {
+        "en": "Set equalizer",
+        "cs": "Nastavit ekvalizér",
+        "de": "Equalizer einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set equalizer to [[eq]]",
+        "cs": "Nastavit ekvalizér na [[eq]]",
+        "de": "Equalizer auf [[eq]] stellen"
+      },
+      "hint": {
+        "en": "Lists the EQ presets stored on the board (newer boards only).",
+        "cs": "Nabídne předvolby ekvalizéru uložené v desce (jen novější desky).",
+        "de": "Zeigt die auf der Platine gespeicherten EQ-Voreinstellungen (nur neuere Platinen)."
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "eq",
+          "placeholder": {
+            "en": "Equalizer",
+            "cs": "Ekvalizér",
+            "de": "Equalizer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sleep_timer",
+      "title": {
+        "en": "Switch off after",
+        "cs": "Vypnout za",
+        "de": "Ausschalten nach"
+      },
+      "titleFormatted": {
+        "en": "Switch off after [[minutes]] min",
+        "cs": "Vypnout za [[minutes]] min",
+        "de": "Nach [[minutes]] min ausschalten"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "minutes",
+          "placeholder": {
+            "en": "min",
+            "cs": "min",
+            "de": "Min."
+          },
+          "min": 1,
+          "max": 1440,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "cancel_sleep_timer",
+      "title": {
+        "en": "Cancel switch-off timer",
+        "cs": "Zrušit časovač vypnutí",
+        "de": "Ausschalt-Timer abbrechen"
+      }
+    },
+    {
+      "id": "join_group",
+      "title": {
+        "en": "Join multiroom group",
+        "cs": "Připojit do skupiny multiroom",
+        "de": "Multiroom-Gruppe beitreten"
+      },
+      "titleFormatted": {
+        "en": "Join the group of [[host]]",
+        "cs": "Připojit do skupiny přístroje [[host]]",
+        "de": "Der Gruppe von [[host]] beitreten"
+      },
+      "hint": {
+        "en": "This device then plays what the host plays.",
+        "cs": "Tento přístroj pak hraje totéž co hlavní.",
+        "de": "Dieses Gerät spielt dann dasselbe wie das Hauptgerät."
+      },
+      "args": [
+        {
+          "type": "device",
+          "name": "host",
+          "placeholder": {
+            "en": "Host device",
+            "cs": "Hlavní přístroj",
+            "de": "Hauptgerät"
+          },
+          "filter": "driver_id=preset_player"
+        }
+      ]
+    },
+    {
+      "id": "leave_group",
+      "title": {
+        "en": "Leave multiroom group",
+        "cs": "Odpojit ze skupiny multiroom",
+        "de": "Multiroom-Gruppe verlassen"
+      }
+    },
+    {
+      "id": "ungroup",
+      "title": {
+        "en": "Dissolve multiroom group",
+        "cs": "Rozpustit skupinu multiroom",
+        "de": "Multiroom-Gruppe auflösen"
+      }
+    },
+    {
+      "id": "reboot",
+      "title": {
+        "en": "Restart device",
+        "cs": "Restartovat přístroj",
+        "de": "Gerät neu starten"
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "id": "source_changed",
+      "title": {
+        "en": "The input changed",
+        "cs": "Vstup se změnil",
+        "de": "Der Eingang hat sich geändert"
+      },
+      "tokens": [
+        {
+          "name": "source",
+          "type": "string",
+          "title": {
+            "en": "Input",
+            "cs": "Vstup",
+            "de": "Eingang"
+          },
+          "example": "LINE IN"
+        },
+        {
+          "name": "source_id",
+          "type": "string",
+          "title": {
+            "en": "Input code",
+            "cs": "Kód vstupu",
+            "de": "Eingangscode"
+          },
+          "example": "LINE-IN"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "source_is",
+      "title": {
+        "en": "Input is",
+        "cs": "Vstup je",
+        "de": "Eingang ist"
+      },
+      "titleFormatted": {
+        "en": "Input !{{is|is not}} [[source]]",
+        "cs": "Vstup !{{je|není}} [[source]]",
+        "de": "Eingang !{{ist|ist nicht}} [[source]]"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "source",
+          "placeholder": {
+            "en": "Input",
+            "cs": "Vstup",
+            "de": "Eingang"
+          }
+        }
+      ]
+    },
+    {
+      "id": "is_in_group",
+      "title": {
+        "en": "Is in a multiroom group",
+        "cs": "Je ve skupině multiroom",
+        "de": "Ist in einer Multiroom-Gruppe"
+      },
+      "titleFormatted": {
+        "en": "!{{Is|Is not}} in a multiroom group",
+        "cs": "!{{Je|Není}} ve skupině multiroom",
+        "de": "!{{Ist|Ist nicht}} in einer Multiroom-Gruppe"
+      }
+    }
+  ]
+}

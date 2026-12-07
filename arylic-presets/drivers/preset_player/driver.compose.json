@@ -1,0 +1,621 @@
+{
+  "name": {
+    "en": "Arylic player",
+    "cs": "Arylic přehrávač",
+    "de": "Arylic-Player"
+  },
+  "class": "speaker",
+  "capabilities": [
+    "onoff",
+    "speaker_playing",
+    "speaker_prev",
+    "speaker_next",
+    "volume_set",
+    "volume_mute",
+    "volume_up",
+    "volume_down",
+    "speaker_shuffle",
+    "speaker_repeat",
+    "speaker_track",
+    "speaker_artist",
+    "speaker_album",
+    "speaker_duration",
+    "speaker_position",
+    "arylic_source",
+    "arylic_preset",
+    "arylic_station",
+    "button.refresh_presets",
+    "button.test_control",
+    "button.reboot"
+  ],
+  "capabilitiesOptions": {
+    "button.refresh_presets": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Reload presets",
+        "de": "Presets neu laden",
+        "cs": "Znovu načíst presety"
+      },
+      "desc": {
+        "en": "Read the preset names from the device again (after you change them in the 4STREAM app).",
+        "de": "Preset-Namen erneut vom Gerät lesen (nach Änderungen in der 4STREAM-App).",
+        "cs": "Znovu načte názvy presetů ze zařízení (po změně v aplikaci 4STREAM)."
+      }
+    },
+    "button.test_control": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Test power control",
+        "de": "Ein/Aus-Steuerung testen",
+        "cs": "Otestovat ovládání"
+      },
+      "desc": {
+        "en": "Asks the device board for its status over port 8899. Does not switch anything.",
+        "de": "Fragt den Status der Geräteplatine über Port 8899 ab. Schaltet nichts.",
+        "cs": "Vyžádá si od desky přístroje stav přes port 8899. Nic nevypíná."
+      }
+    },
+    "button.reboot": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Restart device",
+        "cs": "Restartovat přístroj",
+        "de": "Gerät neu starten"
+      },
+      "desc": {
+        "en": "Restarts the Arylic device. It is back after about a minute.",
+        "cs": "Restartuje Arylic. Asi za minutu je zpátky.",
+        "de": "Startet das Arylic-Gerät neu. Nach etwa einer Minute ist es wieder da."
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "/drivers/preset_player/assets/images/small.png",
+    "large": "/drivers/preset_player/assets/images/large.png",
+    "xlarge": "/drivers/preset_player/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "ip_entry"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Connection",
+        "de": "Verbindung",
+        "cs": "Připojení"
+      },
+      "children": [
+        {
+          "id": "address",
+          "type": "text",
+          "label": {
+            "en": "IP address",
+            "de": "IP-Adresse",
+            "cs": "IP adresa"
+          },
+          "hint": {
+            "en": "Usually updated automatically when the device gets a new IP.",
+            "de": "Wird normalerweise automatisch aktualisiert, wenn sich die IP ändert.",
+            "cs": "Při změně IP se obvykle aktualizuje sama."
+          },
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Power",
+        "de": "Ein/Aus",
+        "cs": "Napájení"
+      },
+      "children": [
+        {
+          "id": "power_mode",
+          "type": "dropdown",
+          "value": "standby",
+          "label": {
+            "en": "Switching off",
+            "de": "Ausschalten",
+            "cs": "Vypnutí"
+          },
+          "hint": {
+            "en": "Standby: puts the device to sleep (SYS:STANDBY). Some models can't be woken over the network – then use 'Audio output off' or 'Pause and mute'.",
+            "de": "Standby: versetzt das Gerät in den Ruhezustand (SYS:STANDBY). Manche Modelle lassen sich nicht über das Netzwerk wecken – dann 'Audioausgang aus' oder 'Pause und stumm' wählen.",
+            "cs": "Standby: uspí přístroj (SYS:STANDBY). Některé modely nejdou po síti probudit – pak zvol „Vypnout audio výstup“ nebo „Pauza a ztlumení“."
+          },
+          "values": [
+            {
+              "id": "standby",
+              "label": {
+                "en": "Standby",
+                "de": "Standby",
+                "cs": "Standby"
+              }
+            },
+            {
+              "id": "output",
+              "label": {
+                "en": "Audio output off",
+                "de": "Audioausgang aus",
+                "cs": "Vypnout audio výstup"
+              }
+            },
+            {
+              "id": "soft",
+              "label": {
+                "en": "Pause and mute",
+                "de": "Pause und stumm",
+                "cs": "Pauza a ztlumení"
+              }
+            }
+          ]
+        },
+        {
+          "id": "on_action",
+          "type": "dropdown",
+          "value": "resume",
+          "label": {
+            "en": "After switching on",
+            "de": "Nach dem Einschalten",
+            "cs": "Po zapnutí"
+          },
+          "values": [
+            {
+              "id": "resume",
+              "label": {
+                "en": "Continue playback",
+                "de": "Wiedergabe fortsetzen",
+                "cs": "Pokračovat v přehrávání"
+              }
+            },
+            {
+              "id": "last_preset",
+              "label": {
+                "en": "Play last preset or station",
+                "de": "Letztes Preset oder letzten Sender abspielen",
+                "cs": "Spustit poslední preset nebo rádio"
+              }
+            },
+            {
+              "id": "none",
+              "label": {
+                "en": "Nothing",
+                "de": "Nichts",
+                "cs": "Nic"
+              }
+            }
+          ]
+        },
+        {
+          "id": "power_diag",
+          "type": "label",
+          "value": "-",
+          "label": {
+            "en": "Last control exchange",
+            "de": "Letzte Steuerantwort",
+            "cs": "Poslední odpověď desky"
+          },
+          "hint": {
+            "en": "What was sent over port 8899 and what the device answered. Useful for troubleshooting.",
+            "de": "Was über Port 8899 gesendet wurde und was das Gerät geantwortet hat. Hilfreich bei Problemen.",
+            "cs": "Co se poslalo přes port 8899 a co přístroj odpověděl. Hodí se při ladění."
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Sound",
+        "cs": "Zvuk",
+        "de": "Klang"
+      },
+      "children": [
+        {
+          "id": "bass",
+          "type": "number",
+          "label": {
+            "en": "Bass (dB)",
+            "cs": "Basy (dB)",
+            "de": "Bass (dB)"
+          },
+          "value": 0,
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "hint": {
+            "en": "Read from the device and sent to it when you save. Features your board does not have are listed under Information.",
+            "cs": "Načte se z přístroje a při uložení se do něj odešle. Co tvoje deska nemá, je vypsané v sekci Informace.",
+            "de": "Wird vom Gerät gelesen und beim Speichern gesendet. Was die Platine nicht kann, steht unter Informationen."
+          }
+        },
+        {
+          "id": "treble",
+          "type": "number",
+          "label": {
+            "en": "Treble (dB)",
+            "cs": "Výšky (dB)",
+            "de": "Höhen (dB)"
+          },
+          "value": 0,
+          "min": -10,
+          "max": 10,
+          "step": 1
+        },
+        {
+          "id": "mid",
+          "type": "number",
+          "label": {
+            "en": "Mid (dB)",
+            "cs": "Středy (dB)",
+            "de": "Mitten (dB)"
+          },
+          "value": 0,
+          "min": -10,
+          "max": 10,
+          "step": 1
+        },
+        {
+          "id": "virtual_bass",
+          "type": "checkbox",
+          "label": {
+            "en": "Virtual bass",
+            "cs": "Virtuální basy",
+            "de": "Virtueller Bass"
+          },
+          "value": false
+        },
+        {
+          "id": "balance",
+          "type": "number",
+          "label": {
+            "en": "Balance (−100 left … 100 right)",
+            "cs": "Vyvážení (−100 vlevo … 100 vpravo)",
+            "de": "Balance (−100 links … 100 rechts)"
+          },
+          "value": 0,
+          "min": -100,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "id": "max_volume",
+          "type": "number",
+          "label": {
+            "en": "Maximum volume",
+            "cs": "Maximální hlasitost",
+            "de": "Maximale Lautstärke"
+          },
+          "value": 100,
+          "min": 30,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "id": "fixed_volume",
+          "type": "number",
+          "label": {
+            "en": "Fixed output level (0 = off)",
+            "cs": "Pevná výstupní úroveň (0 = vypnuto)",
+            "de": "Fester Ausgangspegel (0 = aus)"
+          },
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "hint": {
+            "en": "Locks the output at this level, e.g. when an external amplifier controls the volume. Careful: on boards with a built-in amplifier this fixes the speaker volume.",
+            "cs": "Zamkne výstup na této úrovni, třeba když hlasitost řídí externí zesilovač. Pozor: u desek s vestavěným zesilovačem tím zamkneš hlasitost reproduktorů.",
+            "de": "Fixiert den Ausgang auf diesen Pegel, z. B. wenn ein externer Verstärker die Lautstärke regelt. Achtung: bei Platinen mit eingebautem Verstärker fixiert das die Lautsprecherlautstärke."
+          }
+        },
+        {
+          "id": "volume_step",
+          "type": "number",
+          "label": {
+            "en": "Volume step of knob/remote",
+            "cs": "Krok hlasitosti knoflíku/ovladače",
+            "de": "Lautstärkeschritt von Drehknopf/Fernbedienung"
+          },
+          "value": 3,
+          "min": 0,
+          "max": 10,
+          "step": 1
+        },
+        {
+          "id": "eq_enabled",
+          "type": "checkbox",
+          "label": {
+            "en": "Equalizer on",
+            "cs": "Ekvalizér zapnutý",
+            "de": "Equalizer an"
+          },
+          "value": false
+        },
+        {
+          "id": "crossfilter",
+          "type": "checkbox",
+          "label": {
+            "en": "Crossover filter (high-pass main / low-pass sub)",
+            "cs": "Výhybka (horní propust hlavní / dolní propust sub)",
+            "de": "Frequenzweiche (Hochpass Haupt / Tiefpass Sub)"
+          },
+          "value": false
+        },
+        {
+          "id": "crossfilter_freq",
+          "type": "number",
+          "label": {
+            "en": "Crossover frequency (Hz)",
+            "cs": "Dělicí kmitočet výhybky (Hz)",
+            "de": "Trennfrequenz (Hz)"
+          },
+          "value": 80,
+          "min": 50,
+          "max": 300,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Device behaviour",
+        "cs": "Chování přístroje",
+        "de": "Geräteverhalten"
+      },
+      "children": [
+        {
+          "id": "led",
+          "type": "checkbox",
+          "label": {
+            "en": "LED / display on",
+            "cs": "LED / displej zapnutý",
+            "de": "LED / Display an"
+          },
+          "value": true
+        },
+        {
+          "id": "beep",
+          "type": "checkbox",
+          "label": {
+            "en": "Key beep",
+            "cs": "Pípnutí tlačítek",
+            "de": "Tastenton"
+          },
+          "value": true
+        },
+        {
+          "id": "power_on_source",
+          "type": "dropdown",
+          "label": {
+            "en": "Input after power-up",
+            "cs": "Vstup po zapnutí napájení",
+            "de": "Eingang nach dem Einschalten"
+          },
+          "value": "NET",
+          "values": [
+            {
+              "id": "NET",
+              "label": {
+                "en": "Wi-Fi / network",
+                "cs": "Wi-Fi / síť",
+                "de": "WLAN / Netzwerk"
+              }
+            },
+            {
+              "id": "LINE-IN",
+              "label": {
+                "en": "LINE IN",
+                "cs": "LINE IN",
+                "de": "LINE IN"
+              }
+            },
+            {
+              "id": "BT",
+              "label": {
+                "en": "Bluetooth",
+                "cs": "Bluetooth",
+                "de": "Bluetooth"
+              }
+            },
+            {
+              "id": "OPT",
+              "label": {
+                "en": "Optical",
+                "cs": "Optický",
+                "de": "Optisch"
+              }
+            },
+            {
+              "id": "COAX",
+              "label": {
+                "en": "Coaxial",
+                "cs": "Koaxiální",
+                "de": "Koaxial"
+              }
+            },
+            {
+              "id": "LINE-IN2",
+              "label": {
+                "en": "LINE IN 2",
+                "cs": "LINE IN 2",
+                "de": "LINE IN 2"
+              }
+            },
+            {
+              "id": "USBDAC",
+              "label": {
+                "en": "USB DAC",
+                "cs": "USB DAC",
+                "de": "USB-DAC"
+              }
+            },
+            {
+              "id": "HDMI",
+              "label": {
+                "en": "HDMI",
+                "cs": "HDMI",
+                "de": "HDMI"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mute_delay",
+          "type": "number",
+          "label": {
+            "en": "Auto-mute delay without signal",
+            "cs": "Prodleva automatického ztlumení bez signálu",
+            "de": "Verzögerung Auto-Stumm ohne Signal"
+          },
+          "value": 30,
+          "min": 0,
+          "max": 32767,
+          "step": 1,
+          "hint": {
+            "en": "Value as the board uses it (the documentation gives no unit).",
+            "cs": "Hodnota tak, jak ji používá deska (dokumentace jednotku neuvádí).",
+            "de": "Wert, wie ihn die Platine verwendet (die Dokumentation nennt keine Einheit)."
+          }
+        },
+        {
+          "id": "auto_switch",
+          "type": "checkbox",
+          "label": {
+            "en": "Switch back to previous input when the connection drops",
+            "cs": "Při ztrátě spojení přepnout zpět na předchozí vstup",
+            "de": "Bei Verbindungsverlust zum vorherigen Eingang zurück"
+          },
+          "value": false
+        },
+        {
+          "id": "autoplay",
+          "type": "checkbox",
+          "label": {
+            "en": "Resume last playlist after power-up",
+            "cs": "Po zapnutí pokračovat v posledním playlistu",
+            "de": "Nach dem Einschalten letzte Playlist fortsetzen"
+          },
+          "value": false
+        },
+        {
+          "id": "standby_on_power",
+          "type": "checkbox",
+          "label": {
+            "en": "Start in standby when powered",
+            "cs": "Po připojení napájení zůstat ve standby",
+            "de": "Nach Stromzufuhr im Standby starten"
+          },
+          "value": false
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Inputs",
+        "cs": "Vstupy",
+        "de": "Eingänge"
+      },
+      "children": [
+        {
+          "id": "hidden_sources",
+          "type": "text",
+          "label": {
+            "en": "Hide inputs",
+            "cs": "Skrýt vstupy",
+            "de": "Eingänge ausblenden"
+          },
+          "value": "",
+          "hint": {
+            "en": "Comma-separated, e.g. BT, USBDAC. Codes: NET, LINE-IN, BT, USB, OPT, COAX, LINE-IN2, HDMI, USBDAC.",
+            "cs": "Oddělené čárkou, např. BT, USBDAC. Kódy: NET, LINE-IN, BT, USB, OPT, COAX, LINE-IN2, HDMI, USBDAC.",
+            "de": "Durch Komma getrennt, z. B. BT, USBDAC. Codes: NET, LINE-IN, BT, USB, OPT, COAX, LINE-IN2, HDMI, USBDAC."
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Information",
+        "cs": "Informace",
+        "de": "Informationen"
+      },
+      "children": [
+        {
+          "id": "model",
+          "type": "label",
+          "label": {
+            "en": "Model",
+            "de": "Modell",
+            "cs": "Model"
+          },
+          "value": "-"
+        },
+        {
+          "id": "firmware",
+          "type": "label",
+          "label": {
+            "en": "Firmware",
+            "de": "Firmware",
+            "cs": "Firmware"
+          },
+          "value": "-"
+        },
+        {
+          "id": "preset_count",
+          "type": "label",
+          "label": {
+            "en": "Preset slots",
+            "de": "Preset-Plätze",
+            "cs": "Počet pozic"
+          },
+          "value": "-"
+        },
+        {
+          "id": "board_version",
+          "type": "label",
+          "label": {
+            "en": "Board (MCU) version",
+            "cs": "Verze desky (MCU)",
+            "de": "Platinen-Version (MCU)"
+          },
+          "value": "-"
+        },
+        {
+          "id": "board_unsupported",
+          "type": "label",
+          "label": {
+            "en": "Not supported by the board",
+            "cs": "Deska nepodporuje",
+            "de": "Von der Platine nicht unterstützt"
+          },
+          "value": "-"
+        }
+      ]
+    }
+  ]
+}

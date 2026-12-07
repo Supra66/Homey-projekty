@@ -1,0 +1,20 @@
+{
+  "1.1.1": {
+    "en": "First public release"
+  },
+  "1.1.2": {
+    "en": "First public release"
+  },
+  "1.1.4": {
+    "en": "Minimum update interval is now 5 minutes"
+  },
+  "1.1.6": {
+    "en": "Fixed minor buds"
+  },
+  "1.1.8": {
+    "en": "Fixed \"Not supported for this vehicle\" for shared cars after a BYD cloud change. Plug-in hybrids now also show fuel level, fuel range and fuel consumption."
+  },
+  "1.1.9": {
+    "en": "Fixes the location / \"at home\" for shared accounts (BYD error 8002), adds a \"Last location update\" line to the diagnostics, and fixes \"Repair\" in the device settings."
+  }
+}

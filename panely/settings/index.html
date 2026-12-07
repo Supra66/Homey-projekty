@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    body { padding-bottom: 40px; }
+    .card { border: 1px solid var(--homey-color-mono-100, #e5e7eb); border-radius: 12px; padding: 14px 16px; margin: 0 0 16px; }
+    .card h2 { margin: 0 0 4px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+    .muted { color: var(--homey-color-mono-500, #6b7280); font-size: 13px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #9ca3af; }
+    .dot.on { background: #16a34a; }
+    .grid { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; align-items: center; font-size: 14px; }
+    .grid code { font-size: 14px; user-select: all; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .lights { display: grid; gap: 4px; margin: 4px 0 2px; }
+    .lights label { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+    .picked { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 4px 0 8px; }
+    .pick { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; background: var(--homey-color-mono-050, #f6f7f9); font-size: 14px; }
+    .pick .n { flex: 1 1 auto; min-width: 0; }
+    .pick .i { color: var(--homey-color-mono-500, #6b7280); width: 22px; text-align: right; font-size: 13px; }
+    .pick button { border: 0; background: transparent; font-size: 17px; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; color: inherit; }
+    .pick button:disabled { opacity: .25; cursor: default; }
+    .pick button:not(:disabled):active { background: var(--homey-color-mono-100, #e5e7eb); }
+    .pick .body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .pick .l1, .pick .l2 { display: flex; gap: 6px; min-width: 0; align-items: center; }
+    .pick .l2 { flex-wrap: wrap; }
+    .pick .l1 .n { flex: 1 1 auto; min-width: 0; }
+    .pick input[type=text] { flex: 1 1 0; min-width: 0; width: 0; padding: 4px 6px; font-size: 14px; }
+    .pick .l2 input[type=text] { flex: 1 1 120px; width: auto; }
+    .pick select { flex: 0 1 auto; min-width: 0; width: auto; max-width: 100%; padding: 3px 4px; font-size: 13px; }
+    .add { flex-wrap: nowrap; }
+    .add select { flex: 1 1 auto; min-width: 0; }
+    .page { border: 1px solid var(--homey-color-mono-100, #e5e7eb); border-radius: 10px; padding: 8px 10px; margin: 8px 0; }
+    .pagehead { flex-wrap: nowrap; margin-bottom: 6px; }
+    .pagehead input { flex: 1 1 auto; min-width: 0; width: auto; font-weight: 600; }
+    .pagehead button, .pick button { border: 0; background: transparent; font-size: 17px; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; color: inherit; flex: 0 0 auto; }
+    .pagehead button:disabled { opacity: .25; cursor: default; }
+    .kind { font-size: 12px; color: var(--homey-color-mono-500, #6b7280); }
+    .summary { background: var(--homey-color-mono-050, #f6f7f9); border-radius: 8px; padding: 8px 10px; font-size: 13px; margin: 10px 0; }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .buttons button { flex: 1 1 auto; }
+    .error { color: #b91c1c; font-size: 13px; }
+    .ok { color: #15803d; font-size: 13px; }
+    ol.steps { padding-left: 20px; margin: 6px 0; font-size: 14px; }
+    ol.steps li { margin-bottom: 6px; }
+    details summary { cursor: pointer; font-weight: 600; margin: 4px 0 6px; }
+    select, input[type=text], input[type=number] { width: 100%; }
+    .field { margin: 10px 0 0; }
+    .field > label.lbl { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .members { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chip { display: inline-flex; align-items: center; gap: 2px; padding: 1px 2px 1px 8px; border-radius: 12px; background: #e3e8ef; color: #1f2937; font-size: 13px; }
+    .chip button { color: #1f2937 !important; background: transparent !important; }
+    .chip button { width: 22px !important; height: 22px !important; font-size: 13px !important; }
+    .pick .l3 { display: flex; gap: 6px; min-width: 0; align-items: center; }
+    .pick .l3 select { flex: 1 1 auto; }
+    .pick .l3 button { width: auto !important; font-size: 13px !important; padding: 0 8px; }
+    textarea[data-jsontext] { width: 100%; box-sizing: border-box; font-family: monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header class="homey-header">
+    <h1 class="homey-title">Nástěnné panely</h1>
+    <p class="homey-subtitle">Každý panel má své stránky s dlaždicemi: světla, zásuvky, rádio, termostaty, čidla a tlačítka pro flow.</p>
+  </header>
+
+  <div id="msg"></div>
+
+  <section class="card" id="connection">
+    <h2>Připojení panelů</h2>
+    <p class="muted">Tyto údaje zadej do panelu: jeho webová stránka → Configuration → MQTT.</p>
+    <div class="grid" id="brokerGrid"></div>
+    <div class="row field">
+      <input type="number" id="port" min="1024" max="65535" style="max-width:120px">
+      <button class="homey-button-secondary-small" id="savePort">Změnit port</button>
+    </div>
+    <details>
+      <summary>Jak připojit nový panel</summary>
+      <ol class="steps">
+        <li>Panel připoj kabelem USB-C k počítači a v Chrome nebo Edge otevři <code>https://nightly.openhasp.com</code>. Vyber <b>Guition ESP32-S3-4848S040</b>, zaškrtni <i>Erase device</i> a nahraj firmware.</li>
+        <li>Panel vytvoří Wi-Fi síť <code>plate_…</code>. Připoj se k ní mobilem, otevři <code>192.168.4.1</code> a zadej svou Wi-Fi.</li>
+        <li>Otevři IP adresu panelu v prohlížeči, jdi do <b>Configuration → MQTT</b>. Jako <b>Plate Name</b> zadej krátký název bez háčků a mezer (např. <code>kuchyn</code>), pak adresu, port, uživatele a heslo z této stránky. Ulož a restartuj panel.</li>
+        <li>V Homey přidej zařízení: <b>Zařízení → + → Nástěnné panely</b>. Panel se objeví, jakmile se připojí.</li>
+        <li>Panel v Homey zařaď do místnosti (nebo ji vyber tady níže), přidej mu dlaždice, zkontroluj rádio a klikni na <b>Uložit</b>.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="card" id="camevents">
+    <h2>Zvonek a pohyb venku</h2>
+    <p class="muted">Všechny panely se probudí a ukážou obraz z kamery. Pak se vrátí tam, kde byly. Dotyk obraz zavře. Zvonění má přednost: když někdo zazvoní během pohybu, přepne se na kameru zvonku.</p>
+    <div data-ev="ring"></div>
+    <div data-ev="motion"></div>
+    <p class="muted" id="evNote" style="margin:6px 0 0"></p>
+  </section>
+
+  <section class="card" id="weathercard">
+    <h2>Počasí</h2>
+    <p class="muted">Stránku Počasí přidáš panelu tlačítkem „+ Stránka Počasí“. Teď ukazuje meteostanici z Homey, předpověď je z Open-Meteo podle polohy Homey.</p>
+    <div class="field"><label class="lbl">Meteostanice</label>
+      <select class="homey-form-select" id="wxStation"></select></div>
+    <div class="row" style="gap:8px"><button class="homey-button-primary-small" id="wxSave">Uložit</button></div>
+    <p class="muted" id="wxNote" style="margin:6px 0 0"></p>
+  </section>
+
+  <section class="card" id="optcard">
+    <h2>Obal alba a logo rádia</h2>
+    <label class="row" style="gap:8px"><input type="checkbox" id="optArt"> Ukazovat na dlaždici Právě hraje a na stránce rádií</label>
+    <p class="muted" style="margin:4px 0 0">Panel si obrázek stahuje z Homey. Zatím vypnuté: po zapnutí se panely restartovaly, hledá se proč.</p>
+  </section>
+
+  <div id="unpaired"></div>
+  <div id="panels"></div>
+
+  <script type="text/javascript">
+    let H = null;
+    let STATE = null;
+
+    function esc(s) {
+      return String(s === null || s === undefined ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function api(method, path, body) {
+      return new Promise((resolve, reject) => {
+        H.api(method, path, body || null, (err, res) => (err ? reject(err) : resolve(res)));
+      });
+    }
+
+    function message(text, kind) {
+      const el = document.getElementById('msg');
+      el.innerHTML = text ? `<p class="${kind || 'ok'}">${esc(text)}</p>` : '';
+      if (text) setTimeout(() => { if (el.textContent === text) el.innerHTML = ''; }, 5000);
+    }
+
+    function zoneOptions(selected, deviceZone) {
+      const zones = STATE.zones;
+      const children = {};
+      zones.forEach(z => { (children[z.parent || ''] = children[z.parent || ''] || []).push(z); });
+      Object.values(children).forEach(list => list.sort((a, b) => a.name.localeCompare(b.name, 'cs')));
+      const auto = deviceZone ? `Podle zóny panelu v Homey (${esc(deviceZone)})` : '— vyber místnost —';
+      const out = [`<option value="">${auto}</option>`];
+      const walk = (parent, depth) => {
+        (children[parent] || []).forEach(z => {
+          const pad = '   '.repeat(depth);
+          out.push(`<option value="${esc(z.id)}" ${z.id === selected ? 'selected' : ''}>${pad}${esc(z.name)}</option>`);
+          walk(z.id, depth + 1);
+        });
+      };
+      walk('', 0);
+      return out.join('');
+    }
+
+    function deviceOptions(list, selected, noneLabel) {
+      const opts = [
+        `<option value="auto" ${selected === 'auto' ? 'selected' : ''}>Automaticky podle místnosti</option>`,
+        `<option value="none" ${selected === 'none' ? 'selected' : ''}>${noneLabel}</option>`,
+      ];
+      list.forEach(d => {
+        let note = d.arylic === false ? ' – jen hlasitost a přehrávání' : '';
+        if (d.cast) note = ' – hlasitost, přehrávání a Moje rádia';
+        opts.push(`<option value="${esc(d.id)}" ${d.id === selected ? 'selected' : ''}>${esc(d.name)}${d.zone ? ` (${esc(d.zone)})` : ''}${note}</option>`);
+      });
+      return opts.join('');
+    }
+
+    function wakeOptions(selected) {
+      const opts = [
+        `<option value="none" ${selected === 'none' ? 'selected' : ''}>Nebudit (jen dotykem)</option>`,
+        `<option value="auto" ${selected === 'auto' ? 'selected' : ''}>Automaticky – čidla pohybu v místnosti</option>`,
+      ];
+      (STATE.motions || []).forEach(d => {
+        opts.push(`<option value="${esc(d.id)}" ${d.id === selected ? 'selected' : ''}>${esc(d.name)}${d.zone ? ` (${esc(d.zone)})` : ''}</option>`);
+      });
+      return opts.join('');
+    }
+
+    /** Screen brightness in %; a value set from Homey (the panel device) shows as its own option. */
+    function brightnessOptions(cur) {
+      const v = String(cur || '100');
+      const list = ['100', '80', '60', '50', '40', '30', '20', '10'];
+      if (!list.includes(v)) list.push(v);
+      list.sort((a, b) => Number(b) - Number(a));
+      return list.map(x => `<option value="${x}"${x === v ? ' selected' : ''}>${x} %</option>`).join('');
+    }
+
+    function saverBrightnessOptions(cur) {
+      const v = String(cur || 'same');
+      const list = ['50', '30', '20', '10', '5'];
+      if (!['same', 'off'].includes(v) && !list.includes(v)) list.push(v);
+      list.sort((a, b) => Number(b) - Number(a));
+      return [`<option value="same"${v === 'same' ? ' selected' : ''}>Stejný jako obrazovka</option>`]
+        .concat(list.map(x => `<option value="${x}"${x === v ? ' selected' : ''}>${x} %</option>`))
+        .concat([`<option value="off"${v === 'off' ? ' selected' : ''}>Vypnout obrazovku</option>`]).join('');
+    }
+
+    function saverOptions(selected) {
+      const opts = [
+        `<option value="none" ${selected === 'none' ? 'selected' : ''}>Vypnutý</option>`,
+        `<option value="auto" ${!selected || selected === 'auto' ? 'selected' : ''}>Hodiny, datum, teplota – teploměr automaticky</option>`,
+      ];
+      (STATE.thermometers || []).forEach(d => {
+        opts.push(`<option value="${esc(d.id)}" ${d.id === selected ? 'selected' : ''}>Hodiny a ${esc(d.name)}${d.zone ? ` (${esc(d.zone)})` : ''}</option>`);
+      });
+      return opts.join('');
+    }
+
+    function renderBroker() {
+      const b = STATE.broker;
+      const status = b.running
+        ? '<span class="ok">běží</span>'
+        : `<span class="error">neběží${b.error ? ` – ${esc(b.error)}` : ''}</span>`;
+      document.getElementById('brokerGrid').innerHTML = `
+        <span>Broker (adresa)</span><code>${esc(b.address || 'IP adresa Homey')}</code>
+        <span>Port</span><code>${esc(b.port)}</code>
+        <span>Uživatel</span><code>${esc(b.username)}</code>
+        <span>Heslo</span><code>${esc(b.password)}</code>
+        <span>Stav</span><span>${status}</span>`;
+      document.getElementById('port').value = b.port;
+    }
+
+    function renderUnpaired() {
+      const el = document.getElementById('unpaired');
+      if (!STATE.unpaired.length) { el.innerHTML = ''; return; }
+      el.innerHTML = `<section class="card"><h2>Připojené, ale nepřidané panely</h2>
+        <p class="muted">Přidej je v Homey: Zařízení → + → Nástěnné panely.</p>
+        ${STATE.unpaired.map(p => `<div class="row"><span class="dot ${p.online ? 'on' : ''}"></span><b>${esc(p.node)}</b>
+          <span class="muted">${esc(p.ip || '')}</span></div>`).join('')}</section>`;
+    }
+
+    function plural(n, one, few, many) {
+      return `${n} ${n === 1 ? one : n > 1 && n < 5 ? few : many}`;
+    }
+
+    function summaryText(p) {
+      const r = p.resolved;
+      const count = r.pages.reduce((n, pg) => n + pg.tiles.length + (pg.kind === 'weather' ? 1 : 0), 0);
+      const lights = count
+        ? `${plural(r.pages.length, 'stránka', 'stránky', 'stránek')}: ${r.pages.map(pg => `${esc(pg.name)} (${pg.kind === 'weather' ? 'počasí' : pg.tiles.length})`).join(', ')}`
+        : 'žádné dlaždice';
+      const where = r.zone
+        ? ` <span class="muted">(${r.zoneSource === 'device' ? 'zóna panelu v Homey' : 'vybráno tady'}: ${esc(r.zone)})</span>`
+        : ' <span class="error">(místnost není vybraná)</span>';
+      return `Panel teď ukazuje: <b>${esc(r.title || 'bez místnosti')}</b>${where} · ${lights}`
+        + ` · rádio: ${r.radio ? esc(r.radio) : 'žádné'}`
+        + (r.radio ? ` · hlasitost a pauza: ${r.speaker ? esc(r.speaker) : 'není'}` : (r.speaker ? ` · zvuk: ${esc(r.speaker)}` : ''))
+        + (r.saver !== null && r.saver !== undefined ? ` · spořič: hodiny${r.saver ? ` a ${esc(r.saver)}` : ''}` : '')
+        + (r.wakeMode && r.wakeMode !== 'none'
+          ? ` · probudí ho pohyb: ${r.wake && r.wake.length ? r.wake.map(esc).join(', ') : '<span class="error">žádné čidlo nenalezeno</span>'}`
+          : '');
+    }
+
+    function renderPanels() {
+      const el = document.getElementById('panels');
+      if (!STATE.panels.length) {
+        el.innerHTML = `<section class="card"><h2>Zatím žádný panel</h2>
+          <p class="muted">Až panel připojíš podle návodu výše, přidej ho jako zařízení a nastav ho tady.</p></section>`;
+        return;
+      }
+      el.innerHTML = STATE.panels.map(p => {
+        const c = p.config;
+        const ip = p.ip ? `<a href="http://${esc(p.ip)}" target="_blank">${esc(p.ip)}</a>` : '';
+        return `<section class="card" data-node="${esc(p.node)}">
+          <h2><span class="dot ${p.online ? 'on' : ''}"></span>${esc(p.name)}</h2>
+          <p class="muted">MQTT název: ${esc(p.node)} ${ip ? '· ' + ip : ''} · ${p.online ? 'online' : 'offline'}</p>
+          ${restartsHtml(p.restarts)}
+
+          <div class="field"><label class="lbl">Místnost</label>
+            <select class="homey-form-select" data-k="zoneId">${zoneOptions(c.zoneId, p.deviceZone)}</select></div>
+          <div class="field"><label><input type="checkbox" data-k="includeSubzones" ${c.includeSubzones ? 'checked' : ''}> Včetně podřízených zón</label></div>
+
+          <div class="field"><label class="lbl">Stránky panelu</label>
+            <p class="muted" style="margin:0 0 4px">Každá stránka má dole na panelu svou záložku (u jedné stránky se záložky neukazují). Dlaždice jdou zleva doprava a shora dolů, na stránku se jich vejde 12.</p>
+            <div data-pages><span class="muted">Načítám…</span></div>
+            <div class="row" style="gap:8px"><button type="button" class="homey-button-secondary-small" data-ed="addpage">+ Přidat stránku</button>
+              <button type="button" class="homey-button-secondary-small" data-ed="addweather">+ Stránka Počasí</button></div>
+            <p class="muted" data-flowhint hidden>Co tlačítko udělá, nastavíš ve flow: <b>Když…</b> Nástěnné panely → <i>Na panelu bylo stisknuto tlačítko</i> → vyber tlačítko. <b>Potom…</b> cokoli, třeba SofaBaton → <i>Spustit aktivitu</i>.</p>
+            <div class="field"><label><input type="checkbox" data-k="shortNames" ${c.shortNames ? 'checked' : ''}> Zkracovat názvy (bez názvu místnosti)</label></div></div>
+
+          <div class="field"><label class="lbl">Rádio (Arylic)</label>
+            <select class="homey-form-select" data-k="radioId">${deviceOptions(STATE.radios, c.radioId, 'Bez rádia')}</select></div>
+          <div class="field"><label class="lbl">Na stránce Rádio ukázat</label>
+            <select class="homey-form-select" data-k="radioList">
+              <option value="auto"${c.radioList === 'auto' || !c.radioList ? ' selected' : ''}>Moje rádia, když nějaká jsou, jinak presety</option>
+              <option value="stations"${c.radioList === 'stations' ? ' selected' : ''}>Moje rádia</option>
+              <option value="presets"${c.radioList === 'presets' ? ' selected' : ''}>Presety přístroje</option>
+            </select>
+            <p class="muted" style="margin:4px 0 0">Seznam Moje rádia (hledání, pořadí, převzetí presetů) je v nastavení aplikace Arylic Plus. Jednotlivá rádia můžeš dát i jako dlaždice: Přidat → Moje rádia.</p></div>
+          <div class="field"><label class="lbl">Reproduktor pro hlasitost a pauzu</label>
+            <select class="homey-form-select" data-k="speakerId">${deviceOptions(STATE.speakers, c.speakerId, 'Žádný')}</select></div>
+          <div class="field"><label class="lbl">Probudit obrazovku při pohybu</label>
+            <select class="homey-form-select" data-k="wakeId">${wakeOptions(c.wakeId)}</select>
+            <p class="muted" style="margin:4px 0 0">Když čidlo zaznamená pohyb nebo přítomnost, obrazovka se rozsvítí.</p></div>
+          <div class="field"><label class="lbl">Dokud je někdo v místnosti</label>
+            <select class="homey-form-select" data-k="wakeHold">
+              <option value="always"${!c.wakeHold || c.wakeHold === 'always' ? ' selected' : ''}>Držet obrazovku rozsvícenou celou dobu</option>
+              <option value="30"${c.wakeHold === '30' ? ' selected' : ''}>Držet rozsvícenou nejdéle 30 minut</option>
+              <option value="10"${c.wakeHold === '10' ? ' selected' : ''}>Držet rozsvícenou nejdéle 10 minut</option>
+              <option value="0"${c.wakeHold === '0' ? ' selected' : ''}>Jen probudit při příchodu, pak normálně ztmavne</option>
+            </select>
+            <p class="muted" style="margin:4px 0 0">U čidla přítomnosti (třeba Aqara FP300) při sledování filmu zvol „Jen probudit při příchodu“ nebo časový limit: obrazovka pak přejde do spořiče, i když v místnosti sedíš. Znovu ji probudí až další příchod nebo dotyk.</p></div>
+          <div class="field"><label class="lbl">Když v místnosti nikdo není</label>
+            <select class="homey-form-select" data-k="muteAway">
+              <option value="none"${!c.muteAway || c.muteAway === 'none' ? ' selected' : ''}>Nic nedělat</option>
+              <option value="20"${c.muteAway === '20' ? ' selected' : ''}>Ztlumit hudbu po 20 sekundách</option>
+              <option value="60"${c.muteAway === '60' ? ' selected' : ''}>Ztlumit hudbu po minutě</option>
+              <option value="300"${c.muteAway === '300' ? ' selected' : ''}>Ztlumit hudbu po 5 minutách</option>
+            </select>
+            <p class="muted" style="margin:4px 0 0">Podle čidla, které probouzí obrazovku. Hudba se jen ztlumí (MUTE), nevypne se, a když se někdo vrátí, zase hraje.</p></div>
+          <div class="field"><label class="lbl">Spořič obrazovky</label>
+            <select class="homey-form-select" data-k="saverId">${saverOptions(c.saverId)}</select>
+            <p class="muted" style="margin:4px 0 0">Když se panel chvíli nepoužívá, ukáže velké hodiny, datum, teplotu a vlhkost; po dotyku se vrátí. Za jak dlouho, nastavíš na panelu: jeho webová stránka → Configuration → Display (Short idle).</p></div>
+          <div class="field"><label class="lbl">Jas obrazovky</label>
+            <select class="homey-form-select" data-k="brightness">${brightnessOptions(c.brightness)}</select></div>
+          <div class="field"><label class="lbl">Jas spořiče</label>
+            <select class="homey-form-select" data-k="saverBrightness">${saverBrightnessOptions(c.saverBrightness)}</select>
+            <p class="muted" style="margin:4px 0 0">Jas, když panel přejde do spořiče. Po dotyku nebo pohybu se vrátí jas obrazovky. Při „Vypnout obrazovku“ první dotyk jen rozsvítí.</p></div>
+          <div class="field"><label class="lbl">Vypnout obrazovku ve spořiči</label>
+            <select class="homey-form-select" data-k="saverOff">
+              <option value="never"${!c.saverOff || c.saverOff === 'never' ? ' selected' : ''}>Nevypínat</option>
+              <option value="10"${c.saverOff === '10' ? ' selected' : ''}>Po 10 minutách spořiče</option>
+              <option value="30"${c.saverOff === '30' ? ' selected' : ''}>Po 30 minutách spořiče</option>
+              <option value="60"${c.saverOff === '60' ? ' selected' : ''}>Po hodině spořiče</option>
+            </select>
+            <p class="muted" style="margin:4px 0 0">Pro panely bez čidla: spořič chvíli svítí, pak obrazovka zhasne úplně. Rozsvítí ji dotyk (první jen rozsvítí), pohyb u čidla nebo zvonek.</p></div>
+
+          <div class="field"><label class="lbl">Nadpis na panelu</label>
+            <input class="homey-form-input" type="text" data-k="title" maxlength="40" value="${esc(c.title)}" placeholder="název místnosti"></div>
+
+          <details class="field" data-json><summary>Nastavení jako text (záloha, přenos mezi panely)</summary>
+            <textarea data-jsontext rows="8" spellcheck="false"></textarea>
+            <div class="row" style="margin-top:6px; gap:8px">
+              <button type="button" class="homey-button-secondary-small" data-ed="jsonshow">Načíst aktuální</button>
+              <button type="button" class="homey-button-secondary-small" data-ed="jsonapply">Použít text</button>
+            </div>
+            <p class="muted" style="margin:4px 0 0">„Použít text“ jen předvyplní tuto kartu, ulož to tlačítkem Uložit.</p></details>
+
+          <div class="summary" data-summary>${summaryText(p)}</div>
+          <div class="buttons">
+            <button class="homey-button-primary" data-act="save">Uložit</button>
+            <button class="homey-button-secondary" data-act="identify">Ukázat na panelu</button>
+            <button class="homey-button-secondary" data-act="redraw">Překreslit</button>
+          </div>
+        </section>`;
+      }).join('');
+
+      el.querySelectorAll('section[data-node]').forEach(card => {
+        const node = card.getAttribute('data-node');
+        const panel = STATE.panels.find(p => p.node === node);
+        card._pages = JSON.parse(JSON.stringify(panel.config.pages || [{ name: 'Stránka 1', tiles: [] }]));
+        card._cat = { devices: new Map(), radio: null, icons: [], max: 12, maxPages: 4, zone: null };
+        const reload = () => loadCatalog(card, panel);
+        card.querySelector('[data-k=zoneId]').addEventListener('change', reload);
+        card.querySelector('[data-k=includeSubzones]').addEventListener('change', reload);
+        card.querySelector('[data-k=radioId]').addEventListener('change', reload);
+        card.querySelector('[data-k=speakerId]').addEventListener('change', reload);
+        card.addEventListener('click', e => {
+          const b = e.target.closest('button[data-ed]');
+          if (!b || b.disabled) return;
+          editorAction(card, b.getAttribute('data-ed'), b);
+        });
+        card.addEventListener('input', e => {
+          const el = e.target;
+          const pg = el.closest('[data-page]');
+          if (!pg) return;
+          const page = card._pages[Number(pg.getAttribute('data-page'))];
+          if (el.hasAttribute('data-pname')) page.name = el.value;
+          const row = el.closest('[data-t]');
+          if (row && (el.hasAttribute('data-bname') || el.hasAttribute('data-gname'))) page.tiles[Number(row.getAttribute('data-t'))].name = el.value;
+          if (row && el.hasAttribute('data-tlabel')) {
+            const tile = page.tiles[Number(row.getAttribute('data-t'))];
+            if (el.value.trim()) tile.label = el.value; else delete tile.label;
+          }
+        });
+        card.addEventListener('change', e => {
+          const el = e.target;
+          const row = el.closest('[data-t]');
+          const pg = el.closest('[data-page]');
+          if (row && pg && el.hasAttribute('data-bicon')) {
+            card._pages[Number(pg.getAttribute('data-page'))].tiles[Number(row.getAttribute('data-t'))].icon = el.value;
+          }
+          const rowTile = row && pg ? card._pages[Number(pg.getAttribute('data-page'))].tiles[Number(row.getAttribute('data-t'))] : null;
+          if (rowTile && el.hasAttribute('data-gmode')) {
+            rowTile.mode = el.value;
+            if (el.value === 'scene') {
+              rowTile.level = rowTile.level || 0.5;
+              rowTile.white = rowTile.white || 'warm';
+            }
+            renderEditor(card); // a scene has its own brightness and white
+          }
+          if (rowTile && el.hasAttribute('data-bstate')) {
+            if (el.value) rowTile.stateId = el.value; else delete rowTile.stateId;
+          }
+          if (rowTile && el.hasAttribute('data-glevel')) rowTile.level = Number(el.value) / 100;
+          if (rowTile && el.hasAttribute('data-gwhite')) rowTile.white = el.value;
+          if (rowTile && el.hasAttribute('data-scap')) {
+            if (el.value) rowTile.caps = [el.value]; else delete rowTile.caps;
+          }
+          if (rowTile && el.hasAttribute('data-dflow')) {
+            const f = (STATE.flows || []).find(x => x.id === el.value);
+            if (f) rowTile.flow = { id: f.id, name: f.name, ...(f.advanced ? { advanced: true } : {}) };
+            else if (!el.value) delete rowTile.flow;
+          }
+          if (rowTile && el.hasAttribute('data-dicon')) {
+            if (el.value) rowTile.icon = el.value; else delete rowTile.icon;
+            renderEditor(card);
+          }
+          if (row && pg && el.hasAttribute('data-tcolor')) {
+            const tile = card._pages[Number(pg.getAttribute('data-page'))].tiles[Number(row.getAttribute('data-t'))];
+            if (el.value) tile.color = el.value; else delete tile.color;
+          }
+        });
+        card.querySelectorAll('button[data-act]').forEach(btn => {
+          btn.addEventListener('click', () => action(card, node, btn.getAttribute('data-act')));
+        });
+        reload();
+      });
+    }
+
+    async function loadCatalog(card, panel) {
+      const zone = card.querySelector('[data-k=zoneId]').value;
+      const sub = card.querySelector('[data-k=includeSubzones]').checked ? '1' : '0';
+      const radio = card.querySelector('[data-k=radioId]').value;
+      const speaker = card.querySelector('[data-k=speakerId]').value;
+      try {
+        const res = await api('GET', `/lights?zone=${encodeURIComponent(zone)}&sub=${sub}&node=${encodeURIComponent(panel.node)}&radio=${encodeURIComponent(radio)}&speaker=${encodeURIComponent(speaker)}`);
+        card._cat = {
+          devices: new Map(res.devices.map(d => [d.id, d])),
+          radio: res.radio,
+          speaker: res.speaker,
+          tone: !!res.tone,
+          icons: res.icons || [],
+          tones: res.tones || [],
+          colors: res.colors || [],
+          max: res.max || 12,
+          maxPages: res.maxPages || 4,
+          zone: res.zone,
+        };
+      } catch (err) {
+        card.querySelector('[data-pages]').innerHTML = `<span class="error">${esc(err.message || err)}</span>`;
+        return;
+      }
+      renderEditor(card);
+    }
+
+    const KIND = { light: 'světlo', switch: 'spínač', thermostat: 'termostat', sensor: 'čidlo' };
+    const SENSOR_NAME = {
+      measure_temperature: 'Teplota', measure_humidity: 'Vlhkost', measure_power: 'Příkon', measure_co2: 'CO2',
+      measure_luminance: 'Osvětlení', measure_pressure: 'Tlak', measure_noise: 'Hluk', alarm_contact: 'Kontakt',
+      alarm_motion: 'Pohyb', alarm_water: 'Voda', alarm_smoke: 'Kouř',
+    };
+    const COLOR_DOT = { yellow: '🟡', orange: '🟠', red: '🔴', pink: '🩷', purple: '🟣', blue: '🔵', cyan: '🩵', green: '🟢', white: '⚪' };
+
+    /** Text of a tile in the list. */
+    function tileLabel(card, t) {
+      const cat = card._cat;
+      if (t.type === 'device') {
+        const d = cat.devices.get(t.id);
+        if (!d) return '<span class="error">zařízení v Homey není</span>';
+        const kindText = t.icon && d.kind === 'light' ? 'světlo jako vypínač' : `${KIND[d.kind] || ''}${d.dimmable && d.kind === 'light' ? ', stmívatelné' : ''}${d.color ? ', barvy' : ''}`;
+        return `${esc(d.name)} <span class="kind">${esc(d.zone)} · ${kindText}</span>`;
+      }
+      if (t.type === 'radio') {
+        return cat.radio
+          ? `Rádia <span class="kind">ťuknutí otevře výběr rádií, pauzu a hlasitost; ukazuje, co hraje · ${esc(cat.radio.name)}</span>`
+          : 'Rádia <span class="error">– panel nemá rádio</span>';
+      }
+      if (t.type === 'nowplaying') {
+        return cat.radio || cat.speaker
+          ? `Právě hraje <span class="kind">píseň, interpret nebo rádio; přes celý řádek, ťuknutí nic nedělá</span>`
+          : 'Právě hraje <span class="error">– panel nemá rádio ani reproduktor</span>';
+      }
+      if (t.type === 'tone') {
+        return cat.tone
+          ? `Basy a výšky <span class="kind">ťuknutí otevře − / + pro basy a výšky</span>`
+          : 'Basy a výšky <span class="error">– Arylic je nemá (potřebuje Arylic Plus 2.2 a desku, která basy a výšky umí)</span>';
+      }
+      if (t.type === 'preset') {
+        const p = cat.radio && cat.radio.presets.find(x => x.id === t.preset);
+        return p
+          ? `${esc(p.title)} <span class="kind">preset ${esc(p.id)}</span>`
+          : `Preset ${esc(t.preset)} <span class="error">– v rádiu není</span>`;
+      }
+      if (t.type === 'station') {
+        const st = cat.radio && (cat.radio.stations || []).find(x => x.id === t.station);
+        return st
+          ? `${esc(st.title)} <span class="kind">moje rádio · ${esc(cat.radio.name)}</span>`
+          : `Rádio <span class="error">– v seznamu Moje rádia už není (aplikace Arylic Plus)</span>`;
+      }
+      if (t.type === 'source') {
+        const src = cat.radio && (cat.radio.sources || []).find(x => x.id === t.source);
+        return src
+          ? `Vstup ${esc(src.title)} <span class="kind">přepne rádio na ${esc(src.title)}, znovu zpět na Wi-Fi</span>`
+          : `Vstup ${esc(t.source)} <span class="error">– rádio ho nenabízí (Arylic Presety 1.3, nastavení Vstupy)</span>`;
+      }
+      if (t.type === 'volume') {
+        return cat.speaker && cat.speaker.canVolume
+          ? `Hlasitost <span class="kind">− / + · ${esc(cat.speaker.name)}</span>`
+          : 'Hlasitost <span class="error">– panel nemá reproduktor s hlasitostí</span>';
+      }
+      if (t.type === 'voldown' || t.type === 'volup') {
+        const what = t.type === 'volup' ? 'Zesílit' : 'Ztišit';
+        return cat.speaker && cat.speaker.canVolume
+          ? `${what} <span class="kind">celá dlaždice, podržet = rychleji · ${esc(cat.speaker.name)}</span>`
+          : `${what} <span class="error">– panel nemá reproduktor s hlasitostí</span>`;
+      }
+      if (t.type === 'play') {
+        return cat.speaker && cat.speaker.canPlay
+          ? `Přehrávání <span class="kind">play / pauza, podržet = další · ${esc(cat.speaker.name)}</span>`
+          : 'Přehrávání <span class="error">– panel nemá reproduktor</span>';
+      }
+      if (t.type === 'mute') {
+        return cat.speaker && cat.speaker.canMute
+          ? `Ztlumit <span class="kind">MUTE · ${esc(cat.speaker.name)}</span>`
+          : 'Ztlumit <span class="error">– reproduktor neumí ztlumit</span>';
+      }
+      if (t.type === 'lights') return 'Všechna světla <span class="kind">zapne / vypne světla tohoto panelu</span>';
+      if (t.type === 'alloff' && t.scope === 'home') {
+        const n = (t.except || []).length;
+        const all = [...cat.devices.values()].filter(d => d.kind === 'light').length;
+        return `Zhasnout dům <span class="kind">panel se zeptá a vypne, co svítí v celém domě (${all - n} světel${n ? `, ${n} vynecháno` : ''})</span>`;
+      }
+      if (t.type === 'alloff') {
+        const n = (t.except || []).length;
+        return `Zhasnout vše <span class="kind">vypne všechna světla v místnosti${cat.zone ? ` ${esc(cat.zone)}` : ''}${n ? `, kromě ${n}` : ''}</span>`;
+      }
+      return '';
+    }
+
+    /** What a group can do, for the hint under its name. */
+    function groupHint(card, t) {
+      const cat = card._cat;
+      const ds = (t.ids || []).map(id => cat.devices.get(id)).filter(Boolean);
+      if (!ds.length) return '<span class="error">skupina je prázdná – přidej zařízení</span>';
+      const WHITE_NAME = { warm: 'teplá bílá', day: 'denní bílá', cold: 'studená bílá' };
+      (cat.tones || []).forEach(c => { WHITE_NAME[c.id] = c.name.toLowerCase(); });
+      const parts = [t.mode === 'scene'
+        ? `scéna · ${ds.length} zař. · ${Math.round((t.level || 0.5) * 100)} %${WHITE_NAME[t.white || 'warm'] ? `, ${WHITE_NAME[t.white || 'warm']}` : ''}, znovu = zhasnout`
+        : `skupina · ${ds.length} zař.`];
+      if (ds.some(d => d.dimmable)) parts.push('podržením jas');
+      if (ds.some(d => d.color)) parts.push('barvy');
+      const missing = (t.ids || []).length - ds.length;
+      return `<span class="kind">${parts.join(', ')}</span>${missing ? ` <span class="error">${missing} zař. v Homey není</span>` : ''}`;
+    }
+
+    /** Devices that can go into a group (lights and switches), the room first. */
+    function memberOptions(card, t) {
+      const cat = card._cat;
+      const inGroup = new Set(t.ids || []);
+      const free = [...cat.devices.values()].filter(d => (d.kind === 'light' || d.kind === 'switch') && !inGroup.has(d.id));
+      const groups = new Map();
+      free.forEach(d => {
+        const k = d.inRoom ? (cat.zone ? `Místnost ${cat.zone}` : 'Místnost') : (d.zone || 'Bez místnosti');
+        if (!groups.has(k)) groups.set(k, []);
+        groups.get(k).push(d);
+      });
+      return `<option value="">— přidat do skupiny —</option>${[...groups.entries()].map(([name, list]) => `<optgroup label="${esc(name)}">${
+        list.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('')}</optgroup>`).join('')}`;
+    }
+
+    /** The restart log of a panel: when and why it started again (or only lost its connection). */
+    function restartsHtml(list) {
+      if (!Array.isArray(list) || !list.length) return '';
+      const day = 24 * 3600 * 1000;
+      const recent = list.filter(r => Date.now() - r.at < day);
+      const real = recent.filter(r => r.kind !== 'network');
+      const when = at => {
+        const d = new Date(at);
+        const today = new Date().toDateString() === d.toDateString();
+        const t = d.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
+        return today ? `dnes ${t}` : `${d.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' })} ${t}`;
+      };
+      const rows = list.slice(0, 12).map(r => `<li>${esc(when(r.at))} – ${esc(r.text)}${r.rssi ? ` <span class="kind">Wi-Fi ${esc(r.rssi)}</span>` : ''}</li>`).join('');
+      const head = real.length
+        ? `<span class="${real.length >= 3 ? 'error' : ''}">Restarty za posledních 24 h: ${real.length}</span>`
+        : `Restarty za posledních 24 h: 0`;
+      return `<details class="field"><summary style="font-weight:400;font-size:13px">${head}${recent.length > real.length ? ` · výpadky spojení: ${recent.length - real.length}` : ''}</summary>
+        <ul style="margin:4px 0 0;padding-left:18px;font-size:13px">${rows}</ul>
+        <p class="muted" style="margin:4px 0 0">Zapnutí napájení = panel na chvíli ztratil napájení nebo kleslo napětí (software to způsobit nemůže). Restart softwaru = pád firmwaru openHASP. Zamrznutí = panel se zasekl a restartoval ho hlídací časovač.</p>
+      </details>`;
+    }
+
+    /** Name the tile shows when no own name is set. */
+    function defaultName(card, t) {
+      const cat = card._cat;
+      if (t.type === 'device') { const d = cat.devices.get(t.id); return d ? d.name : ''; }
+      if (t.type === 'preset') { const p = cat.radio && cat.radio.presets.find(x => x.id === t.preset); return p ? p.title : ''; }
+      if (t.type === 'station') { const st = cat.radio && (cat.radio.stations || []).find(x => x.id === t.station); return st ? st.title : ''; }
+      if (t.type === 'source') { const src = cat.radio && (cat.radio.sources || []).find(x => x.id === t.source); return src ? src.title : t.source; }
+      return {
+        radio: 'Rádia', nowplaying: 'Právě hraje', tone: 'Basy a výšky', volume: 'Hlasitost', voldown: 'Ztišit', volup: 'Zesílit', mute: 'Ztlumit',
+        lights: 'Všechna světla', alloff: 'Zhasnout vše', play: 'Přehrávání',
+      }[t.type] || '';
+    }
+
+    function tileKey(t) {
+      if (t.type === 'device') return `d:${t.id}${t.caps && t.caps.length ? `:${t.caps.join(',')}` : ''}`;
+      if (t.type === 'preset') return `p:${t.preset}`;
+      if (t.type === 'station') return `st:${t.station}`;
+      if (t.type === 'source') return `s:${t.source}`;
+      if (t.type === 'button') return `b:${t.id}`;
+      if (t.type === 'group') return `g:${t.id}`;
+      if (t.type === 'alloff' && t.scope === 'home') return 'alloff:home';
+      return t.type;
+    }
+
+    function addOptions(card, page) {
+      const cat = card._cat;
+      const used = new Set(page.tiles.map(tileKey));
+      const groups = [];
+      const stations = cat.radio ? (cat.radio.stations || []).filter(x => !used.has(`st:${x.id}`)) : [];
+      if (stations.length) groups.push(['Moje rádia', stations.map(x => [`st:${x.id}`, x.title])]);
+      if (cat.radio || cat.speaker) {
+        const opts = [];
+        if (cat.radio) {
+          if (!used.has('radio')) opts.push(['radio', 'Rádia (výběr rádia, pauza, hlasitost)']);
+          cat.radio.presets.forEach(p => { if (!used.has(`p:${p.id}`)) opts.push([`p:${p.id}`, `Preset: ${p.title}`]); });
+          (cat.radio.sources || []).forEach(s => { if (!used.has(`s:${s.id}`)) opts.push([`s:${s.id}`, `Vstup: ${s.title}`]); });
+        }
+        if (cat.speaker && cat.speaker.canVolume && !used.has('volume')) opts.push(['volume', 'Hlasitost (− / + v jedné dlaždici)']);
+        if (cat.speaker && cat.speaker.canVolume && !used.has('voldown')) opts.push(['voldown', 'Ztišit (celá dlaždice)']);
+        if (cat.speaker && cat.speaker.canVolume && !used.has('volup')) opts.push(['volup', 'Zesílit (celá dlaždice)']);
+        if (cat.speaker && cat.speaker.canMute && !used.has('mute')) opts.push(['mute', 'Ztlumit (MUTE)']);
+        if (cat.speaker && cat.speaker.canPlay && !used.has('play')) opts.push(['play', 'Přehrávání (play / pauza, podržet = další)']);
+        if (!used.has('nowplaying')) opts.push(['nowplaying', 'Právě hraje (přes celý řádek)']);
+        if (cat.tone && !used.has('tone')) opts.push(['tone', 'Basy a výšky']);
+        if (opts.length) groups.push([cat.radio ? 'Rádio' : 'Zvuk', opts]);
+      }
+      const other = [['group', 'Skupina (víc světel nebo zásuvek pod jednou dlaždicí)'], ['button', 'Tlačítko pro flow (třeba TV přes SofaBaton)']];
+      if (!used.has('alloff:home')) other.unshift(['alloff:home', 'Zhasnout celý dům (když odcházíš poslední)']);
+      if (!used.has('alloff')) other.unshift(['alloff', 'Zhasnout vše v místnosti']);
+      if (!used.has('lights')) other.unshift(['lights', 'Všechna světla (zapnout / vypnout)']);
+      groups.push(['Tlačítka', other]);
+      // a sensor with more values may be on a page more times (temperature and humidity apart)
+      const free = [...cat.devices.values()].filter(d => !used.has(`d:${d.id}`) || (d.kind === 'sensor' && (d.sensors || []).length > 1));
+      const text = d => `${d.name}${d.kind === 'light' ? '' : ` (${KIND[d.kind]})`}`;
+      const room = free.filter(d => d.inRoom);
+      if (room.length) groups.push([cat.zone ? `Místnost ${cat.zone}` : 'Místnost', room.map(d => [`d:${d.id}`, text(d)])]);
+      const others = new Map();
+      free.filter(d => !d.inRoom).forEach(d => {
+        const k = d.zone || 'Bez místnosti';
+        if (!others.has(k)) others.set(k, []);
+        others.get(k).push([`d:${d.id}`, text(d)]);
+      });
+      others.forEach((list, name) => groups.push([name, list]));
+      return groups.map(([name, list]) => `<optgroup label="${esc(name)}">${list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</optgroup>`).join('');
+    }
+
+    function renderEditor(card) {
+      const cat = card._cat;
+      const pages = card._pages;
+      const box = card.querySelector('[data-pages]');
+      box.innerHTML = pages.map((page, pi) => {
+        const head = `<div class="row pagehead">
+            <input type="text" class="homey-form-input" data-pname maxlength="16" value="${esc(page.name)}" placeholder="Název záložky">
+            <button type="button" data-ed="pup" title="Stránku dopředu" ${pi === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" data-ed="pdown" title="Stránku dozadu" ${pi === pages.length - 1 ? 'disabled' : ''}>↓</button>
+            <button type="button" data-ed="pdel" title="Smazat stránku" ${pages.length === 1 ? 'disabled' : ''}>✕</button>
+          </div>`;
+        if (page.kind === 'weather') {
+          return `<div class="page" data-page="${pi}">${head}
+            <p class="muted" style="margin:4px 0 0">Stránka počasí: teď z meteostanice v Homey, předpověď na 4 dny z internetu (Open-Meteo). Meteostanici vybereš v kartě Počasí nahoře.</p></div>`;
+        }
+        const full = page.tiles.length >= cat.max;
+        const rows = page.tiles.map((t, i) => {
+          let first = t.type === 'button'
+            ? `<input type="text" data-bname maxlength="30" value="${esc(t.name)}" placeholder="Název tlačítka">`
+            : `<span class="n">${tileLabel(card, t)}</span>`;
+          if (t.type === 'group') first = `<input type="text" data-gname maxlength="30" value="${esc(t.name)}" placeholder="Název skupiny">`;
+          const iconSel = t.type === 'button'
+            ? `<select data-bicon title="Ikona">${cat.icons.map(ic => `<option value="${esc(ic.id)}" ${ic.id === t.icon ? 'selected' : ''}>${esc(ic.name)}</option>`).join('')}</select>`
+            : '';
+          // a flow button can stay lit while a device is on (Moodo running, TV on…)
+          const stateSel = t.type === 'button'
+            ? `<select data-bstate title="Dlaždice zůstane rozsvícená, dokud je vybrané zařízení zapnuté">
+                <option value="">Svítí: jen chvíli po ťuknutí</option>${[...cat.devices.values()].filter(d => d.kind === 'light' || d.kind === 'switch')
+                .map(d => `<option value="${esc(d.id)}" ${d.id === t.stateId ? 'selected' : ''}>Svítí, když je zapnuté: ${esc(d.name)}</option>`).join('')}${t.stateId && !cat.devices.has(t.stateId)
+                ? `<option value="${esc(t.stateId)}" selected>Svítí podle zařízení, které už není</option>` : ''}</select>`
+            : '';
+          const levels = [1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 100];
+          const level = Math.round((t.level || 0.5) * 100);
+          const modeSel = t.type === 'group'
+            ? `<select data-gmode title="Co dělá ťuknutí">
+                <option value="toggle" ${!t.mode || t.mode === 'toggle' ? 'selected' : ''}>Ťuknutí: zap / vyp</option>
+                <option value="full" ${t.mode === 'full' ? 'selected' : ''}>Ťuknutí: zap na 100 % / vyp</option>
+                <option value="scene" ${t.mode === 'scene' ? 'selected' : ''}>Ťuknutí: scéna (jas a bílá)</option></select>${t.mode === 'scene'
+              ? `<select data-glevel title="Jas scény">${levels.concat(levels.includes(level) ? [] : [level]).sort((a, b) => a - b)
+                .map(v => `<option value="${v}" ${v === level ? 'selected' : ''}>Jas ${v} %</option>`).join('')}</select>
+                <select data-gwhite title="Barva scény">${[['warm', 'Teplá bílá'], ['day', 'Denní bílá'], ['cold', 'Studená bílá'], ['keep', 'Barvu neměnit']]
+                  .concat((cat.tones || []).map(c => [c.id, c.name]))
+                .map(([v, n]) => `<option value="${esc(v)}" ${(t.white || 'warm') === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`
+              : ''}`
+            : '';
+          const dev = t.type === 'device' ? cat.devices.get(t.id) : null;
+          const sensorSel = dev && dev.kind === 'sensor' && (dev.sensors || []).length > 1
+            ? `<select data-scap title="Které hodnoty dlaždice ukazuje">
+                <option value="">Ukazuje: ${esc(dev.sensors.slice(0, 2).map(c => SENSOR_NAME[c] || c).join(' a ').toLowerCase())}</option>${dev.sensors
+                .map(c => `<option value="${esc(c)}" ${t.caps && t.caps.length === 1 && t.caps[0] === c ? 'selected' : ''}>Jen ${esc((SENSOR_NAME[c] || c).toLowerCase())}</option>`).join('')}</select>`
+            : '';
+          // holding a sensor, switch or thermostat tile can start a flow (holding a light opens its dimmer)
+          const flows = STATE.flows || [];
+          const flowSel = dev && (dev.kind !== 'light' || t.icon) && flows.length
+            ? `<select data-dflow title="Podržení dlaždice se zeptá a spustí vybraný flow">
+                <option value="">Podržení: nic</option>${flows.map(f => `<option value="${esc(f.id)}" ${t.flow && t.flow.id === f.id ? 'selected' : ''}>Podržení spustí: ${esc(f.name)}${f.advanced ? ' (pokročilý)' : ''}</option>`).join('')}${t.flow && !flows.some(f => f.id === t.flow.id) ? `<option value="${esc(t.flow.id)}" selected>Podržení: ${esc(t.flow.name || t.flow.id)} – flow už není</option>` : ''}</select>`
+            : '';
+          const devIcon = dev && (dev.kind === 'light' || dev.kind === 'switch')
+            ? `<select data-dicon title="Ikona; se svou ikonou se světlo chová jako vypínač (bez stmívání)">
+                <option value="">Ikona: výchozí</option>${cat.icons.map(ic => `<option value="${esc(ic.id)}" ${ic.id === t.icon ? 'selected' : ''}>${esc(ic.name)}</option>`).join('')}</select>`
+            : '';
+          const exceptRows = t.type === 'alloff'
+            ? `<div class="members">${(t.except || []).map(id => {
+                const d = cat.devices.get(id);
+                return `<span class="chip">kromě ${d ? esc(d.name) : '<span class="error">není v Homey</span>'}<button type="button" data-ed="xdel" data-m="${esc(id)}" title="Zase zhasínat">✕</button></span>`;
+              }).join('')}</div>
+              <div class="l3"><select data-xadd><option value="">— světlo, které nezhasínat —</option>${[...cat.devices.values()]
+                .filter(d => (t.scope === 'home' || d.inRoom) && d.kind === 'light' && !(t.except || []).includes(d.id))
+                .map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('')}</select>
+                <button type="button" data-ed="xadd" title="Toto světlo dlaždice nezhasne">Vynechat</button></div>`
+            : '';
+          const groupRows = t.type === 'group'
+            ? `<div class="l2">${groupHint(card, t)}</div>
+              <div class="members">${(t.ids || []).map(id => {
+                const d = cat.devices.get(id);
+                return `<span class="chip">${d ? esc(d.name) : '<span class="error">není v Homey</span>'}<button type="button" data-ed="gdel" data-m="${esc(id)}" title="Odebrat ze skupiny">✕</button></span>`;
+              }).join('')}</div>
+              <div class="l3"><select data-gadd>${memberOptions(card, t)}</select>
+                <button type="button" data-ed="gadd" title="Přidat vybrané zařízení do skupiny">Přidat</button></div>`
+            : '';
+          const labelIn = t.type === 'button' || t.type === 'group'
+            ? ''
+            : `<input type="text" data-tlabel maxlength="30" value="${esc(t.label || '')}" placeholder="Název: ${esc(defaultName(card, t))}" title="Název na panelu (prázdné = výchozí)">`;
+          const colorSel = `<select data-tcolor title="Barva dlaždice">
+              <option value="">Barva: výchozí</option>${cat.colors.map(c => `<option value="${esc(c.id)}" ${c.id === t.color ? 'selected' : ''}>${COLOR_DOT[c.id] || ''} ${esc(c.name)}</option>`).join('')}</select>`;
+          return `<div class="pick" data-t="${i}"><span class="i">${i + 1}.</span>
+            <div class="body"><div class="l1">${first}</div><div class="l2">${labelIn}${iconSel}${stateSel}${devIcon}${sensorSel}${flowSel}${modeSel}${colorSel}</div>${groupRows}${exceptRows}</div>
+            <button type="button" data-ed="up" title="Výš" ${i === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" data-ed="down" title="Níž" ${i === page.tiles.length - 1 ? 'disabled' : ''}>↓</button>
+            <button type="button" data-ed="del" title="Odebrat">✕</button></div>`;
+        }).join('');
+        const hasRoomLights = [...cat.devices.values()].some(d => d.inRoom && d.kind === 'light' && !page.tiles.some(t => t.type === 'device' && t.id === d.id));
+        return `<div class="page" data-page="${pi}">
+          ${head}
+          <div class="picked">${rows || '<span class="muted">Zatím prázdná.</span>'}</div>
+          <div class="row add">
+            <select class="homey-form-select" data-add ${full ? 'disabled' : ''}>${full
+              ? `<option value="">Na stránku se vejde nejvýš ${cat.max} dlaždic</option>`
+              : `<option value="">— přidat dlaždici —</option>${addOptions(card, page)}`}</select>
+            <button type="button" class="homey-button-secondary-small" data-ed="add" ${full ? 'disabled' : ''}>Přidat</button>
+          </div>
+          <div class="row" style="margin-top:6px">
+            <button type="button" class="homey-button-secondary-small" data-ed="room" ${full || !hasRoomLights ? 'disabled' : ''}>Přidat všechna světla místnosti</button>
+          </div>
+        </div>`;
+      }).join('');
+      card.querySelector('[data-ed=addpage]').disabled = pages.length >= cat.maxPages;
+      card.querySelector('[data-ed=addweather]').disabled = pages.length >= cat.maxPages || pages.some(p => p.kind === 'weather');
+      card.querySelector('[data-flowhint]').hidden = !pages.some(p => p.tiles.some(t => t.type === 'button'));
+    }
+
+    function newButtonId() {
+      return `b${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function editorAction(card, act, el) {
+      const cat = card._cat;
+      const pages = card._pages;
+      if (act === 'addpage') {
+        if (pages.length < cat.maxPages) pages.push({ name: `Stránka ${pages.length + 1}`, tiles: [] });
+        renderEditor(card);
+        return;
+      }
+      if (act === 'addweather') {
+        if (pages.length < cat.maxPages && !pages.some(p => p.kind === 'weather')) pages.push({ name: 'Počasí', kind: 'weather', tiles: [] });
+        renderEditor(card);
+        return;
+      }
+      if (act === 'jsonshow') {
+        card.querySelector('[data-jsontext]').value = JSON.stringify(readConfig(card), null, 1);
+        return;
+      }
+      if (act === 'jsonapply') {
+        applyJson(card);
+        return;
+      }
+      const pgEl = el.closest('[data-page]');
+      if (!pgEl) return;
+      const pi = Number(pgEl.getAttribute('data-page'));
+      const page = pages[pi];
+      const move = (list, i, j) => { if (j >= 0 && j < list.length) list.splice(j, 0, list.splice(i, 1)[0]); };
+      const row = el.closest('[data-t]');
+      const ti = row ? Number(row.getAttribute('data-t')) : -1;
+      let focus = null;
+      if (act === 'pup') move(pages, pi, pi - 1);
+      else if (act === 'pdown') move(pages, pi, pi + 1);
+      else if (act === 'pdel') {
+        if (pages.length > 1) pages.splice(pi, 1); // nothing is saved until Uložit
+      } else if (act === 'up') move(page.tiles, ti, ti - 1);
+      else if (act === 'down') move(page.tiles, ti, ti + 1);
+      else if (act === 'del') page.tiles.splice(ti, 1);
+      else if (act === 'gadd' && page.tiles[ti]) {
+        const id = row.querySelector('[data-gadd]').value;
+        const g = page.tiles[ti];
+        g.ids = g.ids || [];
+        if (id && !g.ids.includes(id) && g.ids.length < 16) g.ids.push(id);
+      } else if (act === 'xadd' && page.tiles[ti]) {
+        const id = row.querySelector('[data-xadd]').value;
+        const t = page.tiles[ti];
+        t.except = t.except || [];
+        if (id && !t.except.includes(id)) t.except.push(id);
+      } else if (act === 'xdel' && page.tiles[ti]) {
+        const t = page.tiles[ti];
+        t.except = (t.except || []).filter(x => x !== el.getAttribute('data-m'));
+        if (!t.except.length) delete t.except;
+      } else if (act === 'gdel' && page.tiles[ti]) {
+        const g = page.tiles[ti];
+        g.ids = (g.ids || []).filter(x => x !== el.getAttribute('data-m'));
+      }
+      else if (act === 'add') {
+        const v = pgEl.querySelector('[data-add]').value;
+        if (v && page.tiles.length < cat.max) {
+          if (v === 'radio') page.tiles.push({ type: 'radio' });
+          else if (v === 'button') {
+            page.tiles.push({ type: 'button', id: newButtonId(), name: 'Tlačítko', icon: 'play' });
+            focus = [pi, page.tiles.length - 1];
+          } else if (v.startsWith('p:')) page.tiles.push({ type: 'preset', preset: v.slice(2) });
+          else if (v.startsWith('st:')) page.tiles.push({ type: 'station', station: v.slice(3) });
+          else if (v.startsWith('s:')) page.tiles.push({ type: 'source', source: v.slice(2) });
+          else if (v === 'alloff:home') page.tiles.push({ type: 'alloff', scope: 'home' });
+          else if (['volume', 'voldown', 'volup', 'mute', 'lights', 'alloff', 'play', 'nowplaying', 'tone'].includes(v)) page.tiles.push({ type: v });
+          else if (v === 'group') {
+            page.tiles.push({ type: 'group', id: newButtonId().replace(/^b/, 'g'), name: 'Skupina', ids: [], mode: 'toggle' });
+            focus = [pi, page.tiles.length - 1];
+          }
+          else if (v.startsWith('d:')) page.tiles.push({ type: 'device', id: v.slice(2) });
+        }
+      } else if (act === 'room') {
+        [...cat.devices.values()]
+          .filter(d => d.inRoom && d.kind === 'light' && !page.tiles.some(t => t.type === 'device' && t.id === d.id))
+          .forEach(d => { if (page.tiles.length < cat.max) page.tiles.push({ type: 'device', id: d.id }); });
+      }
+      renderEditor(card);
+      if (focus) {
+        const input = card.querySelector(`[data-page="${focus[0]}"] [data-t="${focus[1]}"] [data-bname], [data-page="${focus[0]}"] [data-t="${focus[1]}"] [data-gname]`);
+        if (input) { input.focus(); input.select(); }
+      }
+    }
+
+    /** "Použít text": fills the card from a JSON text (pages and the other fields it has). */
+    function applyJson(card) {
+      const node = card.getAttribute('data-node');
+      const panel = STATE.panels.find(p => p.node === node);
+      let c;
+      try {
+        c = JSON.parse(card.querySelector('[data-jsontext]').value);
+      } catch (err) {
+        message(`${panel.name}: text není platný JSON (${err.message})`, 'error');
+        return;
+      }
+      if (!c || typeof c !== 'object' || !Array.isArray(c.pages) || !c.pages.length) {
+        message(`${panel.name}: v textu chybí stránky („pages“)`, 'error');
+        return;
+      }
+      card._pages = c.pages.slice(0, 4).map((p, i) => ({
+        name: String((p && p.name) || `Stránka ${i + 1}`),
+        ...(p && p.kind === 'weather' ? { kind: 'weather' } : {}),
+        tiles: p && p.kind !== 'weather' && Array.isArray(p.tiles) ? p.tiles.filter(t => t && typeof t === 'object' && t.type) : [],
+      }));
+      const set = (k, v) => { const el = card.querySelector(`[data-k=${k}]`); if (el && v !== undefined && v !== null) el.value = v; };
+      ['radioId', 'radioList', 'speakerId', 'wakeId', 'wakeHold', 'muteAway', 'saverId', 'brightness', 'saverBrightness', 'saverOff', 'title'].forEach(k => set(k, c[k] === undefined || c[k] === null ? c[k] : String(c[k])));
+      if (c.zoneId !== undefined) set('zoneId', c.zoneId || '');
+      if (typeof c.includeSubzones === 'boolean') card.querySelector('[data-k=includeSubzones]').checked = c.includeSubzones;
+      if (typeof c.shortNames === 'boolean') card.querySelector('[data-k=shortNames]').checked = c.shortNames;
+      loadCatalog(card, panel);
+      message(`${panel.name}: text načten, zkontroluj dlaždice a klikni Uložit.`);
+    }
+
+    function readConfig(card) {
+      const val = k => card.querySelector(`[data-k=${k}]`);
+      return {
+        zoneId: val('zoneId').value || null,
+        includeSubzones: val('includeSubzones').checked,
+        shortNames: val('shortNames').checked,
+        radioId: val('radioId').value,
+        radioList: val('radioList').value,
+        speakerId: val('speakerId').value,
+        wakeId: val('wakeId').value,
+        wakeHold: val('wakeHold').value,
+        muteAway: val('muteAway').value,
+        saverId: val('saverId').value,
+        brightness: val('brightness').value,
+        saverBrightness: val('saverBrightness').value,
+        saverOff: val('saverOff').value,
+        title: val('title').value.trim(),
+        pages: card._pages,
+      };
+    }
+
+    async function action(card, node, act) {
+      const panel = STATE.panels.find(p => p.node === node);
+      try {
+        if (act === 'save') {
+          await api('PUT', `/panel/${encodeURIComponent(node)}`, readConfig(card));
+          await load();
+          message(`${panel.name}: uloženo${panel.online ? ' a posláno na panel' : ' (panel je teď offline, dostane to po připojení)'}.`);
+        } else if (act === 'identify') {
+          await api('POST', `/panel/${encodeURIComponent(node)}/identify`);
+          message(`${panel.name}: zpráva je na displeji.`);
+        } else if (act === 'redraw') {
+          await api('POST', `/panel/${encodeURIComponent(node)}/redraw`);
+          message(`${panel.name}: překresleno.`);
+        }
+      } catch (err) {
+        message(`${panel.name}: ${err.message || err}`, 'error');
+      }
+    }
+
+    const CAM_EVENT_UI = {
+      ring: { title: 'Když někdo zazvoní', trigger: 'Zvonek', list: 'bells', off: 'Vypnuto' },
+      motion: { title: 'Když je venku pohyb', trigger: 'Čidlo pohybu', list: 'motions', off: 'Vypnuto' },
+    };
+
+    function renderCamEvents() {
+      const c = STATE.cameras || { cams: [], bells: [], motions: [] };
+      const opt = (v, text, sel) => `<option value="${esc(v)}"${String(v) === String(sel) ? ' selected' : ''}>${esc(text)}</option>`;
+      const named = x => x.zone ? `${x.name} (${x.zone})` : x.name;
+      Object.entries(CAM_EVENT_UI).forEach(([kind, ui]) => {
+        const d = (STATE.camEvents || {})[kind] || { triggerId: 'none', cameraId: 'same', seconds: '10', frames: '1', text: '' };
+        const trig = (c[ui.list] || []).slice();
+        if (d.triggerId !== 'none' && !trig.some(x => x.id === d.triggerId)) trig.push({ id: d.triggerId, name: 'nedostupné zařízení' });
+        const cams = (c.cams || []).slice();
+        if (d.cameraId !== 'same' && !cams.some(x => x.id === d.cameraId)) cams.push({ id: d.cameraId, name: 'nedostupná kamera' });
+        const secs = ['10', '15', '20', '30', '60'];
+        if (!secs.includes(d.seconds)) secs.push(d.seconds);
+        const frames = ['1', '2', '3', '5'];
+        if (!frames.includes(d.frames)) frames.push(d.frames);
+        const box = document.querySelector(`[data-ev="${kind}"]`);
+        box.innerHTML = `<h3 style="margin:14px 0 4px">${esc(ui.title)}</h3>
+          <div class="field"><label class="lbl">${esc(ui.trigger)}</label>
+            <select class="homey-form-select" data-e="triggerId">${opt('none', ui.off, d.triggerId)}${trig.map(x => opt(x.id, named(x), d.triggerId)).join('')}</select></div>
+          <div class="field"><label class="lbl">Obraz z kamery</label>
+            <select class="homey-form-select" data-e="cameraId">${opt('same', kind === 'ring' ? 'Kamera zvonku' : 'Kamera čidla', d.cameraId)}${cams.map(x => opt(x.id, named(x), d.cameraId)).join('')}</select></div>
+          <div class="row" style="gap:8px">
+            <div class="field" style="flex:1"><label class="lbl">Jak dlouho</label>
+              <select class="homey-form-select" data-e="seconds">${secs.map(v => opt(v, Number(v) >= 60 ? `${Number(v) / 60} min` : `${v} s`, d.seconds)).join('')}</select></div>
+            <div class="field" style="flex:1"><label class="lbl">Snímků za tu dobu</label>
+              <select class="homey-form-select" data-e="frames">${frames.map(v => opt(v, v === '1' ? '1 (jeden obrázek)' : v, d.frames)).join('')}</select></div>
+          </div>
+          <div class="field"><label class="lbl">Nadpis</label>
+            <input class="homey-form-input" type="text" data-e="text" maxlength="30" value="${esc(d.text)}"></div>
+          <div class="row" style="gap:8px">
+            <button class="homey-button-primary-small" data-eact="save">Uložit</button>
+            <button class="homey-button-secondary-small" data-eact="test">Vyzkoušet na panelech</button>
+          </div>`;
+        box.querySelectorAll('[data-eact]').forEach(btn => btn.addEventListener('click', () => camEventAction(kind, btn.getAttribute('data-eact'))));
+      });
+      const pics = STATE.pictures || {};
+      document.getElementById('evNote').textContent = pics.running ? 'Ring dělá nový snímek jen na požádání a trvá mu to několik sekund; kamera ONVIF / Reolink dá aktuální obraz hned.' : 'Server obrázků pro panely neběží, obraz se neukáže (podívej se do logu aplikace).';
+    }
+
+    function renderWeather() {
+      const w = STATE.weather || { stationId: 'auto', stations: [] };
+      const opt = (v, text) => `<option value="${esc(v)}"${v === w.stationId ? ' selected' : ''}>${esc(text)}</option>`;
+      const named = x => x.zone ? `${x.name} (${x.zone})` : x.name;
+      const first = (w.stations || [])[0];
+      let list = opt('auto', first ? `Automaticky (${first.name})` : 'Automaticky (žádná nenalezena)') + opt('none', 'Žádná, jen předpověď')
+        + (w.stations || []).map(x => opt(x.id, named(x))).join('');
+      if (!['auto', 'none'].includes(w.stationId) && !(w.stations || []).some(x => x.id === w.stationId)) list += opt(w.stationId, 'nedostupné zařízení');
+      document.getElementById('wxStation').innerHTML = list;
+      const at = w.forecastAt ? new Date(w.forecastAt) : null;
+      document.getElementById('wxNote').textContent = w.forecastError
+        ? `Předpověď se nepodařilo načíst: ${w.forecastError}`
+        : at ? `Předpověď načtena v ${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}.` : 'Předpověď se načte, až nějaký panel bude mít stránku Počasí.';
+    }
+
+    function renderOptions() {
+      document.getElementById('optArt').checked = !!(STATE.options && STATE.options.albumArt);
+    }
+
+    function readCamEvent(kind) {
+      const box = document.querySelector(`[data-ev="${kind}"]`);
+      const v = k => box.querySelector(`[data-e=${k}]`).value;
+      return { triggerId: v('triggerId'), cameraId: v('cameraId'), seconds: v('seconds'), frames: v('frames'), text: v('text').trim() };
+    }
+
+    async function camEventAction(kind, act) {
+      const name = CAM_EVENT_UI[kind].title;
+      try {
+        STATE.camEvents = STATE.camEvents || {};
+        STATE.camEvents[kind] = await api('PUT', `/camevent/${kind}`, readCamEvent(kind));
+        renderCamEvents();
+        if (act === 'test') {
+          const r = await api('POST', `/camevent/${kind}/test`);
+          message(`${name}: obraz z kamery jde na panely (${r.panels}).`);
+        } else {
+          message(`${name}: uloženo.`);
+        }
+      } catch (err) {
+        message(`${name}: ${err.message || err}`, 'error');
+      }
+    }
+
+    async function load() {
+      const [state, flows] = await Promise.all([api('GET', '/state'), api('GET', '/flows').catch(() => [])]);
+      STATE = state;
+      STATE.flows = Array.isArray(flows) ? flows : [];
+      renderBroker();
+      renderCamEvents();
+      renderWeather();
+      renderOptions();
+      renderUnpaired();
+      renderPanels();
+    }
+
+    function onHomeyReady(Homey) {
+      H = Homey;
+      document.getElementById('savePort').addEventListener('click', async () => {
+        try {
+          await api('PUT', '/broker', { port: Number(document.getElementById('port').value) });
+          await load();
+          message('Port změněn. Zadej ho i do nastavení MQTT na všech panelech.');
+        } catch (err) {
+          message(err.message || String(err), 'error');
+        }
+      });
+      document.getElementById('optArt').addEventListener('change', async e => {
+        try {
+          STATE.options = await api('PUT', '/options', { albumArt: e.target.checked });
+          renderOptions();
+          message(`Obal alba: ${STATE.options.albumArt ? 'zapnuto' : 'vypnuto'}.`);
+        } catch (err) {
+          message(err.message || String(err), 'error');
+        }
+      });
+      document.getElementById('wxSave').addEventListener('click', async () => {
+        try {
+          const w = await api('PUT', '/weather', { stationId: document.getElementById('wxStation').value });
+          STATE.weather = { ...(STATE.weather || {}), ...w };
+          renderWeather();
+          message('Počasí: uloženo.');
+        } catch (err) {
+          message(err.message || String(err), 'error');
+        }
+      });
+      load().catch(err => message(err.message || String(err), 'error')).finally(() => Homey.ready());
+    }
+  </script>
+</body>
+</html>

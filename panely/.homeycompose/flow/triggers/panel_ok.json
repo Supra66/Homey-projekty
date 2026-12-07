@@ -1,0 +1,23 @@
+{
+  "id": "panel_ok",
+  "title": {
+    "en": "Panel zase funguje"
+  },
+  "hint": {
+    "en": "Panel, který byl zamrzlý nebo offline, zase odpovídá."
+  },
+  "tokens": [
+    {
+      "type": "string",
+      "name": "panel",
+      "title": { "en": "Panel" },
+      "example": { "en": "Panel wc" }
+    },
+    {
+      "type": "string",
+      "name": "problem",
+      "title": { "en": "Co se stalo" },
+      "example": { "en": "zase reaguje" }
+    }
+  ]
+}

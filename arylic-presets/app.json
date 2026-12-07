@@ -1,0 +1,1773 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "cz.severa.arylicpresets",
+  "version": "2.4.3",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Arylic Plus",
+    "cs": "Arylic Plus",
+    "de": "Arylic Plus"
+  },
+  "description": {
+    "en": "Full local control of Arylic / Up2Stream (A31) devices",
+    "cs": "Plné místní ovládání přístrojů Arylic / Up2Stream (A31)",
+    "de": "Volle lokale Steuerung von Arylic / Up2Stream (A31) Geräten"
+  },
+  "category": [
+    "music"
+  ],
+  "permissions": [],
+  "brandColor": "#2B6CB0",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Tomáš Severa",
+    "email": "tom.supra66@gmail.com"
+  },
+  "api": {
+    "getStations": {
+      "method": "GET",
+      "path": "/stations"
+    },
+    "putStations": {
+      "method": "PUT",
+      "path": "/stations"
+    },
+    "search": {
+      "method": "GET",
+      "path": "/search"
+    },
+    "importPresets": {
+      "method": "POST",
+      "path": "/import"
+    },
+    "getDevices": {
+      "method": "GET",
+      "path": "/devices"
+    },
+    "test": {
+      "method": "POST",
+      "path": "/test"
+    },
+    "getLineIn": {
+      "method": "GET",
+      "path": "/linein"
+    },
+    "putLineIn": {
+      "method": "PUT",
+      "path": "/linein"
+    },
+    "getDiag": {
+      "method": "GET",
+      "path": "/diag"
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "source_changed",
+        "title": {
+          "en": "The input changed",
+          "cs": "Vstup se změnil",
+          "de": "Der Eingang hat sich geändert"
+        },
+        "tokens": [
+          {
+            "name": "source",
+            "type": "string",
+            "title": {
+              "en": "Input",
+              "cs": "Vstup",
+              "de": "Eingang"
+            },
+            "example": "LINE IN"
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "title": {
+              "en": "Input code",
+              "cs": "Kód vstupu",
+              "de": "Eingangscode"
+            },
+            "example": "LINE-IN"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "source_is",
+        "title": {
+          "en": "Input is",
+          "cs": "Vstup je",
+          "de": "Eingang ist"
+        },
+        "titleFormatted": {
+          "en": "Input !{{is|is not}} [[source]]",
+          "cs": "Vstup !{{je|není}} [[source]]",
+          "de": "Eingang !{{ist|ist nicht}} [[source]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "autocomplete",
+            "name": "source",
+            "placeholder": {
+              "en": "Input",
+              "cs": "Vstup",
+              "de": "Eingang"
+            }
+          }
+        ]
+      },
+      {
+        "id": "is_in_group",
+        "title": {
+          "en": "Is in a multiroom group",
+          "cs": "Je ve skupině multiroom",
+          "de": "Ist in einer Multiroom-Gruppe"
+        },
+        "titleFormatted": {
+          "en": "!{{Is|Is not}} in a multiroom group",
+          "cs": "!{{Je|Není}} ve skupině multiroom",
+          "de": "!{{Ist|Ist nicht}} in einer Multiroom-Gruppe"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "play_preset",
+        "title": {
+          "en": "Play preset",
+          "de": "Preset abspielen",
+          "cs": "Spustit preset"
+        },
+        "titleFormatted": {
+          "en": "Play preset [[preset]]",
+          "de": "Preset [[preset]] abspielen",
+          "cs": "Spustit preset [[preset]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "autocomplete",
+            "name": "preset",
+            "placeholder": {
+              "en": "Preset",
+              "de": "Preset",
+              "cs": "Preset"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_preset_number",
+        "title": {
+          "en": "Play preset number",
+          "de": "Preset Nummer abspielen",
+          "cs": "Spustit preset číslo"
+        },
+        "titleFormatted": {
+          "en": "Play preset number [[number]]",
+          "de": "Preset Nummer [[number]] abspielen",
+          "cs": "Spustit preset číslo [[number]]"
+        },
+        "hint": {
+          "en": "Useful with a number tag, e.g. in Advanced Flows.",
+          "de": "Praktisch mit einem Zahlen-Tag, z. B. in erweiterten Flows.",
+          "cs": "Hodí se s číselnou proměnnou, např. v pokročilých Flow."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "number",
+            "name": "number",
+            "min": 1,
+            "max": 12,
+            "step": 1,
+            "placeholder": {
+              "en": "1–12"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_station",
+        "title": {
+          "en": "Play a radio station",
+          "de": "Radiosender abspielen",
+          "cs": "Přehrát rádio"
+        },
+        "titleFormatted": {
+          "en": "Play [[station]]",
+          "de": "[[station]] abspielen",
+          "cs": "Přehrát [[station]]"
+        },
+        "hint": {
+          "en": "A station from My radio stations in the app settings.",
+          "de": "Ein Sender aus Meine Radiosender in den App-Einstellungen.",
+          "cs": "Rádio ze seznamu Moje rádia v nastavení aplikace."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "autocomplete",
+            "name": "station",
+            "placeholder": {
+              "en": "Station",
+              "de": "Sender",
+              "cs": "Rádio"
+            }
+          }
+        ]
+      },
+      {
+        "id": "refresh_presets",
+        "title": {
+          "en": "Reload preset names",
+          "de": "Preset-Namen neu laden",
+          "cs": "Znovu načíst názvy presetů"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          }
+        ]
+      },
+      {
+        "id": "set_source",
+        "title": {
+          "en": "Set input",
+          "cs": "Přepnout vstup",
+          "de": "Eingang wählen"
+        },
+        "titleFormatted": {
+          "en": "Set input to [[source]]",
+          "cs": "Přepnout vstup na [[source]]",
+          "de": "Eingang auf [[source]] stellen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "autocomplete",
+            "name": "source",
+            "placeholder": {
+              "en": "Input",
+              "cs": "Vstup",
+              "de": "Eingang"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_url",
+        "title": {
+          "en": "Play stream / file URL",
+          "cs": "Přehrát stream / soubor z URL",
+          "de": "Stream / Datei-URL abspielen"
+        },
+        "titleFormatted": {
+          "en": "Play [[url]]",
+          "cs": "Přehrát [[url]]",
+          "de": "[[url]] abspielen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "text",
+            "name": "url",
+            "placeholder": {
+              "en": "http://…",
+              "cs": "http://…",
+              "de": "http://…"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_playlist",
+        "title": {
+          "en": "Play M3U playlist",
+          "cs": "Přehrát playlist M3U",
+          "de": "M3U-Playlist abspielen"
+        },
+        "titleFormatted": {
+          "en": "Play playlist [[url]]",
+          "cs": "Přehrát playlist [[url]]",
+          "de": "Playlist [[url]] abspielen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "text",
+            "name": "url",
+            "placeholder": {
+              "en": "http://…",
+              "cs": "http://…",
+              "de": "http://…"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_announcement",
+        "title": {
+          "en": "Play announcement sound",
+          "cs": "Přehrát oznámení",
+          "de": "Durchsage abspielen"
+        },
+        "titleFormatted": {
+          "en": "Play announcement [[url]]",
+          "cs": "Přehrát oznámení [[url]]",
+          "de": "Durchsage [[url]] abspielen"
+        },
+        "hint": {
+          "en": "Plays a sound file over the current music, which is turned down meanwhile. Works on the Wi-Fi/USB input.",
+          "cs": "Přehraje zvukový soubor přes právě hrající hudbu, která se mezitím ztiší. Funguje na vstupu Wi-Fi/USB.",
+          "de": "Spielt eine Tondatei über die laufende Musik, die währenddessen leiser wird. Funktioniert am WLAN/USB-Eingang."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "text",
+            "name": "url",
+            "placeholder": {
+              "en": "http://…",
+              "cs": "http://…",
+              "de": "http://…"
+            }
+          }
+        ]
+      },
+      {
+        "id": "stop_playback",
+        "title": {
+          "en": "Stop playback",
+          "cs": "Zastavit přehrávání",
+          "de": "Wiedergabe stoppen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          }
+        ]
+      },
+      {
+        "id": "set_volume_relative",
+        "title": {
+          "en": "Change volume by",
+          "cs": "Změnit hlasitost o",
+          "de": "Lautstärke ändern um"
+        },
+        "titleFormatted": {
+          "en": "Change volume by [[delta]] %",
+          "cs": "Změnit hlasitost o [[delta]] %",
+          "de": "Lautstärke um [[delta]] % ändern"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "number",
+            "name": "delta",
+            "placeholder": {
+              "en": "±",
+              "cs": "±",
+              "de": "±"
+            },
+            "min": -100,
+            "max": 100,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "fade_volume",
+        "title": {
+          "en": "Fade volume",
+          "cs": "Plynule změnit hlasitost",
+          "de": "Lautstärke überblenden"
+        },
+        "titleFormatted": {
+          "en": "Fade volume to [[volume]] % in [[seconds]] s",
+          "cs": "Plynule změnit hlasitost na [[volume]] % za [[seconds]] s",
+          "de": "Lautstärke in [[seconds]] s auf [[volume]] % überblenden"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "number",
+            "name": "volume",
+            "placeholder": {
+              "en": "%",
+              "cs": "%",
+              "de": "%"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          {
+            "type": "number",
+            "name": "seconds",
+            "placeholder": {
+              "en": "s",
+              "cs": "s",
+              "de": "s"
+            },
+            "min": 1,
+            "max": 3600,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "set_bass",
+        "title": {
+          "en": "Set bass",
+          "cs": "Nastavit basy",
+          "de": "Bass einstellen"
+        },
+        "titleFormatted": {
+          "en": "Set bass to [[value]] dB",
+          "cs": "Nastavit basy na [[value]] dB",
+          "de": "Bass auf [[value]] dB stellen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "number",
+            "name": "value",
+            "placeholder": {
+              "en": "dB",
+              "cs": "dB",
+              "de": "dB"
+            },
+            "min": -10,
+            "max": 10,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "set_treble",
+        "title": {
+          "en": "Set treble",
+          "cs": "Nastavit výšky",
+          "de": "Höhen einstellen"
+        },
+        "titleFormatted": {
+          "en": "Set treble to [[value]] dB",
+          "cs": "Nastavit výšky na [[value]] dB",
+          "de": "Höhen auf [[value]] dB stellen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "number",
+            "name": "value",
+            "placeholder": {
+              "en": "dB",
+              "cs": "dB",
+              "de": "dB"
+            },
+            "min": -10,
+            "max": 10,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "set_balance",
+        "title": {
+          "en": "Set balance",
+          "cs": "Nastavit vyvážení",
+          "de": "Balance einstellen"
+        },
+        "titleFormatted": {
+          "en": "Set balance to [[value]]",
+          "cs": "Nastavit vyvážení na [[value]]",
+          "de": "Balance auf [[value]] stellen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "number",
+            "name": "value",
+            "placeholder": {
+              "en": "−100…100",
+              "cs": "−100…100",
+              "de": "−100…100"
+            },
+            "min": -100,
+            "max": 100,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "set_virtual_bass",
+        "title": {
+          "en": "Virtual bass",
+          "cs": "Virtuální basy",
+          "de": "Virtueller Bass"
+        },
+        "titleFormatted": {
+          "en": "Switch virtual bass [[state]]",
+          "cs": "Virtuální basy: [[state]]",
+          "de": "Virtuellen Bass [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "cs": "Zapnout",
+                  "de": "Ein"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "cs": "Vypnout",
+                  "de": "Aus"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_led",
+        "title": {
+          "en": "LED / display",
+          "cs": "LED / displej",
+          "de": "LED / Display"
+        },
+        "titleFormatted": {
+          "en": "Switch LED / display [[state]]",
+          "cs": "LED / displej: [[state]]",
+          "de": "LED / Display [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "cs": "Zapnout",
+                  "de": "Ein"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "cs": "Vypnout",
+                  "de": "Aus"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_eq",
+        "title": {
+          "en": "Set equalizer",
+          "cs": "Nastavit ekvalizér",
+          "de": "Equalizer einstellen"
+        },
+        "titleFormatted": {
+          "en": "Set equalizer to [[eq]]",
+          "cs": "Nastavit ekvalizér na [[eq]]",
+          "de": "Equalizer auf [[eq]] stellen"
+        },
+        "hint": {
+          "en": "Lists the EQ presets stored on the board (newer boards only).",
+          "cs": "Nabídne předvolby ekvalizéru uložené v desce (jen novější desky).",
+          "de": "Zeigt die auf der Platine gespeicherten EQ-Voreinstellungen (nur neuere Platinen)."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "autocomplete",
+            "name": "eq",
+            "placeholder": {
+              "en": "Equalizer",
+              "cs": "Ekvalizér",
+              "de": "Equalizer"
+            }
+          }
+        ]
+      },
+      {
+        "id": "sleep_timer",
+        "title": {
+          "en": "Switch off after",
+          "cs": "Vypnout za",
+          "de": "Ausschalten nach"
+        },
+        "titleFormatted": {
+          "en": "Switch off after [[minutes]] min",
+          "cs": "Vypnout za [[minutes]] min",
+          "de": "Nach [[minutes]] min ausschalten"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "number",
+            "name": "minutes",
+            "placeholder": {
+              "en": "min",
+              "cs": "min",
+              "de": "Min."
+            },
+            "min": 1,
+            "max": 1440,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "cancel_sleep_timer",
+        "title": {
+          "en": "Cancel switch-off timer",
+          "cs": "Zrušit časovač vypnutí",
+          "de": "Ausschalt-Timer abbrechen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          }
+        ]
+      },
+      {
+        "id": "join_group",
+        "title": {
+          "en": "Join multiroom group",
+          "cs": "Připojit do skupiny multiroom",
+          "de": "Multiroom-Gruppe beitreten"
+        },
+        "titleFormatted": {
+          "en": "Join the group of [[host]]",
+          "cs": "Připojit do skupiny přístroje [[host]]",
+          "de": "Der Gruppe von [[host]] beitreten"
+        },
+        "hint": {
+          "en": "This device then plays what the host plays.",
+          "cs": "Tento přístroj pak hraje totéž co hlavní.",
+          "de": "Dieses Gerät spielt dann dasselbe wie das Hauptgerät."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          },
+          {
+            "type": "device",
+            "name": "host",
+            "placeholder": {
+              "en": "Host device",
+              "cs": "Hlavní přístroj",
+              "de": "Hauptgerät"
+            },
+            "filter": "driver_id=preset_player"
+          }
+        ]
+      },
+      {
+        "id": "leave_group",
+        "title": {
+          "en": "Leave multiroom group",
+          "cs": "Odpojit ze skupiny multiroom",
+          "de": "Multiroom-Gruppe verlassen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          }
+        ]
+      },
+      {
+        "id": "ungroup",
+        "title": {
+          "en": "Dissolve multiroom group",
+          "cs": "Rozpustit skupinu multiroom",
+          "de": "Multiroom-Gruppe auflösen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          }
+        ]
+      },
+      {
+        "id": "reboot",
+        "title": {
+          "en": "Restart device",
+          "cs": "Restartovat přístroj",
+          "de": "Gerät neu starten"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=preset_player"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Arylic player",
+        "cs": "Arylic přehrávač",
+        "de": "Arylic-Player"
+      },
+      "class": "speaker",
+      "capabilities": [
+        "onoff",
+        "speaker_playing",
+        "speaker_prev",
+        "speaker_next",
+        "volume_set",
+        "volume_mute",
+        "volume_up",
+        "volume_down",
+        "speaker_shuffle",
+        "speaker_repeat",
+        "speaker_track",
+        "speaker_artist",
+        "speaker_album",
+        "speaker_duration",
+        "speaker_position",
+        "arylic_source",
+        "arylic_preset",
+        "arylic_station",
+        "button.refresh_presets",
+        "button.test_control",
+        "button.reboot"
+      ],
+      "capabilitiesOptions": {
+        "button.refresh_presets": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Reload presets",
+            "de": "Presets neu laden",
+            "cs": "Znovu načíst presety"
+          },
+          "desc": {
+            "en": "Read the preset names from the device again (after you change them in the 4STREAM app).",
+            "de": "Preset-Namen erneut vom Gerät lesen (nach Änderungen in der 4STREAM-App).",
+            "cs": "Znovu načte názvy presetů ze zařízení (po změně v aplikaci 4STREAM)."
+          }
+        },
+        "button.test_control": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Test power control",
+            "de": "Ein/Aus-Steuerung testen",
+            "cs": "Otestovat ovládání"
+          },
+          "desc": {
+            "en": "Asks the device board for its status over port 8899. Does not switch anything.",
+            "de": "Fragt den Status der Geräteplatine über Port 8899 ab. Schaltet nichts.",
+            "cs": "Vyžádá si od desky přístroje stav přes port 8899. Nic nevypíná."
+          }
+        },
+        "button.reboot": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Restart device",
+            "cs": "Restartovat přístroj",
+            "de": "Gerät neu starten"
+          },
+          "desc": {
+            "en": "Restarts the Arylic device. It is back after about a minute.",
+            "cs": "Restartuje Arylic. Asi za minutu je zpátky.",
+            "de": "Startet das Arylic-Gerät neu. Nach etwa einer Minute ist es wieder da."
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/preset_player/assets/images/small.png",
+        "large": "/drivers/preset_player/assets/images/large.png",
+        "xlarge": "/drivers/preset_player/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "ip_entry"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection",
+            "de": "Verbindung",
+            "cs": "Připojení"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP address",
+                "de": "IP-Adresse",
+                "cs": "IP adresa"
+              },
+              "hint": {
+                "en": "Usually updated automatically when the device gets a new IP.",
+                "de": "Wird normalerweise automatisch aktualisiert, wenn sich die IP ändert.",
+                "cs": "Při změně IP se obvykle aktualizuje sama."
+              },
+              "value": ""
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Power",
+            "de": "Ein/Aus",
+            "cs": "Napájení"
+          },
+          "children": [
+            {
+              "id": "power_mode",
+              "type": "dropdown",
+              "value": "standby",
+              "label": {
+                "en": "Switching off",
+                "de": "Ausschalten",
+                "cs": "Vypnutí"
+              },
+              "hint": {
+                "en": "Standby: puts the device to sleep (SYS:STANDBY). Some models can't be woken over the network – then use 'Audio output off' or 'Pause and mute'.",
+                "de": "Standby: versetzt das Gerät in den Ruhezustand (SYS:STANDBY). Manche Modelle lassen sich nicht über das Netzwerk wecken – dann 'Audioausgang aus' oder 'Pause und stumm' wählen.",
+                "cs": "Standby: uspí přístroj (SYS:STANDBY). Některé modely nejdou po síti probudit – pak zvol „Vypnout audio výstup“ nebo „Pauza a ztlumení“."
+              },
+              "values": [
+                {
+                  "id": "standby",
+                  "label": {
+                    "en": "Standby",
+                    "de": "Standby",
+                    "cs": "Standby"
+                  }
+                },
+                {
+                  "id": "output",
+                  "label": {
+                    "en": "Audio output off",
+                    "de": "Audioausgang aus",
+                    "cs": "Vypnout audio výstup"
+                  }
+                },
+                {
+                  "id": "soft",
+                  "label": {
+                    "en": "Pause and mute",
+                    "de": "Pause und stumm",
+                    "cs": "Pauza a ztlumení"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "on_action",
+              "type": "dropdown",
+              "value": "resume",
+              "label": {
+                "en": "After switching on",
+                "de": "Nach dem Einschalten",
+                "cs": "Po zapnutí"
+              },
+              "values": [
+                {
+                  "id": "resume",
+                  "label": {
+                    "en": "Continue playback",
+                    "de": "Wiedergabe fortsetzen",
+                    "cs": "Pokračovat v přehrávání"
+                  }
+                },
+                {
+                  "id": "last_preset",
+                  "label": {
+                    "en": "Play last preset or station",
+                    "de": "Letztes Preset oder letzten Sender abspielen",
+                    "cs": "Spustit poslední preset nebo rádio"
+                  }
+                },
+                {
+                  "id": "none",
+                  "label": {
+                    "en": "Nothing",
+                    "de": "Nichts",
+                    "cs": "Nic"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "power_diag",
+              "type": "label",
+              "value": "-",
+              "label": {
+                "en": "Last control exchange",
+                "de": "Letzte Steuerantwort",
+                "cs": "Poslední odpověď desky"
+              },
+              "hint": {
+                "en": "What was sent over port 8899 and what the device answered. Useful for troubleshooting.",
+                "de": "Was über Port 8899 gesendet wurde und was das Gerät geantwortet hat. Hilfreich bei Problemen.",
+                "cs": "Co se poslalo přes port 8899 a co přístroj odpověděl. Hodí se při ladění."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Sound",
+            "cs": "Zvuk",
+            "de": "Klang"
+          },
+          "children": [
+            {
+              "id": "bass",
+              "type": "number",
+              "label": {
+                "en": "Bass (dB)",
+                "cs": "Basy (dB)",
+                "de": "Bass (dB)"
+              },
+              "value": 0,
+              "min": -10,
+              "max": 10,
+              "step": 1,
+              "hint": {
+                "en": "Read from the device and sent to it when you save. Features your board does not have are listed under Information.",
+                "cs": "Načte se z přístroje a při uložení se do něj odešle. Co tvoje deska nemá, je vypsané v sekci Informace.",
+                "de": "Wird vom Gerät gelesen und beim Speichern gesendet. Was die Platine nicht kann, steht unter Informationen."
+              }
+            },
+            {
+              "id": "treble",
+              "type": "number",
+              "label": {
+                "en": "Treble (dB)",
+                "cs": "Výšky (dB)",
+                "de": "Höhen (dB)"
+              },
+              "value": 0,
+              "min": -10,
+              "max": 10,
+              "step": 1
+            },
+            {
+              "id": "mid",
+              "type": "number",
+              "label": {
+                "en": "Mid (dB)",
+                "cs": "Středy (dB)",
+                "de": "Mitten (dB)"
+              },
+              "value": 0,
+              "min": -10,
+              "max": 10,
+              "step": 1
+            },
+            {
+              "id": "virtual_bass",
+              "type": "checkbox",
+              "label": {
+                "en": "Virtual bass",
+                "cs": "Virtuální basy",
+                "de": "Virtueller Bass"
+              },
+              "value": false
+            },
+            {
+              "id": "balance",
+              "type": "number",
+              "label": {
+                "en": "Balance (−100 left … 100 right)",
+                "cs": "Vyvážení (−100 vlevo … 100 vpravo)",
+                "de": "Balance (−100 links … 100 rechts)"
+              },
+              "value": 0,
+              "min": -100,
+              "max": 100,
+              "step": 1
+            },
+            {
+              "id": "max_volume",
+              "type": "number",
+              "label": {
+                "en": "Maximum volume",
+                "cs": "Maximální hlasitost",
+                "de": "Maximale Lautstärke"
+              },
+              "value": 100,
+              "min": 30,
+              "max": 100,
+              "step": 1
+            },
+            {
+              "id": "fixed_volume",
+              "type": "number",
+              "label": {
+                "en": "Fixed output level (0 = off)",
+                "cs": "Pevná výstupní úroveň (0 = vypnuto)",
+                "de": "Fester Ausgangspegel (0 = aus)"
+              },
+              "value": 0,
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "hint": {
+                "en": "Locks the output at this level, e.g. when an external amplifier controls the volume. Careful: on boards with a built-in amplifier this fixes the speaker volume.",
+                "cs": "Zamkne výstup na této úrovni, třeba když hlasitost řídí externí zesilovač. Pozor: u desek s vestavěným zesilovačem tím zamkneš hlasitost reproduktorů.",
+                "de": "Fixiert den Ausgang auf diesen Pegel, z. B. wenn ein externer Verstärker die Lautstärke regelt. Achtung: bei Platinen mit eingebautem Verstärker fixiert das die Lautsprecherlautstärke."
+              }
+            },
+            {
+              "id": "volume_step",
+              "type": "number",
+              "label": {
+                "en": "Volume step of knob/remote",
+                "cs": "Krok hlasitosti knoflíku/ovladače",
+                "de": "Lautstärkeschritt von Drehknopf/Fernbedienung"
+              },
+              "value": 3,
+              "min": 0,
+              "max": 10,
+              "step": 1
+            },
+            {
+              "id": "eq_enabled",
+              "type": "checkbox",
+              "label": {
+                "en": "Equalizer on",
+                "cs": "Ekvalizér zapnutý",
+                "de": "Equalizer an"
+              },
+              "value": false
+            },
+            {
+              "id": "crossfilter",
+              "type": "checkbox",
+              "label": {
+                "en": "Crossover filter (high-pass main / low-pass sub)",
+                "cs": "Výhybka (horní propust hlavní / dolní propust sub)",
+                "de": "Frequenzweiche (Hochpass Haupt / Tiefpass Sub)"
+              },
+              "value": false
+            },
+            {
+              "id": "crossfilter_freq",
+              "type": "number",
+              "label": {
+                "en": "Crossover frequency (Hz)",
+                "cs": "Dělicí kmitočet výhybky (Hz)",
+                "de": "Trennfrequenz (Hz)"
+              },
+              "value": 80,
+              "min": 50,
+              "max": 300,
+              "step": 1
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device behaviour",
+            "cs": "Chování přístroje",
+            "de": "Geräteverhalten"
+          },
+          "children": [
+            {
+              "id": "led",
+              "type": "checkbox",
+              "label": {
+                "en": "LED / display on",
+                "cs": "LED / displej zapnutý",
+                "de": "LED / Display an"
+              },
+              "value": true
+            },
+            {
+              "id": "beep",
+              "type": "checkbox",
+              "label": {
+                "en": "Key beep",
+                "cs": "Pípnutí tlačítek",
+                "de": "Tastenton"
+              },
+              "value": true
+            },
+            {
+              "id": "power_on_source",
+              "type": "dropdown",
+              "label": {
+                "en": "Input after power-up",
+                "cs": "Vstup po zapnutí napájení",
+                "de": "Eingang nach dem Einschalten"
+              },
+              "value": "NET",
+              "values": [
+                {
+                  "id": "NET",
+                  "label": {
+                    "en": "Wi-Fi / network",
+                    "cs": "Wi-Fi / síť",
+                    "de": "WLAN / Netzwerk"
+                  }
+                },
+                {
+                  "id": "LINE-IN",
+                  "label": {
+                    "en": "LINE IN",
+                    "cs": "LINE IN",
+                    "de": "LINE IN"
+                  }
+                },
+                {
+                  "id": "BT",
+                  "label": {
+                    "en": "Bluetooth",
+                    "cs": "Bluetooth",
+                    "de": "Bluetooth"
+                  }
+                },
+                {
+                  "id": "OPT",
+                  "label": {
+                    "en": "Optical",
+                    "cs": "Optický",
+                    "de": "Optisch"
+                  }
+                },
+                {
+                  "id": "COAX",
+                  "label": {
+                    "en": "Coaxial",
+                    "cs": "Koaxiální",
+                    "de": "Koaxial"
+                  }
+                },
+                {
+                  "id": "LINE-IN2",
+                  "label": {
+                    "en": "LINE IN 2",
+                    "cs": "LINE IN 2",
+                    "de": "LINE IN 2"
+                  }
+                },
+                {
+                  "id": "USBDAC",
+                  "label": {
+                    "en": "USB DAC",
+                    "cs": "USB DAC",
+                    "de": "USB-DAC"
+                  }
+                },
+                {
+                  "id": "HDMI",
+                  "label": {
+                    "en": "HDMI",
+                    "cs": "HDMI",
+                    "de": "HDMI"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mute_delay",
+              "type": "number",
+              "label": {
+                "en": "Auto-mute delay without signal",
+                "cs": "Prodleva automatického ztlumení bez signálu",
+                "de": "Verzögerung Auto-Stumm ohne Signal"
+              },
+              "value": 30,
+              "min": 0,
+              "max": 32767,
+              "step": 1,
+              "hint": {
+                "en": "Value as the board uses it (the documentation gives no unit).",
+                "cs": "Hodnota tak, jak ji používá deska (dokumentace jednotku neuvádí).",
+                "de": "Wert, wie ihn die Platine verwendet (die Dokumentation nennt keine Einheit)."
+              }
+            },
+            {
+              "id": "auto_switch",
+              "type": "checkbox",
+              "label": {
+                "en": "Switch back to previous input when the connection drops",
+                "cs": "Při ztrátě spojení přepnout zpět na předchozí vstup",
+                "de": "Bei Verbindungsverlust zum vorherigen Eingang zurück"
+              },
+              "value": false
+            },
+            {
+              "id": "autoplay",
+              "type": "checkbox",
+              "label": {
+                "en": "Resume last playlist after power-up",
+                "cs": "Po zapnutí pokračovat v posledním playlistu",
+                "de": "Nach dem Einschalten letzte Playlist fortsetzen"
+              },
+              "value": false
+            },
+            {
+              "id": "standby_on_power",
+              "type": "checkbox",
+              "label": {
+                "en": "Start in standby when powered",
+                "cs": "Po připojení napájení zůstat ve standby",
+                "de": "Nach Stromzufuhr im Standby starten"
+              },
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Inputs",
+            "cs": "Vstupy",
+            "de": "Eingänge"
+          },
+          "children": [
+            {
+              "id": "hidden_sources",
+              "type": "text",
+              "label": {
+                "en": "Hide inputs",
+                "cs": "Skrýt vstupy",
+                "de": "Eingänge ausblenden"
+              },
+              "value": "",
+              "hint": {
+                "en": "Comma-separated, e.g. BT, USBDAC. Codes: NET, LINE-IN, BT, USB, OPT, COAX, LINE-IN2, HDMI, USBDAC.",
+                "cs": "Oddělené čárkou, např. BT, USBDAC. Kódy: NET, LINE-IN, BT, USB, OPT, COAX, LINE-IN2, HDMI, USBDAC.",
+                "de": "Durch Komma getrennt, z. B. BT, USBDAC. Codes: NET, LINE-IN, BT, USB, OPT, COAX, LINE-IN2, HDMI, USBDAC."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Information",
+            "cs": "Informace",
+            "de": "Informationen"
+          },
+          "children": [
+            {
+              "id": "model",
+              "type": "label",
+              "label": {
+                "en": "Model",
+                "de": "Modell",
+                "cs": "Model"
+              },
+              "value": "-"
+            },
+            {
+              "id": "firmware",
+              "type": "label",
+              "label": {
+                "en": "Firmware",
+                "de": "Firmware",
+                "cs": "Firmware"
+              },
+              "value": "-"
+            },
+            {
+              "id": "preset_count",
+              "type": "label",
+              "label": {
+                "en": "Preset slots",
+                "de": "Preset-Plätze",
+                "cs": "Počet pozic"
+              },
+              "value": "-"
+            },
+            {
+              "id": "board_version",
+              "type": "label",
+              "label": {
+                "en": "Board (MCU) version",
+                "cs": "Verze desky (MCU)",
+                "de": "Platinen-Version (MCU)"
+              },
+              "value": "-"
+            },
+            {
+              "id": "board_unsupported",
+              "type": "label",
+              "label": {
+                "en": "Not supported by the board",
+                "cs": "Deska nepodporuje",
+                "de": "Von der Platine nicht unterstützt"
+              },
+              "value": "-"
+            }
+          ]
+        }
+      ],
+      "id": "preset_player"
+    }
+  ],
+  "capabilities": {
+    "arylic_bass": {
+      "type": "number",
+      "title": {
+        "en": "Bass",
+        "de": "Bass",
+        "cs": "Basy"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "uiComponent": "slider",
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "decimals": 0,
+      "icon": "/assets/tone.svg"
+    },
+    "arylic_crossover": {
+      "type": "boolean",
+      "title": {
+        "en": "Subwoofer crossover",
+        "de": "Subwoofer-Frequenzweiche",
+        "cs": "Dělicí filtr subwooferu"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "uiComponent": "toggle",
+      "icon": "/assets/tone.svg"
+    },
+    "arylic_crossover_freq": {
+      "type": "number",
+      "title": {
+        "en": "Crossover frequency",
+        "de": "Trennfrequenz",
+        "cs": "Dělicí frekvence"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "uiComponent": "slider",
+      "min": 50,
+      "max": 300,
+      "step": 5,
+      "decimals": 0,
+      "units": {
+        "en": "Hz"
+      },
+      "icon": "/assets/tone.svg"
+    },
+    "arylic_preset": {
+      "type": "enum",
+      "title": {
+        "en": "Preset",
+        "de": "Preset",
+        "cs": "Preset"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "uiComponent": "picker",
+      "icon": "/assets/preset.svg",
+      "values": [
+        {
+          "id": "1",
+          "title": {
+            "en": "Preset 1"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "Preset 2"
+          }
+        },
+        {
+          "id": "3",
+          "title": {
+            "en": "Preset 3"
+          }
+        },
+        {
+          "id": "4",
+          "title": {
+            "en": "Preset 4"
+          }
+        },
+        {
+          "id": "5",
+          "title": {
+            "en": "Preset 5"
+          }
+        },
+        {
+          "id": "6",
+          "title": {
+            "en": "Preset 6"
+          }
+        },
+        {
+          "id": "7",
+          "title": {
+            "en": "Preset 7"
+          }
+        },
+        {
+          "id": "8",
+          "title": {
+            "en": "Preset 8"
+          }
+        },
+        {
+          "id": "9",
+          "title": {
+            "en": "Preset 9"
+          }
+        },
+        {
+          "id": "10",
+          "title": {
+            "en": "Preset 10"
+          }
+        },
+        {
+          "id": "11",
+          "title": {
+            "en": "Preset 11"
+          }
+        },
+        {
+          "id": "12",
+          "title": {
+            "en": "Preset 12"
+          }
+        }
+      ]
+    },
+    "arylic_source": {
+      "type": "enum",
+      "title": {
+        "en": "Input",
+        "cs": "Vstup",
+        "de": "Eingang"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "uiComponent": "picker",
+      "icon": "/assets/source.svg",
+      "values": [
+        {
+          "id": "NET",
+          "title": {
+            "en": "Wi-Fi / network",
+            "cs": "Wi-Fi / síť",
+            "de": "WLAN / Netzwerk"
+          }
+        },
+        {
+          "id": "LINE-IN",
+          "title": {
+            "en": "LINE IN",
+            "cs": "LINE IN",
+            "de": "LINE IN"
+          }
+        },
+        {
+          "id": "BT",
+          "title": {
+            "en": "Bluetooth",
+            "cs": "Bluetooth",
+            "de": "Bluetooth"
+          }
+        },
+        {
+          "id": "USB",
+          "title": {
+            "en": "USB drive",
+            "cs": "USB disk",
+            "de": "USB-Stick"
+          }
+        },
+        {
+          "id": "OPT",
+          "title": {
+            "en": "Optical",
+            "cs": "Optický",
+            "de": "Optisch"
+          }
+        },
+        {
+          "id": "COAX",
+          "title": {
+            "en": "Coaxial",
+            "cs": "Koaxiální",
+            "de": "Koaxial"
+          }
+        },
+        {
+          "id": "LINE-IN2",
+          "title": {
+            "en": "LINE IN 2",
+            "cs": "LINE IN 2",
+            "de": "LINE IN 2"
+          }
+        },
+        {
+          "id": "HDMI",
+          "title": {
+            "en": "HDMI",
+            "cs": "HDMI",
+            "de": "HDMI"
+          }
+        },
+        {
+          "id": "USBDAC",
+          "title": {
+            "en": "USB DAC",
+            "cs": "USB DAC",
+            "de": "USB-DAC"
+          }
+        },
+        {
+          "id": "OPT2",
+          "title": {
+            "en": "Optical 2",
+            "cs": "Optický 2",
+            "de": "Optisch 2"
+          }
+        },
+        {
+          "id": "COAX2",
+          "title": {
+            "en": "Coaxial 2",
+            "cs": "Koaxiální 2",
+            "de": "Koaxial 2"
+          }
+        },
+        {
+          "id": "ARC",
+          "title": {
+            "en": "HDMI ARC",
+            "cs": "HDMI ARC",
+            "de": "HDMI ARC"
+          }
+        }
+      ]
+    },
+    "arylic_station": {
+      "type": "enum",
+      "title": {
+        "en": "Radio station",
+        "de": "Radiosender",
+        "cs": "Rádio"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "uiComponent": "picker",
+      "icon": "/assets/preset.svg",
+      "values": [
+        {
+          "id": "_",
+          "title": {
+            "en": "No stations yet",
+            "de": "Noch keine Sender",
+            "cs": "Zatím žádná rádia"
+          }
+        }
+      ]
+    },
+    "arylic_treble": {
+      "type": "number",
+      "title": {
+        "en": "Treble",
+        "de": "Höhen",
+        "cs": "Výšky"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "uiComponent": "slider",
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "decimals": 0,
+      "icon": "/assets/tone.svg"
+    }
+  },
+  "discovery": {
+    "linkplay": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "linkplay",
+        "protocol": "tcp"
+      }
+    },
+    "linkplay_ssdp": {
+      "type": "ssdp",
+      "ssdp": {
+        "search": "urn:schemas-upnp-org:device:MediaRenderer:1"
+      },
+      "id": "{{headers.usn}}",
+      "conditions": [
+        [
+          {
+            "field": "headers.st",
+            "match": {
+              "type": "string",
+              "value": "urn:schemas-upnp-org:device:MediaRenderer:1"
+            }
+          }
+        ]
+      ]
+    }
+  }
+}

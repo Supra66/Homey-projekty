@@ -1,0 +1,46 @@
+{
+  "id": "radio_on_speaker",
+  "title": {
+    "en": "Panel pouští rádio na reproduktoru"
+  },
+  "titleFormatted": {
+    "en": "Panel pouští rádio na [[speaker]]"
+  },
+  "hint": {
+    "en": "Pro panel, který hraje přes Echo nebo reproduktor Google. Aplikace nesmí spouštět karty jiných aplikací, proto rádio pustí tenhle flow: u Echa karta „Přehrát [[Název pro Alexu]] na TuneIn“, u Googlu „Cast audio URL [[Adresa streamu]]“."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "speaker",
+      "title": { "en": "Reproduktor" },
+      "placeholder": { "en": "Vyber Echo nebo reproduktor Google" }
+    }
+  ],
+  "tokens": [
+    {
+      "type": "string",
+      "name": "station",
+      "title": { "en": "Rádio" },
+      "example": { "en": "Evropa 2 - Flashback" }
+    },
+    {
+      "type": "string",
+      "name": "search",
+      "title": { "en": "Název pro Alexu" },
+      "example": { "en": "Evropa 2 Flashback" }
+    },
+    {
+      "type": "string",
+      "name": "url",
+      "title": { "en": "Adresa streamu" },
+      "example": { "en": "https://ice.impuls.cz/impuls.mp3" }
+    },
+    {
+      "type": "string",
+      "name": "panel",
+      "title": { "en": "Panel" },
+      "example": { "en": "loznice" }
+    }
+  ]
+}

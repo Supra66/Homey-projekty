@@ -1,0 +1,126 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Account"
+    },
+    "children": [
+      {
+        "id": "school_url",
+        "type": "label",
+        "label": {
+          "en": "School address"
+        },
+        "value": ""
+      },
+      {
+        "id": "username",
+        "type": "label",
+        "label": {
+          "en": "Username"
+        },
+        "value": ""
+      },
+      {
+        "id": "school_name",
+        "type": "label",
+        "label": {
+          "en": "School"
+        },
+        "value": ""
+      },
+      {
+        "id": "class_name",
+        "type": "label",
+        "label": {
+          "en": "Class"
+        },
+        "value": ""
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Behaviour"
+    },
+    "children": [
+      {
+        "id": "spoken_name",
+        "type": "text",
+        "label": {
+          "en": "Name in announcements"
+        },
+        "value": "",
+        "hint": {
+          "en": "Used in announcements, the day summary and the Student tag, e.g. 'Sofie'. Empty = device name."
+        }
+      },
+      {
+        "id": "poll_interval",
+        "type": "number",
+        "label": {
+          "en": "Update interval"
+        },
+        "value": 30,
+        "min": 10,
+        "max": 240,
+        "units": {
+          "en": "min"
+        },
+        "hint": {
+          "en": "How often Bakaláři is checked during the day. Between 22:00 and 5:30 it is checked at most every 2 hours."
+        }
+      },
+      {
+        "id": "text_language",
+        "type": "dropdown",
+        "label": {
+          "en": "Language of generated texts"
+        },
+        "value": "cs",
+        "values": [
+          {
+            "id": "cs",
+            "label": {
+              "en": "Čeština"
+            }
+          },
+          {
+            "id": "en",
+            "label": {
+              "en": "English"
+            }
+          }
+        ],
+        "hint": {
+          "en": "Language of the day summary, the 'Next lesson' value and Flow tags such as the day ('zítra')."
+        }
+      },
+      {
+        "id": "komens_enabled",
+        "type": "checkbox",
+        "label": {
+          "en": "Check Komens messages"
+        },
+        "value": true
+      },
+      {
+        "id": "homework_enabled",
+        "type": "checkbox",
+        "label": {
+          "en": "Check homework"
+        },
+        "value": true
+      },
+      {
+        "id": "events_enabled",
+        "type": "checkbox",
+        "label": {
+          "en": "Check school events"
+        },
+        "value": true
+      }
+    ]
+  }
+]

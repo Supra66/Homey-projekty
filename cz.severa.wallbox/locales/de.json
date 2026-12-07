@@ -1,0 +1,36 @@
+{
+  "errors": {
+    "login": "Wallbox-Anmeldung fehlgeschlagen. Prüfe E-Mail und Passwort in den Geräteeinstellungen.",
+    "no_car": "Es ist kein Auto mit der Wallbox verbunden.",
+    "rejected": "Die Wallbox hat den Befehl abgelehnt (kein Auto verbunden oder Wallbox gesperrt).",
+    "current_range": "Der Ladestrom muss zwischen __min__ und __max__ A liegen.",
+    "login_rejected": "Wallbox hat die Anmeldung abgelehnt (HTTP __status__): __detail__. Prüfe E-Mail und Passwort; ein Konto mit Google/Apple-Anmeldung hat kein Wallbox-Passwort.",
+    "login_other": "Wallbox-Anmeldung nicht erreichbar: __message__"
+  },
+  "warning": {
+    "offline": "Die Wallbox ist in der Wallbox-Cloud offline.",
+    "error": "Die Wallbox meldet eine Störung.",
+    "updating": "Die Wallbox aktualisiert ihre Firmware.",
+    "rate_limit": "Wallbox-Cloud: zu viele Anfragen, Abfrage vorübergehend verlangsamt.",
+    "api": "Die Wallbox-Cloud antwortet nicht, neuer Versuch folgt."
+  },
+  "status": {
+    "ready": "Bereit (kein Auto)",
+    "charging": "Lädt",
+    "discharging": "Entlädt",
+    "paused": "Pausiert",
+    "scheduled": "Geplant",
+    "waiting": "Wartet",
+    "waiting_car": "Wartet auf Auto (fertig)",
+    "queue_power_sharing": "Warteschlange (Power Sharing)",
+    "queue_power_boost": "Warteschlange (Power Boost)",
+    "queue_eco_smart": "Wartet auf Eco-Smart",
+    "mid_error": "Problem mit MID-Zähler",
+    "locked": "Gesperrt",
+    "locked_car": "Gesperrt, Auto verbunden",
+    "updating": "Firmware-Update",
+    "error": "Störung",
+    "offline": "Wallbox offline",
+    "unknown": "Unbekannt"
+  }
+}

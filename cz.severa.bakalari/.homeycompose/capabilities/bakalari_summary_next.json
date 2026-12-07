@@ -1,0 +1,10 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Summary next school day"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/lessons_tomorrow.svg"
+}

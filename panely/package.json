@@ -1,0 +1,24 @@
+{
+  "name": "cz.severa.panely",
+  "version": "1.24.1",
+  "description": "Nástěnné panely pro Homey",
+  "main": "app.js",
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "author": "Tomáš Severa",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "aedes": "^1.2.0",
+    "homey-api": "^3.21.3",
+    "jpeg-js": "^0.4.4",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "mqtt": "^5.16.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

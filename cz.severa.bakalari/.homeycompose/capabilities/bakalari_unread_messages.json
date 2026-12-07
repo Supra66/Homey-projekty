@@ -1,0 +1,12 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Unread messages"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/unread_messages.svg",
+  "decimals": 0,
+  "insights": false
+}

@@ -1,0 +1,44 @@
+{
+  "1.3.0": {
+    "en": "Výběr vstupu (Wi-Fi, LINE, Bluetooth, optický…) na zařízení a Flow karta Přepnout vstup. V nastavení zařízení zvolíš, které vstupy se nabízejí."
+  },
+  "2.1.0": {
+    "en": "My radio stations: your own list of favourite stations in the app settings (search the radio-browser.info catalogue, add by hand, take over device presets). Every device gets a Radio station picker and a Play a radio station flow card.",
+    "de": "Meine Radiosender: eigene Liste der Lieblingssender in den App-Einstellungen (Suche im Katalog radio-browser.info, von Hand, Presets übernehmen). Jedes Gerät bekommt die Auswahl Radiosender und die Flow-Karte Radiosender abspielen.",
+    "cs": "Moje rádia: vlastní seznam oblíbených rádií v nastavení aplikace (hledání v katalogu radio-browser.info, ruční přidání, převzetí presetů z přístrojů). Každý přístroj dostal nabídku Rádio a flow kartu Přehrát rádio."
+  },
+  "2.2.0": {
+    "en": "Bass and treble as device controls (sliders) when the board of the device has them; wall panels can change them too.",
+    "de": "Bass und Höhen als Regler am Gerät, wenn die Platine sie hat; auch Wandpanels können sie ändern.",
+    "cs": "Basy a výšky jako ovládání přístroje (posuvníky), pokud je deska přístroje umí; měnit je jdou i z nástěnných panelů."
+  },
+  "2.2.1": {
+    "en": "Switching to another input ends the radio station; a station just started shows the network input at once.",
+    "de": "Ein anderer Eingang beendet den Radiosender; ein gerade gestarteter Sender zeigt sofort den Netzwerkeingang.",
+    "cs": "Přepnutí na jiný vstup ukončí rádio; právě spuštěné rádio hned ukazuje síťový vstup."
+  },
+  "2.3.0": {
+    "en": "2.1 boards: the subwoofer crossover (on/off and frequency 50–300 Hz) as device controls, so wall panels can change it too.",
+    "de": "2.1-Platinen: Subwoofer-Frequenzweiche (ein/aus und Trennfrequenz 50–300 Hz) als Geräte-Regler, auch für Wandpanels.",
+    "cs": "Desky 2.1: dělicí filtr subwooferu (zapnutí a frekvence 50–300 Hz) jako ovládání přístroje, měnit ho jdou i z nástěnných panelů."
+  },
+  "2.4.0": {
+    "en": "LINE IN fed by another Arylic (a central radio): pick it in the app settings. The input then carries its name and the device shows what the other one plays (track, artist, cover).",
+    "de": "LINE IN von einem anderen Arylic (etwa einem Zentralradio): in den App-Einstellungen wählen. Der Eingang trägt dann dessen Namen und das Gerät zeigt, was das andere spielt (Titel, Interpret, Cover).",
+    "cs": "LINE IN z jiného Arylicu (třeba centrálního rádia): vybereš v nastavení aplikace. Vstup se pak jmenuje podle něj a přístroj ukazuje, co ten druhý hraje (skladba, interpret, obal)."
+  },
+  "2.4.1": {
+    "en": "Songs played from USB show as title and artist instead of the file name.",
+    "de": "Titel von USB erscheinen als Titel und Interpret statt als Dateiname.",
+    "cs": "Skladby z USB se ukazují jako název a interpret místo názvu souboru."
+  },
+  "2.4.2": {
+    "en": "More USB file names split into artist, album and title. A device on LINE IN fed by another Arylic shows its song even before it answers a status.",
+    "de": "Mehr Dateinamen von USB werden in Interpret, Album und Titel aufgeteilt. Ein Gerät am LINE IN eines anderen Arylic zeigt dessen Titel, auch bevor es selbst einen Status meldet.",
+    "cs": "Víc názvů souborů z USB se rozdělí na interpreta, album a skladbu. Přístroj na LINE IN z jiného Arylicu ukáže jeho skladbu, i když sám ještě nenahlásil stav."
+  },
+  "2.4.3": {
+    "en": "After switching to one of My radio stations the device sometimes keeps naming what played before (an old vTuner title): until it reports something new, the station's own name is shown.",
+    "cs": "Po přepnutí na rádio z Mých rádií přístroj někdy dál hlásí, co hrálo předtím (starý název z vTuneru): dokud nenahlásí něco nového, ukazuje se název zvoleného rádia."
+  }
+}

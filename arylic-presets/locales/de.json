@@ -1,0 +1,97 @@
+{
+  "device": {
+    "name_suffix": "Presets"
+  },
+  "preset": {
+    "generic": "Preset __n__"
+  },
+  "errors": {
+    "invalid_ip": "Bitte eine gültige IP-Adresse eingeben, z. B. 192.168.1.50",
+    "not_reachable": "Das Arylic-Gerät unter __address__ antwortet nicht. Ist es eingeschaltet und im selben Netzwerk?",
+    "other_device": "Diese IP-Adresse gehört zu einem anderen Gerät (__name__).",
+    "tcp_refused": "Das Arylic-Gerät hat die Steuerverbindung abgelehnt (Port 8899). Dieses Modell unterstützt die Netzwerksteuerung evtl. nicht.",
+    "tcp_busy": "Die Steuerverbindung (Port 8899) wurde getrennt – evtl. nutzt sie gerade eine andere App. Bitte gleich noch einmal versuchen.",
+    "wake_failed": "Das Arylic-Gerät ist über das Netzwerk nicht aufgewacht. Mit Taste oder Fernbedienung wecken oder in den Einstellungen eine andere Ausschaltart wählen.",
+    "no_mcu_reply": "Port 8899 antwortet, aber die Geräteplatine liefert keinen Status. Ausschalten funktioniert evtl. nicht – 'Pause und stumm' probieren.",
+    "off_unreachable": "Das Arylic-Gerät ist ausgeschaltet und antwortet nicht – die Presets werden nach dem Einschalten geladen.",
+    "unsupported_command": "Dieses Gerät unterstützt diesen Befehl nicht.",
+    "unknown_source": "Unbekannter Eingang: __source__",
+    "group_same_device": "Ein Gerät kann nicht sich selbst beitreten – anderes Hauptgerät wählen.",
+    "group_is_host": "Dieses Gerät ist das Hauptgerät der Gruppe. \"Multiroom-Gruppe auflösen\" verwenden.",
+    "group_none": "Das Gerät ist in keiner Multiroom-Gruppe.",
+    "board_no_confirm": "Die Platine hat nicht bestätigt: __names__. Dieses Gerät unterstützt das wohl nicht.",
+    "no_stations": "Meine Radiosender ist leer. Füge Sender in den Einstellungen der App Arylic Plus hinzu.",
+    "unknown_station": "Dieser Sender ist nicht mehr in Meine Radiosender.",
+    "device_missing": "Gerät nicht gefunden."
+  },
+  "pair": {
+    "ip_entry": {
+      "title": "Arylic-Gerät suchen",
+      "intro": "Feld leer lassen, um das Netzwerk automatisch zu durchsuchen (kann bis zu 15 s dauern), oder die IP-Adresse des Arylic-Geräts eingeben (in der 4STREAM-App unter Geräteinfo).",
+      "label": "IP-Adresse (optional)",
+      "button": "Weiter"
+    }
+  },
+  "board": {
+    "all_supported": "nichts – die Platine kann alles",
+    "bass": "Bass",
+    "treble": "Höhen",
+    "mid": "Mitten",
+    "virtual_bass": "virtueller Bass",
+    "balance": "Balance",
+    "max_volume": "max. Lautstärke",
+    "fixed_volume": "fester Pegel",
+    "volume_step": "Lautstärkeschritt",
+    "eq_enabled": "Equalizer",
+    "crossfilter": "Frequenzweiche",
+    "crossfilter_freq": "Trennfrequenz",
+    "led": "LED",
+    "beep": "Tastenton",
+    "power_on_source": "Eingang beim Einschalten",
+    "mute_delay": "Auto-Stumm",
+    "auto_switch": "Eingangs-Rückfall",
+    "autoplay": "Fortsetzen beim Einschalten",
+    "standby_on_power": "Standby bei Strom"
+  },
+  "station": {
+    "none": "Noch keine Sender – in den App-Einstellungen hinzufügen"
+  },
+  "settings": {
+    "title": "Meine Radiosender",
+    "intro": "Sender, die du griffbereit haben willst. Jedes Arylic-Gerät zeigt sie in der Auswahl Radiosender, in der Flow-Karte Radiosender abspielen und für andere Apps. Die Reihenfolge hier gilt überall.",
+    "list": "Liste",
+    "test_on": "Ausprobieren auf Gerät",
+    "empty": "Noch leer. Suche unten nach einem Sender, füge einen von Hand hinzu oder übernimm die Presets deiner Geräte.",
+    "search": "Sender suchen",
+    "search_hint": "Der Katalog radio-browser.info mit über 50.000 Internetradios. Suche nach dem Namen.",
+    "search_placeholder": "Sendername",
+    "search_button": "Suchen",
+    "searching": "Suche…",
+    "nothing_found": "Nichts gefunden. Versuche einen kürzeren oder anderen Namen.",
+    "manual": "Von Hand hinzufügen",
+    "name": "Name",
+    "url": "Stream-Adresse",
+    "add_button": "Hinzufügen",
+    "import": "Presets übernehmen",
+    "import_hint": "Fügt die in den Presets aller Arylic-Geräte gespeicherten Sender hinzu (nur die, deren Stream-Adresse das Gerät meldet). Sender, die schon in der Liste sind, werden nicht doppelt hinzugefügt.",
+    "import_button": "Presets von den Geräten übernehmen",
+    "importing": "Lese Presets…",
+    "imported": "__added__ hinzugefügt, die Liste hat __total__.",
+    "import_device": "__usable__ von __presets__ Presets nutzbar",
+    "play": "Abspielen",
+    "up": "Nach oben",
+    "down": "Nach unten",
+    "remove": "Entfernen",
+    "saved": "Gespeichert",
+    "playing": "Spielt: __name__",
+    "in_list": "In der Liste",
+    "no_device": "Kein Gerät",
+    "offline": "nicht erreichbar",
+    "bad_url": "Die Stream-Adresse muss mit http:// oder https:// beginnen",
+    "linein": "LINE IN von einem anderen Arylic",
+    "linein_hint": "Wenn am LINE IN eines Geräts der Ausgang eines anderen Arylic hängt (etwa eines Zentralradios), wähle ihn hier. Der Eingang trägt dann dessen Namen und das Gerät zeigt, was das andere spielt (Titel, Interpret, Cover).",
+    "linein_plain": "LINE IN: normaler Eingang",
+    "linein_from": "LINE IN = Ausgang von __name__",
+    "linein_name": "Name des Eingangs"
+  }
+}

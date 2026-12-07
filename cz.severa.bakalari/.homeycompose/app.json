@@ -1,0 +1,38 @@
+{
+  "id": "cz.severa.bakalari",
+  "version": "1.4.1",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Bakaláři"
+  },
+  "description": {
+    "en": "Timetable, cancelled lessons, marks and school messages from the Czech school system"
+  },
+  "category": [
+    "tools"
+  ],
+  "tags": {
+    "en": [
+      "school",
+      "timetable",
+      "marks",
+      "Bakaláři",
+      "rozvrh",
+      "známky"
+    ]
+  },
+  "permissions": [],
+  "brandColor": "#1F5FA8",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Tomáš Severa"
+  }
+}

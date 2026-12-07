@@ -1,0 +1,97 @@
+{
+  "device": {
+    "name_suffix": "presety"
+  },
+  "preset": {
+    "generic": "Preset __n__"
+  },
+  "errors": {
+    "invalid_ip": "Zadej platnou IP adresu, např. 192.168.1.50",
+    "not_reachable": "Arylic na adrese __address__ neodpovídá. Je zapnutý a ve stejné síti?",
+    "other_device": "Tahle IP adresa patří jinému zařízení (__name__).",
+    "tcp_refused": "Arylic odmítl ovládací spojení (port 8899). Tenhle model možná ovládání po síti nepodporuje.",
+    "tcp_busy": "Ovládací spojení (port 8899) se přerušilo – možná ho právě používá jiná aplikace. Zkus to za chvíli znovu.",
+    "wake_failed": "Arylic se po síti neprobudil. Probuď ho tlačítkem nebo ovladačem, případně v nastavení zvol jiný způsob vypnutí.",
+    "no_mcu_reply": "Port 8899 odpovídá, ale deska přístroje nevrátila stav. Vypínání nemusí fungovat – zkus režim „Pauza a ztlumení“.",
+    "off_unreachable": "Arylic je vypnutý a teď neodpovídá – presety se načtou po zapnutí.",
+    "unsupported_command": "Tenhle přístroj ten příkaz nepodporuje.",
+    "unknown_source": "Neznámý vstup: __source__",
+    "group_same_device": "Přístroj se nemůže připojit sám k sobě – vyber jiný hlavní přístroj.",
+    "group_is_host": "Tenhle přístroj je hlavní ve skupině. Použij „Rozpustit skupinu multiroom“.",
+    "group_none": "Přístroj není v žádné skupině multiroom.",
+    "board_no_confirm": "Deska nepotvrdila: __names__. Tenhle přístroj to nejspíš nepodporuje.",
+    "no_stations": "Seznam Moje rádia je prázdný. Přidej rádia v nastavení aplikace Arylic Plus.",
+    "unknown_station": "Tohle rádio už v seznamu Moje rádia není.",
+    "device_missing": "Přístroj nebyl nalezen."
+  },
+  "pair": {
+    "ip_entry": {
+      "title": "Hledání Arylic zařízení",
+      "intro": "Nech pole prázdné a Arylicy se vyhledají automaticky (může to trvat až 15 s), nebo zadej IP adresu (najdeš ji v aplikaci 4STREAM v informacích o zařízení).",
+      "label": "IP adresa (nepovinné)",
+      "button": "Pokračovat"
+    }
+  },
+  "board": {
+    "all_supported": "nic – deska umí všechno",
+    "bass": "basy",
+    "treble": "výšky",
+    "mid": "středy",
+    "virtual_bass": "virtuální basy",
+    "balance": "vyvážení",
+    "max_volume": "max. hlasitost",
+    "fixed_volume": "pevná úroveň",
+    "volume_step": "krok hlasitosti",
+    "eq_enabled": "ekvalizér",
+    "crossfilter": "výhybka",
+    "crossfilter_freq": "kmitočet výhybky",
+    "led": "LED",
+    "beep": "pípnutí",
+    "power_on_source": "vstup po zapnutí",
+    "mute_delay": "auto. ztlumení",
+    "auto_switch": "návrat na vstup",
+    "autoplay": "pokračování po zapnutí",
+    "standby_on_power": "standby po napájení"
+  },
+  "station": {
+    "none": "Zatím žádná rádia – přidej je v nastavení aplikace"
+  },
+  "settings": {
+    "title": "Moje rádia",
+    "intro": "Rádia, která chceš mít po ruce. Na každém Arylicu se ukážou v nabídce Rádio, ve flow kartě Přehrát rádio a v aplikaci Nástěnné panely. Pořadí tady je pořadí všude.",
+    "list": "Seznam",
+    "test_on": "Zkoušet na přístroji",
+    "empty": "Zatím tu nic není. Vyhledej rádio níž, přidej ho ručně nebo převezmi presety z přístrojů.",
+    "search": "Vyhledat rádio",
+    "search_hint": "Katalog radio-browser.info, přes 50 000 internetových rádií. Hledej podle názvu, třeba „Impuls“ nebo „Radiožurnál“.",
+    "search_placeholder": "Název rádia",
+    "search_button": "Hledat",
+    "searching": "Hledám…",
+    "nothing_found": "Nic jsem nenašel. Zkus kratší nebo jiný název.",
+    "manual": "Přidat ručně",
+    "name": "Název",
+    "url": "Adresa streamu",
+    "add_button": "Přidat",
+    "import": "Převzít presety",
+    "import_hint": "Přidá rádia uložená v presetech všech Arylicu (jen ta, u kterých přístroj prozradí adresu streamu). Rádia, která už v seznamu jsou, se znovu nepřidají.",
+    "import_button": "Převzít presety z přístrojů",
+    "importing": "Čtu presety…",
+    "imported": "Přidáno __added__, v seznamu je __total__.",
+    "import_device": "použitelných __usable__ z __presets__ presetů",
+    "play": "Přehrát",
+    "up": "Nahoru",
+    "down": "Dolů",
+    "remove": "Odebrat",
+    "saved": "Uloženo",
+    "playing": "Hraje: __name__",
+    "in_list": "V seznamu",
+    "no_device": "Není žádný přístroj",
+    "offline": "nedostupný",
+    "bad_url": "Adresa streamu musí začínat http:// nebo https://",
+    "linein": "LINE IN z jiného Arylicu",
+    "linein_hint": "Když do LINE IN přístroje vede výstup jiného Arylicu (třeba centrálního rádia), vyber ho tady. Vstup se pak jmenuje podle něj a přístroj ukazuje, co ten druhý hraje (skladba, interpret, obal).",
+    "linein_plain": "LINE IN: běžný vstup",
+    "linein_from": "LINE IN = výstup z __name__",
+    "linein_name": "Název vstupu"
+  }
+}

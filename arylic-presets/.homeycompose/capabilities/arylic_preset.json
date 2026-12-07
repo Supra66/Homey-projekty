@@ -1,0 +1,87 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Preset",
+    "de": "Preset",
+    "cs": "Preset"
+  },
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "uiComponent": "picker",
+  "icon": "/assets/preset.svg",
+  "values": [
+    {
+      "id": "1",
+      "title": {
+        "en": "Preset 1"
+      }
+    },
+    {
+      "id": "2",
+      "title": {
+        "en": "Preset 2"
+      }
+    },
+    {
+      "id": "3",
+      "title": {
+        "en": "Preset 3"
+      }
+    },
+    {
+      "id": "4",
+      "title": {
+        "en": "Preset 4"
+      }
+    },
+    {
+      "id": "5",
+      "title": {
+        "en": "Preset 5"
+      }
+    },
+    {
+      "id": "6",
+      "title": {
+        "en": "Preset 6"
+      }
+    },
+    {
+      "id": "7",
+      "title": {
+        "en": "Preset 7"
+      }
+    },
+    {
+      "id": "8",
+      "title": {
+        "en": "Preset 8"
+      }
+    },
+    {
+      "id": "9",
+      "title": {
+        "en": "Preset 9"
+      }
+    },
+    {
+      "id": "10",
+      "title": {
+        "en": "Preset 10"
+      }
+    },
+    {
+      "id": "11",
+      "title": {
+        "en": "Preset 11"
+      }
+    },
+    {
+      "id": "12",
+      "title": {
+        "en": "Preset 12"
+      }
+    }
+  ]
+}

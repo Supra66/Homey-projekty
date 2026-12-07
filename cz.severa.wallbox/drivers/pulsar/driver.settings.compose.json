@@ -1,0 +1,56 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Wallbox account",
+      "de": "Wallbox-Konto"
+    },
+    "children": [
+      {
+        "id": "user",
+        "type": "text",
+        "label": {
+          "en": "E-mail",
+          "de": "E-Mail"
+        },
+        "value": ""
+      },
+      {
+        "id": "pass",
+        "type": "password",
+        "label": {
+          "en": "Password",
+          "de": "Passwort"
+        },
+        "value": ""
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Updates",
+      "de": "Aktualisierung"
+    },
+    "children": [
+      {
+        "id": "poll_interval",
+        "type": "number",
+        "label": {
+          "en": "Poll interval",
+          "de": "Abfrageintervall"
+        },
+        "value": 60,
+        "min": 30,
+        "max": 600,
+        "units": {
+          "en": "s"
+        },
+        "hint": {
+          "en": "How often the Wallbox cloud is asked for the status. Lower = faster plug-in detection, but too low can get you rate limited.",
+          "de": "Wie oft der Status aus der Wallbox-Cloud abgefragt wird. Niedriger = schnellere Erkennung, zu niedrig kann zu einer Sperre (Rate Limit) führen."
+        }
+      }
+    ]
+  }
+]

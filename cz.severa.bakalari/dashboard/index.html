@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="cs" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakaláři – lednice</title>
+<style>
+  /* Stránka pro displej lednice (Samsung Family Hub, 1080 × 1920 na výšku) ve stejném stylu
+     jako stránka PoGo. Kvůli starším prohlížečům Tizen bez flex-gap a nových CSS funkcí. */
+  html.dark {
+    --bg: #0c0e11;
+    --card: #16191e;
+    --card-2: #1e2228;
+    --text: #f3f4f6;
+    --muted: #9097a1;
+    --line: rgba(255, 255, 255, 0.08);
+    --good: #2fbf71;
+    --bad: #f0545b;
+    --warn: #f5a524;
+    --info: #4c9aff;
+    --event: #b18cff;
+  }
+  html.light {
+    --bg: #eef0f3;
+    --card: #ffffff;
+    --card-2: #f2f4f7;
+    --text: #15171a;
+    --muted: #6b7280;
+    --line: rgba(0, 0, 0, 0.08);
+    --good: #16924f;
+    --bad: #d92d34;
+    --warn: #c27803;
+    --info: #1f6fe0;
+    --event: #7c4ddb;
+  }
+  html { font-size: 1.85vw; }
+  @media (orientation: landscape) { html { font-size: 1.05vw; } }
+  /* jedno dítě: větší písmo */
+  html.single { font-size: 2.4vw; }
+  @media (orientation: landscape) { html.single { font-size: 1.3vw; } }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "SamsungOne", "Samsung Sans", Roboto, "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .page { padding: 1.6rem 1.6rem 1rem; height: 100vh; display: flex; flex-direction: column; }
+
+  /* horní lišta */
+  .top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 1.2rem; flex: none; }
+  .brand { font-size: 0.9rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .date { font-size: 1.5rem; font-weight: 600; margin-top: 0.2rem; }
+  .clock { font-size: 3.6rem; font-weight: 300; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+  .label { font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .card { background: var(--card); border-radius: 1.4rem; overflow: hidden; }
+
+  /* dvě poloviny */
+  .students { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .student { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 1.3rem 1.4rem 0.9rem; margin-bottom: 1.2rem; }
+  .student:last-child { margin-bottom: 0; }
+
+  .s-head { display: flex; align-items: flex-start; justify-content: space-between; flex: none; margin-bottom: 1rem; }
+  .s-name { font-size: 2.5rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
+  .s-class { display: inline-block; font-size: 1rem; font-weight: 700; color: var(--muted); background: var(--card-2); border-radius: 99rem; padding: 0.25rem 0.8rem; margin-left: 0.7rem; vertical-align: 0.45rem; }
+  .s-day { text-align: right; }
+  .s-day-title { display: inline-block; font-size: 1.25rem; font-weight: 800; color: #fff; background: var(--info); border-radius: 99rem; padding: 0.35rem 1rem; }
+  .s-day-title.next { background: var(--event); }
+  .s-day-sub { font-size: 1.15rem; color: var(--muted); font-weight: 600; margin-top: 0.4rem; }
+
+  .s-body { flex: 1; min-height: 0; display: flex; }
+  .tt { width: 54%; margin-right: 1.4rem; min-width: 0; display: flex; flex-direction: column; }
+  .side { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .summary { font-size: 1.25rem; font-weight: 700; margin: 0.4rem 0 0.5rem; }
+
+  /* rozvrh */
+  .rows { flex: 1; min-height: 0; overflow: hidden; }
+  .row { display: flex; align-items: center; padding: 0.42rem 0; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .cap { width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--card-2); flex: none; margin-right: 0.8rem; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 800; color: var(--muted); }
+  .time { width: 3.6rem; flex: none; font-size: 1.05rem; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .r-main { flex: 1; min-width: 0; }
+  .subj { font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; min-width: 0; }
+  .subj .s { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .note { font-size: 0.95rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0.1rem; }
+  .room { flex: none; font-size: 1rem; color: var(--muted); font-weight: 600; margin-left: 0.6rem; }
+  .tag { flex: none; display: inline-block; font-size: 0.85rem; font-weight: 800; color: #fff; border-radius: 99rem; padding: 0.15rem 0.6rem; margin-left: 0.5rem; vertical-align: 0.15rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .tag.cancelled { background: var(--bad); }
+  .tag.substitution { background: var(--warn); }
+  .tag.room { background: var(--info); }
+  .tag.added { background: var(--good); }
+  .tag.change { background: var(--muted); }
+  .row.cancelled .subj span.s { text-decoration: line-through; opacity: 0.55; }
+  .row.cancelled .cap { background: var(--bad); color: #fff; }
+  .row.substitution .cap { background: var(--warn); color: #fff; }
+  .row.room .cap { background: var(--info); color: #fff; }
+  .row.added .cap { background: var(--good); color: #fff; }
+  .free { font-size: 1.5rem; color: var(--muted); padding: 1.2rem 0; }
+
+  /* upozornění + úkoly */
+  .block { min-height: 0; overflow: hidden; }
+  .block + .block { margin-top: 0.9rem; }
+  .alerts { flex: none; max-height: 52%; }
+  .homework { flex: 1; }
+  .item { display: flex; padding: 0.45rem 0; border-top: 1px solid var(--line); }
+  .list .item:first-child { border-top: 0; }
+  .bar { width: 0.35rem; border-radius: 0.2rem; flex: none; margin-right: 0.7rem; background: var(--muted); }
+  .bar.cancelled, .bar.dayoff { background: var(--bad); }
+  .bar.change { background: var(--warn); }
+  .bar.event { background: var(--event); }
+  .bar.hw { background: var(--muted); }
+  .bar.hw.ok { background: var(--good); }
+  .bar.hw.warn { background: var(--warn); }
+  .bar.hw.urgent { background: var(--bad); }
+  .item.hw-ok .i-when { color: var(--good); }
+  .item.hw-warn .i-when { color: var(--warn); }
+  .item.hw-urgent .i-when { color: var(--bad); }
+  .homework .item { padding-left: 0.35rem; padding-right: 0.5rem; border-radius: 0.4rem; }
+  .item.hw-urgent { background: rgba(240, 84, 91, 0.12); }
+  .item.hw-warn { background: rgba(245, 165, 36, 0.12); }
+  .i-text { min-width: 0; flex: 1; }
+  .i-when { font-size: 0.95rem; color: var(--muted); font-weight: 700; }
+  .i-main { font-size: 1.2rem; font-weight: 600; line-height: 1.25; max-height: 2.5em; overflow: hidden; }
+  .i-sub { font-size: 1rem; color: var(--muted); line-height: 1.25; max-height: 2.5em; overflow: hidden; margin-top: 0.1rem; }
+  .none { font-size: 1.1rem; color: var(--muted); padding: 0.4rem 0; }
+  .list { margin-top: 0.4rem; }
+
+  .s-foot { flex: none; font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+  .s-foot .err { color: var(--bad); font-weight: 700; }
+  .foot { flex: none; font-size: 0.85rem; color: var(--muted); text-align: center; padding-top: 0.8rem; }
+  .empty { padding: 2rem 1.5rem; font-size: 1.4rem; color: var(--muted); }
+
+  /* jedno dítě na celou stránku (?dite=1, ?dite=2 …) – víc místa na upozornění a úkoly */
+  body.single .s-body { flex-direction: column; }
+  body.single .tt { width: auto; margin-right: 0; flex: none; }
+  body.single .side { flex-direction: row; margin-top: 1rem; min-height: 12rem; }
+  body.single .block + .block { margin-top: 0; margin-left: 1.4rem; }
+  body.single .alerts { max-height: none; flex: 1; }
+  body.single .homework { flex: 1; }
+  body.single .i-main, body.single .i-sub { max-height: 3.75em; }
+  body.single .s-name { font-size: 3rem; }
+  body.single .row { padding: 0.3rem 0; }
+
+  /* na šířku: děti vedle sebe */
+  @media (orientation: landscape) {
+    .students { flex-direction: row; }
+    .student { margin: 0 1.2rem 0 0; }
+    .student:last-child { margin-right: 0; }
+    .tt { width: 55%; }
+    body.single .s-body { flex-direction: row; }
+    body.single .tt { width: 40%; max-height: none; margin-right: 1.4rem; }
+    body.single .side { margin-top: 0; min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div>
+      <div class="brand">Bakaláři</div>
+      <div class="date" id="date">&nbsp;</div>
+    </div>
+    <div class="clock" id="clock">--:--</div>
+  </div>
+  <div class="students" id="students"><div class="card empty">Načítám…</div></div>
+  <div class="foot" id="foot">&nbsp;</div>
+</div>
+
+<script>
+(function () {
+  // ?dite=1 (pořadí podle jména) nebo ?dite=Sofinka → jen jedno dítě na celou stránku
+  var CHILD = (function () {
+    var m = /[?&]dite=([^&#]+)/.exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : null;
+  })();
+  if (CHILD) { document.body.className = 'single'; document.documentElement.className += ' single'; }
+  var MAX_ALERTS = CHILD ? 9 : 5;
+  var MAX_HOMEWORK = CHILD ? 8 : 4;
+  var last = null;
+
+  function pick(students) {
+    if (!CHILD) return students;
+    var n = parseInt(CHILD, 10);
+    if (String(n) === CHILD) return students[n - 1] ? [students[n - 1]] : [];
+    var q = CHILD.toLowerCase();
+    var out = [];
+    for (var i = 0; i < students.length; i++) if (students[i].name.toLowerCase() === q) out.push(students[i]);
+    return out;
+  }
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  var TAGS = { cancelled: 'odpadá', substitution: 'supl.', room: 'učebna', added: 'navíc', change: 'změna' };
+
+  function lessonHtml(l) {
+    var tag = l.status !== 'ok' ? '<span class="tag ' + l.status + '">' + TAGS[l.status] + '</span>' : '';
+    // „Zrušeno“ / „Odpadlá hodina“ u odpadlé hodiny nic nového neříká – štítek ODPADÁ stačí
+    var plain = l.status === 'cancelled' && /^(zru\u0161eno|odpadl\u00e1 hodina|hodina odpad\u00e1)\.?$/i.test(String(l.note || '').trim());
+    var note = l.note && !plain ? '<div class="note">' + esc(l.note) + '</div>' : '';
+    return '<div class="row ' + l.status + '">' +
+      '<div class="cap">' + esc(l.caption) + '</div>' +
+      '<div class="time">' + esc(l.begin) + '</div>' +
+      '<div class="r-main"><div class="subj"><span class="s">' + esc(l.subject || '—') + '</span>' + tag + '</div>' + note + '</div>' +
+      (l.room && l.status !== 'cancelled' ? '<div class="room">' + esc(l.room) + '</div>' : '') +
+      '</div>';
+  }
+
+  function alertHtml(a) {
+    return '<div class="item"><div class="bar ' + a.kind + '"></div><div class="i-text">' +
+      '<div class="i-when">' + esc(a.when) + '</div>' +
+      '<div class="i-main">' + esc(a.text) + '</div></div></div>';
+  }
+
+  function homeworkHtml(h) {
+    var level = h.level || (h.soon ? 'urgent' : 'none');
+    return '<div class="item hw-' + level + '"><div class="bar hw ' + level + '"></div><div class="i-text">' +
+      '<div class="i-when">' + esc(h.due ? 'do ' + h.due : 'bez termínu') + '</div>' +
+      '<div class="i-main">' + esc(h.subject) + '</div>' +
+      '<div class="i-sub">' + esc(h.content) + '</div></div></div>';
+  }
+
+  function studentHtml(s) {
+    var d = s.day;
+    var rows = '';
+    for (var i = 0; i < d.lessons.length; i++) rows += lessonHtml(d.lessons[i]);
+    if (!d.lessons.length) rows = '<div class="free">' + esc(d.summary) + '</div>';
+
+    var alerts = '';
+    for (var a = 0; a < s.alerts.length && a < MAX_ALERTS; a++) alerts += alertHtml(s.alerts[a]);
+    if (s.alerts.length > MAX_ALERTS) alerts += moreHtml(s.alerts.length - MAX_ALERTS);
+    if (!alerts) alerts = '<div class="none">Žádné změny v příštím týdnu</div>';
+
+    var hw = '';
+    for (var h = 0; h < s.homework.length && h < MAX_HOMEWORK; h++) hw += homeworkHtml(s.homework[h]);
+    if (s.homework.length > MAX_HOMEWORK) hw += moreHtml(s.homework.length - MAX_HOMEWORK);
+    if (!hw) hw = '<div class="none">Žádné úkoly</div>';
+
+    var foot = s.problem
+      ? '<span class="err">' + esc(s.problem) + '</span>'
+      : (s.updated ? 'aktualizováno ' + esc(s.updated) : '');
+
+    return '<div class="card student">' +
+      '<div class="s-head">' +
+        '<div><span class="s-name">' + esc(s.name) + '</span>' + (s.className ? '<span class="s-class">' + esc(s.className) + '</span>' : '') + '</div>' +
+        '<div class="s-day"><span class="s-day-title' + (d.title === 'Dnes' ? '' : ' next') + '">' + esc(d.title) + '</span>' +
+        '<div class="s-day-sub">' + esc(d.subtitle) + '</div></div>' +
+      '</div>' +
+      '<div class="s-body">' +
+        '<div class="tt"><div class="label">Rozvrh</div>' +
+          (d.lessons.length ? '<div class="summary">' + esc(d.summary) + '</div>' : '') +
+          '<div class="rows">' + rows + '</div></div>' +
+        '<div class="side">' +
+          '<div class="block alerts"><div class="label">Upozornění</div><div class="list">' + alerts + '</div></div>' +
+          '<div class="block homework"><div class="label">Úkoly</div><div class="list">' + hw + '</div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="s-foot">' + foot + '</div>' +
+    '</div>';
+  }
+
+  function moreHtml(n) {
+    return '<div class="none more" data-n="' + n + '">+ ' + n + ' další</div>';
+  }
+
+  // ---- přizpůsobení velikosti: rozvrh musí být vidět celý, seznamy bez useknutých řádků ----
+  function overflowing() {
+    var cards = document.querySelectorAll('.student');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      if (c.scrollHeight > c.clientHeight + 2) return true;
+      var rows = c.querySelector('.rows');
+      if (rows && rows.scrollHeight > rows.clientHeight + 2) return true;
+    }
+    return false;
+  }
+
+  function listsOverflowing() {
+    var blocks = document.querySelectorAll('.block');
+    for (var i = 0; i < blocks.length; i++) {
+      if (blocks[i].scrollHeight > blocks[i].clientHeight + 1) return true;
+    }
+    return false;
+  }
+
+  function trimLists() {
+    var blocks = document.querySelectorAll('.block');
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      var list = b.querySelector('.list');
+      if (!list) continue;
+      var more = list.querySelector('.more');
+      var hidden = more ? (parseInt(more.getAttribute('data-n'), 10) || 0) : 0;
+      while (b.scrollHeight > b.clientHeight + 1) {
+        var items = list.querySelectorAll('.item');
+        if (items.length <= 1) break;
+        list.removeChild(items[items.length - 1]);
+        hidden++;
+        if (!more) {
+          more = document.createElement('div');
+          more.className = 'none more';
+          list.appendChild(more);
+        }
+        more.setAttribute('data-n', hidden);
+        more.innerHTML = '+ ' + hidden + ' další';
+      }
+    }
+  }
+
+  function fit() {
+    var html = document.documentElement;
+    html.style.fontSize = '';
+    var base = parseFloat(window.getComputedStyle(html).fontSize) || 16;
+    var scale = 1;
+    // 1) rozvrh celý (až na 62 % písma)
+    while (scale > 0.62 && overflowing()) {
+      scale -= 0.04;
+      html.style.fontSize = (base * scale).toFixed(2) + 'px';
+    }
+    // 2) ať se vejde i víc upozornění a úkolů (písmo ale ne pod 76 %)
+    while (CHILD && scale > 0.76 && listsOverflowing()) {
+      scale -= 0.04;
+      html.style.fontSize = (base * scale).toFixed(2) + 'px';
+    }
+    trimLists();
+  }
+
+  function render(data) {
+    document.documentElement.className = (data.theme === 'light' ? 'light' : 'dark') + (CHILD ? ' single' : '');
+    $('date').innerHTML = esc(data.date);
+    var list = pick(data.students);
+    var html = '';
+    for (var i = 0; i < list.length; i++) html += studentHtml(list[i]);
+    $('students').innerHTML = html || ('<div class="card empty">' + (CHILD && data.students.length
+      ? 'Dítě „' + esc(CHILD) + '“ v aplikaci Bakaláři není.'
+      : 'V aplikaci Bakaláři zatím není přidané žádné dítě.') + '</div>');
+    $('foot').innerHTML = '&nbsp;';
+    fit();
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function tick() {
+    var d = new Date();
+    $('clock').innerHTML = d.getHours() + ':' + pad(d.getMinutes());
+  }
+
+  function load() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', '/data?t=' + Date.now(), true);
+    xhr.timeout = 15000;
+    xhr.onload = function () {
+      if (xhr.status === 200) {
+        try {
+          last = JSON.parse(xhr.responseText);
+          render(last);
+          return;
+        } catch (e) { /* fall through */ }
+      }
+      $('foot').innerHTML = 'Homey neodpovídá, zkouším znovu…';
+    };
+    xhr.onerror = xhr.ontimeout = function () { $('foot').innerHTML = 'Homey neodpovídá, zkouším znovu…'; };
+    xhr.send();
+  }
+
+  tick();
+  load();
+  setInterval(tick, 10000);
+  window.addEventListener('resize', function () { if (last) render(last); });
+  setInterval(load, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { tick(); load(); } });
+})();
+</script>
+</body>
+</html>

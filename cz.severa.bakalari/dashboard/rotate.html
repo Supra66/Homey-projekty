@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakaláři + PoGo</title>
+<style>
+  /* Střídá stránky podle /config: každé dítě zvlášť (/?dite=1, /?dite=2 …) a další stránku
+     (výchozí: PoGo na portu 8765 na stejném Homey). Všechny stránky zůstávají načtené,
+     přepíná se jen viditelnost, takže přechod je okamžitý. */
+  html, body { margin: 0; height: 100%; background: #0c0e11; overflow: hidden; }
+  iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; visibility: hidden; }
+  iframe.on { visibility: visible; }
+</style>
+</head>
+<body>
+<script>
+(function () {
+  var DEFAULT_PAGES = [{ url: '/', seconds: 30 }, { url: null, seconds: 30 }];
+  var pages = [];
+  var frames = [];
+  var current = 0;
+  var timer = null;
+  var signature = '';
+
+  function urlOf(p) {
+    // null = stránka PoGo na stejném Homey (port 8765)
+    return p.url || ('http://' + location.hostname + ':8765/');
+  }
+
+  function build(list) {
+    for (var i = 0; i < frames.length; i++) document.body.removeChild(frames[i]);
+    frames = [];
+    pages = list;
+    for (var j = 0; j < pages.length; j++) {
+      var f = document.createElement('iframe');
+      f.src = urlOf(pages[j]);
+      f.title = 'stránka ' + (j + 1);
+      document.body.appendChild(f);
+      frames.push(f);
+    }
+    current = 0;
+    show();
+  }
+
+  function show() {
+    for (var i = 0; i < frames.length; i++) frames[i].className = i === current ? 'on' : '';
+    clearTimeout(timer);
+    if (frames.length < 2) return;
+    var secs = Math.max(5, Number(pages[current].seconds) || 30);
+    timer = setTimeout(function () {
+      current = (current + 1) % frames.length;
+      show();
+    }, secs * 1000);
+  }
+
+  function loadConfig(done) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', '/config?t=' + Date.now(), true);
+    xhr.timeout = 10000;
+    xhr.onload = function () {
+      var list = null;
+      try {
+        if (xhr.status === 200) {
+          var c = JSON.parse(xhr.responseText);
+          if (c.pages && c.pages.length) list = c.pages;
+        }
+      } catch (e) { /* keep defaults */ }
+      done(list);
+    };
+    xhr.onerror = xhr.ontimeout = function () { done(null); };
+    xhr.send();
+  }
+
+  function apply(list) {
+    list = list || (pages.length ? pages : DEFAULT_PAGES);
+    var sig = JSON.stringify(list);
+    if (sig !== signature) {
+      signature = sig;
+      build(list);
+    }
+  }
+
+  loadConfig(apply);
+  // pick up changed settings (or another child) every 10 minutes
+  setInterval(function () { loadConfig(function (list) { if (list) apply(list); }); }, 600000);
+})();
+</script>
+</body>
+</html>

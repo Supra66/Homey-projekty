@@ -1,0 +1,23 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Radio station",
+    "de": "Radiosender",
+    "cs": "Rádio"
+  },
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "uiComponent": "picker",
+  "icon": "/assets/preset.svg",
+  "values": [
+    {
+      "id": "_",
+      "title": {
+        "en": "No stations yet",
+        "de": "Noch keine Sender",
+        "cs": "Zatím žádná rádia"
+      }
+    }
+  ]
+}

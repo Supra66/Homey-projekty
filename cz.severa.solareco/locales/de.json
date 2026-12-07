@@ -1,0 +1,28 @@
+{
+  "pair": {
+    "title": "Regler verbinden",
+    "intro": "Gib die IP-Adresse des WLAN-Moduls des SolarEco-Reglers ein. Die Daten werden lokal im Heimnetz über Port 8899 gelesen, ohne Cloud.",
+    "host": "IP-Adresse",
+    "port": "Port",
+    "connect": "Verbinden",
+    "discover": "Netzwerk durchsuchen",
+    "discovering": "Suche nach WLAN-Modulen…",
+    "discover_none": "Kein Modul hat geantwortet. Gib die IP-Adresse manuell ein (sie steht in deinem Router).",
+    "discover_found": "Gefundene Module (zum Auswählen antippen):",
+    "connecting": "Verbinde und warte auf Daten vom Regler…",
+    "connected": "Verbindung funktioniert.",
+    "today": "heute",
+    "error_no_host": "Gib die IP-Adresse des WLAN-Moduls ein.",
+    "error_connect": "Keine Daten von __endpoint__ (__error__). Prüfe IP-Adresse und Port. Der Regler sendet nur während der Produktion, nachts ist er meist aus.",
+    "device_name": "Solare Warmwasserbereitung"
+  },
+  "device": {
+    "no_host": "Die IP-Adresse des WLAN-Moduls ist nicht gesetzt.",
+    "unreachable": "Das WLAN-Modul unter __endpoint__ antwortet nicht.",
+    "state_connected": "Verbunden",
+    "state_error": "Fehler"
+  },
+  "settings": {
+    "invalid_host": "Ungültige IP-Adresse."
+  }
+}

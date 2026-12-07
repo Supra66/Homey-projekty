@@ -1,0 +1,8 @@
+{
+  "name": "cz.severa.arylicpresets",
+  "version": "2.4.3",
+  "description": "Full local control of Arylic (LinkPlay A31) devices in Homey",
+  "main": "app.js",
+  "private": true,
+  "dependencies": {}
+}

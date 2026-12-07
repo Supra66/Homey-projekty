@@ -1,0 +1,48 @@
+{
+  "id": "show_camera",
+  "title": {
+    "en": "Ukázat kameru na všech panelech"
+  },
+  "titleFormatted": {
+    "en": "Ukázat [[camera]] na všech panelech na [[seconds]] s s nadpisem [[text]]"
+  },
+  "hint": {
+    "en": "Panely se probudí, ukážou obraz z kamery (snímek se po pár sekundách obnoví) a pak se vrátí, kde byly. Dotyk obraz zavře."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "camera",
+      "title": {
+        "en": "Kamera"
+      },
+      "placeholder": {
+        "en": "Vyber kameru"
+      }
+    },
+    {
+      "type": "number",
+      "name": "seconds",
+      "title": {
+        "en": "Sekund"
+      },
+      "min": 5,
+      "max": 120,
+      "step": 1,
+      "placeholder": {
+        "en": "10"
+      }
+    },
+    {
+      "type": "text",
+      "name": "text",
+      "title": {
+        "en": "Nadpis"
+      },
+      "placeholder": {
+        "en": "Někdo zvoní"
+      },
+      "required": false
+    }
+  ]
+}

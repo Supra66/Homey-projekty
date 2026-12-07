@@ -1,0 +1,72 @@
+<header class="homey-header">
+  <h1 class="homey-title" id="title"></h1>
+  <p class="homey-subtitle" id="intro"></p>
+</header>
+
+<form class="homey-form" id="login-form" onsubmit="return false;">
+  <fieldset class="homey-form-fieldset">
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="url" id="url-label"></label>
+      <input class="homey-form-input" id="url" type="url" placeholder="https://bakalari.skola.cz"
+             autocapitalize="off" autocorrect="off" spellcheck="false" />
+      <p class="hint" id="url-hint"></p>
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="username" id="username-label"></label>
+      <input class="homey-form-input" id="username" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="password" id="password-label"></label>
+      <input class="homey-form-input" id="password" type="password" />
+    </div>
+  </fieldset>
+  <p class="error" id="error"></p>
+  <button class="homey-button-primary-full" id="login" type="submit"></button>
+</form>
+
+<style>
+  .hint { font-size: 12px; opacity: 0.65; margin-top: 4px; }
+  .error { color: #d32f2f; min-height: 1.2em; margin: 8px 0; }
+</style>
+
+<script type="text/javascript">
+  (function () {
+    var MODE = 'repair'; // copy of pair/login.html for the repair flow
+    function $(id) { return document.getElementById(id); }
+
+    $('title').textContent = Homey.__(MODE === 'repair' ? 'pair.repair_title' : 'pair.title');
+    $('intro').textContent = Homey.__('pair.intro');
+    $('url-label').textContent = Homey.__('pair.url');
+    $('url-hint').textContent = Homey.__('pair.url_hint');
+    $('username-label').textContent = Homey.__('pair.username');
+    $('password-label').textContent = Homey.__('pair.password');
+    $('login').textContent = Homey.__('pair.login');
+    Homey.setTitle(Homey.__(MODE === 'repair' ? 'pair.repair_title' : 'pair.title'));
+
+    $('login-form').addEventListener('submit', function () {
+      var data = {
+        url: $('url').value.trim(),
+        username: $('username').value.trim(),
+        password: $('password').value,
+      };
+      $('error').textContent = '';
+      if (!data.url || !data.username || !data.password) {
+        $('error').textContent = Homey.__('pair.missing');
+        return;
+      }
+      $('login').disabled = true;
+      Homey.showLoadingOverlay();
+      Homey.emit('login', data)
+        .then(function () {
+          Homey.hideLoadingOverlay();
+          if (MODE === 'repair') Homey.done();
+          else Homey.nextView();
+        })
+        .catch(function (err) {
+          Homey.hideLoadingOverlay();
+          $('login').disabled = false;
+          $('error').textContent = (err && err.message) ? err.message : String(err);
+        });
+    });
+  })();
+</script>

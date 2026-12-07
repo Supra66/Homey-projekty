@@ -1,0 +1,12 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Grade average"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/average.svg",
+  "decimals": 2,
+  "insights": true
+}

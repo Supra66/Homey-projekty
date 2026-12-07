@@ -1,0 +1,43 @@
+{
+  "id": "readout",
+  "title": {
+    "en": "A text to read out is ready"
+  },
+  "hint": {
+    "en": "Fired by the \"Read out\" action of a student, in parts of at most 200 characters (the limit of Cast a text to Google), one after another. Put your speaker's card here."
+  },
+  "tokens": [
+    {
+      "name": "text",
+      "type": "string",
+      "title": {
+        "en": "Text"
+      },
+      "example": "Zítra má Sofie 6 hodin, od 8:00 do 13:25."
+    },
+    {
+      "name": "student",
+      "type": "string",
+      "title": {
+        "en": "Student"
+      },
+      "example": "Sofie"
+    },
+    {
+      "name": "part",
+      "type": "number",
+      "title": {
+        "en": "Part"
+      },
+      "example": 1
+    },
+    {
+      "name": "parts",
+      "type": "number",
+      "title": {
+        "en": "Parts"
+      },
+      "example": 2
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "string",
+  "title": {
+    "en": "School starts tomorrow"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/tomorrow_start.svg"
+}

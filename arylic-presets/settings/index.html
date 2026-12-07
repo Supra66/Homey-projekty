@@ -1,0 +1,355 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    body { padding-bottom: 40px; }
+    .card { border: 1px solid var(--homey-color-mono-100, #e5e7eb); border-radius: 12px; padding: 14px 16px; margin: 0 0 16px; }
+    .card h2 { margin: 0 0 4px; font-size: 17px; }
+    .muted { color: var(--homey-color-mono-500, #6b7280); font-size: 13px; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row > input, .row > select { flex: 1 1 auto; min-width: 0; width: auto; }
+    .row > button { flex: 0 0 auto; }
+    .list { display: grid; gap: 4px; margin: 8px 0 4px; }
+    .st { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; background: var(--homey-color-mono-050, #f6f7f9); }
+    .st img, .st .nologo { width: 32px; height: 32px; border-radius: 6px; object-fit: contain; flex: 0 0 32px; background: #fff; }
+    .st .nologo { display: flex; align-items: center; justify-content: center; color: #9ca3af; font-size: 16px; }
+    .st .body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .st input[type=text] { width: 100%; box-sizing: border-box; padding: 3px 6px; font-size: 14px; }
+    .st input.url { font-size: 12px; color: var(--homey-color-mono-500, #6b7280); }
+    .st .info { font-size: 12px; color: var(--homey-color-mono-500, #6b7280); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .st .name { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .st button { border: 0; background: transparent; font-size: 16px; min-width: 30px; height: 30px; border-radius: 6px; cursor: pointer; color: inherit; flex: 0 0 auto; }
+    .st button:disabled { opacity: .25; cursor: default; }
+    .st button:not(:disabled):active { background: var(--homey-color-mono-100, #e5e7eb); }
+    .st button.add { font-size: 13px; padding: 0 8px; background: var(--homey-color-mono-100, #e5e7eb); }
+    .st .have { font-size: 12px; color: #15803d; padding: 0 6px; }
+    .field { margin: 8px 0 0; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .field input, .field select { width: 100%; box-sizing: border-box; }
+    .status { min-height: 18px; font-size: 13px; margin: 6px 0; }
+    .error { color: #b91c1c; }
+    .ok { color: #15803d; }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1 class="homey-title" data-i18n="settings.title"></h1>
+  <p class="homey-subtitle muted" data-i18n="settings.intro"></p>
+
+  <div class="card">
+    <h2 data-i18n="settings.list"></h2>
+    <div class="field">
+      <label for="device" data-i18n="settings.test_on"></label>
+      <select id="device" class="homey-form-select"></select>
+    </div>
+    <div class="list" id="stations"></div>
+    <div class="muted" id="empty" data-i18n="settings.empty" hidden></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="settings.search"></h2>
+    <p class="muted" data-i18n="settings.search_hint"></p>
+    <div class="row">
+      <input type="text" id="query" class="homey-form-input" autocomplete="off">
+      <button class="homey-button-primary-shadow" id="searchBtn" data-i18n="settings.search_button"></button>
+    </div>
+    <div class="list" id="results"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="settings.manual"></h2>
+    <div class="field">
+      <label for="newName" data-i18n="settings.name"></label>
+      <input type="text" id="newName" class="homey-form-input" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="newUrl" data-i18n="settings.url"></label>
+      <input type="text" id="newUrl" class="homey-form-input" autocomplete="off" placeholder="https://…">
+    </div>
+    <div class="buttons">
+      <button class="homey-button-primary-shadow" id="addBtn" data-i18n="settings.add_button"></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="settings.linein"></h2>
+    <p class="muted" data-i18n="settings.linein_hint"></p>
+    <div class="list" id="lineIn"></div>
+    <div class="status" id="lineStatus"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="settings.import"></h2>
+    <p class="muted" data-i18n="settings.import_hint"></p>
+    <div class="buttons">
+      <button class="homey-button-secondary-shadow" id="importBtn" data-i18n="settings.import_button"></button>
+    </div>
+    <div class="status" id="importStatus"></div>
+  </div>
+
+  <script>
+    let H = null;
+    let stations = [];
+    let results = [];
+
+    const $ = id => document.getElementById(id);
+    const t = (key, tokens) => (H ? H.__(key, tokens) : key) || key;
+
+    function api(method, path, body) {
+      return new Promise((resolve, reject) => {
+        H.api(method, path, body === undefined ? null : body, (err, result) => {
+          if (err) reject(err instanceof Error ? err : new Error(err.message || String(err)));
+          else resolve(result);
+        });
+      });
+    }
+
+    function status(el, text, kind) {
+      el.textContent = text || '';
+      el.className = `status ${kind || ''}`;
+    }
+
+    function el(tag, props, children) {
+      const node = document.createElement(tag);
+      Object.entries(props || {}).forEach(([k, v]) => {
+        if (k === 'class') node.className = v;
+        else if (k === 'text') node.textContent = v;
+        else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+        else if (v !== undefined && v !== null && v !== false) node.setAttribute(k, v === true ? '' : v);
+      });
+      (children || []).forEach(c => c && node.appendChild(c));
+      return node;
+    }
+
+    function logo(url) {
+      if (!url) return el('div', { class: 'nologo', text: '♪' });
+      const img = el('img', { src: url, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' });
+      img.addEventListener('error', () => img.replaceWith(el('div', { class: 'nologo', text: '♪' })));
+      return img;
+    }
+
+    function translate() {
+      document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = t(node.dataset.i18n); });
+      $('query').placeholder = t('settings.search_placeholder');
+    }
+
+    // ---------------------------------------------------------------- list
+
+    function renderStations() {
+      const box = $('stations');
+      box.textContent = '';
+      $('empty').hidden = stations.length > 0;
+      stations.forEach((s, i) => {
+        const name = el('input', { type: 'text', value: s.name, 'aria-label': t('settings.name') });
+        name.addEventListener('change', () => { s.name = name.value; save(); });
+        const url = el('input', { type: 'text', class: 'url', value: s.url, 'aria-label': t('settings.url') });
+        url.addEventListener('change', () => { s.url = url.value; save(); });
+        box.appendChild(el('div', { class: 'st' }, [
+          logo(s.logo),
+          el('div', { class: 'body' }, [name, url]),
+          el('button', { title: t('settings.play'), text: '▶', onclick: () => test({ station: s.id }, s.name) }),
+          el('button', { title: t('settings.up'), text: '▲', disabled: i === 0, onclick: () => move(i, -1) }),
+          el('button', { title: t('settings.down'), text: '▼', disabled: i === stations.length - 1, onclick: () => move(i, 1) }),
+          el('button', { title: t('settings.remove'), text: '✕', onclick: () => remove(i) }),
+        ]));
+      });
+    }
+
+    function move(i, d) {
+      const j = i + d;
+      if (j < 0 || j >= stations.length) return;
+      [stations[i], stations[j]] = [stations[j], stations[i]];
+      save();
+    }
+
+    function remove(i) {
+      stations.splice(i, 1);
+      save();
+    }
+
+    async function save() {
+      try {
+        stations = await api('PUT', '/stations', { stations });
+        renderStations();
+        renderResults();
+        status($('status'), t('settings.saved'), 'ok');
+      } catch (err) {
+        status($('status'), err.message, 'error');
+      }
+    }
+
+    function has(url) {
+      const u = String(url || '').toLowerCase();
+      return stations.some(s => s.url.toLowerCase() === u);
+    }
+
+    function add(station) {
+      if (has(station.url)) return;
+      stations.push({ name: station.name, url: station.url, logo: station.logo || '' });
+      save();
+    }
+
+    // ------------------------------------------------------------ playback
+
+    async function test(what, name) {
+      const device = $('device').value;
+      if (!device) {
+        status($('status'), t('settings.no_device'), 'error');
+        return;
+      }
+      status($('status'), t('settings.playing', { name }), '');
+      try {
+        await api('POST', '/test', { device, ...what });
+        status($('status'), t('settings.playing', { name }), 'ok');
+      } catch (err) {
+        status($('status'), err.message, 'error');
+      }
+    }
+
+    // -------------------------------------------------------------- search
+
+    function renderResults() {
+      const box = $('results');
+      box.textContent = '';
+      results.forEach(r => {
+        const info = [r.country, r.codec, r.bitrate ? `${r.bitrate} kb/s` : ''].filter(Boolean).join(' · ');
+        box.appendChild(el('div', { class: 'st' }, [
+          logo(r.logo),
+          el('div', { class: 'body' }, [
+            el('div', { class: 'name', text: r.name }),
+            el('div', { class: 'info', text: info || r.url }),
+          ]),
+          el('button', { title: t('settings.play'), text: '▶', onclick: () => test({ url: r.url }, r.name) }),
+          has(r.url)
+            ? el('span', { class: 'have', text: t('settings.in_list') })
+            : el('button', { class: 'add', text: t('settings.add_button'), onclick: () => add(r) }),
+        ]));
+      });
+    }
+
+    async function search() {
+      const q = $('query').value.trim();
+      if (q.length < 2) return;
+      $('searchBtn').disabled = true;
+      $('results').textContent = t('settings.searching');
+      try {
+        results = await api('GET', `/search?q=${encodeURIComponent(q)}`);
+        renderResults();
+        if (!results.length) $('results').textContent = t('settings.nothing_found');
+      } catch (err) {
+        results = [];
+        $('results').textContent = '';
+        $('results').appendChild(el('div', { class: 'error', text: err.message }));
+      } finally {
+        $('searchBtn').disabled = false;
+      }
+    }
+
+    // -------------------------------------------------------------- import
+
+    async function importPresets() {
+      $('importBtn').disabled = true;
+      status($('importStatus'), t('settings.importing'), '');
+      try {
+        const r = await api('POST', '/import');
+        stations = await api('GET', '/stations');
+        renderStations();
+        renderResults();
+        const lines = [t('settings.imported', { added: r.added, total: r.total })];
+        r.report.forEach(d => lines.push(d.error
+          ? `${d.device}: ${d.error}`
+          : `${d.device}: ${t('settings.import_device', { usable: d.usable, presets: d.presets })}`));
+        status($('importStatus'), lines.join('\n'), 'ok');
+        $('importStatus').style.whiteSpace = 'pre-line';
+      } catch (err) {
+        status($('importStatus'), err.message, 'error');
+      } finally {
+        $('importBtn').disabled = false;
+      }
+    }
+
+    // ------------------------------------------------------------- LINE IN
+
+    let devices = [];
+    let lineIn = {};
+
+    function renderLineIn() {
+      const box = $('lineIn');
+      box.textContent = '';
+      devices.forEach(d => {
+        const m = lineIn[d.id] || {};
+        const select = el('select', { class: 'homey-form-select', 'aria-label': d.name });
+        select.appendChild(el('option', { value: '', text: t('settings.linein_plain') }));
+        devices.filter(x => x.id !== d.id).forEach(x => select.appendChild(el('option', { value: x.id, text: t('settings.linein_from', { name: x.name }) })));
+        select.value = m.from || '';
+        const source = devices.find(x => x.id === m.from);
+        const name = el('input', { type: 'text', value: m.name || '', placeholder: source ? source.name : t('settings.linein_name'), 'aria-label': t('settings.linein_name') });
+        name.hidden = !m.from;
+        select.addEventListener('change', () => {
+          if (select.value) lineIn[d.id] = { from: select.value, name: (lineIn[d.id] || {}).name || '' };
+          else delete lineIn[d.id];
+          saveLineIn();
+        });
+        name.addEventListener('change', () => {
+          if (lineIn[d.id]) lineIn[d.id].name = name.value.trim();
+          saveLineIn();
+        });
+        box.appendChild(el('div', { class: 'st' }, [
+          el('div', { class: 'body' }, [el('div', { class: 'name', text: d.name }), select, name]),
+        ]));
+      });
+    }
+
+    async function saveLineIn() {
+      try {
+        lineIn = await api('PUT', '/linein', { lineIn });
+        renderLineIn();
+        status($('lineStatus'), t('settings.saved'), 'ok');
+      } catch (err) {
+        status($('lineStatus'), err.message, 'error');
+      }
+    }
+
+    // ---------------------------------------------------------------- init
+
+    async function load() {
+      const [list, devs, lines] = await Promise.all([api('GET', '/stations'), api('GET', '/devices'), api('GET', '/linein').catch(() => ({}))]);
+      stations = list;
+      devices = devs;
+      lineIn = lines || {};
+      renderLineIn();
+      const select = $('device');
+      select.textContent = '';
+      devs.forEach(d => select.appendChild(el('option', { value: d.id, text: d.available ? d.name : `${d.name} (${t('settings.offline')})` })));
+      if (!devs.length) select.appendChild(el('option', { value: '', text: t('settings.no_device') }));
+      renderStations();
+    }
+
+    function onHomeyReady(Homey) {
+      H = Homey;
+      translate();
+      $('searchBtn').addEventListener('click', search);
+      $('query').addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
+      $('addBtn').addEventListener('click', () => {
+        const url = $('newUrl').value.trim();
+        if (!/^https?:\/\/\S+$/i.test(url)) {
+          status($('status'), t('settings.bad_url'), 'error');
+          return;
+        }
+        if (has(url)) {
+          status($('status'), t('settings.in_list'), 'error');
+          return;
+        }
+        add({ name: $('newName').value.trim(), url });
+        $('newName').value = '';
+        $('newUrl').value = '';
+      });
+      $('importBtn').addEventListener('click', importPresets);
+      load().catch(err => status($('status'), err.message, 'error')).finally(() => Homey.ready());
+    }
+  </script>
+</body>
+</html>

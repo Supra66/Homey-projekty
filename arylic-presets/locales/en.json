@@ -1,0 +1,97 @@
+{
+  "device": {
+    "name_suffix": "Presets"
+  },
+  "preset": {
+    "generic": "Preset __n__"
+  },
+  "errors": {
+    "invalid_ip": "Enter a valid IP address, e.g. 192.168.1.50",
+    "not_reachable": "The Arylic device at __address__ does not respond. Check that it is on and in the same network.",
+    "other_device": "That IP address belongs to a different device (__name__).",
+    "tcp_refused": "The Arylic device refused the control connection (port 8899). This model may not support network control.",
+    "tcp_busy": "The control connection (port 8899) was dropped – another app may be using it. Try again in a moment.",
+    "wake_failed": "The Arylic device did not wake up over the network. Wake it with its button or remote, or choose another way of switching off in the settings.",
+    "no_mcu_reply": "Port 8899 answers, but the device board returned no status. Switching off may not work – try 'Pause and mute'.",
+    "off_unreachable": "The Arylic device is switched off and not responding – presets will load after it is switched on.",
+    "unsupported_command": "This device does not support that command.",
+    "unknown_source": "Unknown input: __source__",
+    "group_same_device": "A device cannot join itself – pick another host device.",
+    "group_is_host": "This device hosts the group. Use \"Dissolve multiroom group\".",
+    "group_none": "The device is not in a multiroom group.",
+    "board_no_confirm": "The board did not confirm: __names__. This device probably does not support it.",
+    "no_stations": "My radio stations is empty. Add stations in the Arylic Plus app settings.",
+    "unknown_station": "This station is no longer in My radio stations.",
+    "device_missing": "Device not found."
+  },
+  "pair": {
+    "ip_entry": {
+      "title": "Find Arylic device",
+      "intro": "Leave the field empty to search the network automatically (can take up to 15 s), or enter the IP address of your Arylic device (shown in the 4STREAM app under device info).",
+      "label": "IP address (optional)",
+      "button": "Continue"
+    }
+  },
+  "board": {
+    "all_supported": "nothing – the board supports everything",
+    "bass": "bass",
+    "treble": "treble",
+    "mid": "mid",
+    "virtual_bass": "virtual bass",
+    "balance": "balance",
+    "max_volume": "max volume",
+    "fixed_volume": "fixed level",
+    "volume_step": "volume step",
+    "eq_enabled": "equalizer",
+    "crossfilter": "crossover",
+    "crossfilter_freq": "crossover frequency",
+    "led": "LED",
+    "beep": "key beep",
+    "power_on_source": "power-up input",
+    "mute_delay": "auto-mute",
+    "auto_switch": "input fallback",
+    "autoplay": "resume on power-up",
+    "standby_on_power": "standby on power"
+  },
+  "station": {
+    "none": "No stations yet – add them in the app settings"
+  },
+  "settings": {
+    "title": "My radio stations",
+    "intro": "Stations you want at hand. Every Arylic device shows them in its Radio station picker, in the Play a radio station flow card and to other apps. The order here is the order everywhere.",
+    "list": "List",
+    "test_on": "Try on device",
+    "empty": "Nothing here yet. Search for a station below, add one by hand or take over the presets of your devices.",
+    "search": "Find a station",
+    "search_hint": "The radio-browser.info catalogue, more than 50,000 internet radio stations. Search by name.",
+    "search_placeholder": "Station name",
+    "search_button": "Search",
+    "searching": "Searching…",
+    "nothing_found": "Nothing found. Try a shorter or different name.",
+    "manual": "Add by hand",
+    "name": "Name",
+    "url": "Stream address",
+    "add_button": "Add",
+    "import": "Take over presets",
+    "import_hint": "Adds the stations saved in the presets of all Arylic devices (only those whose stream address the device reports). Stations already in the list are not added again.",
+    "import_button": "Take over presets from devices",
+    "importing": "Reading presets…",
+    "imported": "Added __added__, the list has __total__.",
+    "import_device": "__usable__ of __presets__ presets usable",
+    "play": "Play",
+    "up": "Up",
+    "down": "Down",
+    "remove": "Remove",
+    "saved": "Saved",
+    "playing": "Playing: __name__",
+    "in_list": "In the list",
+    "no_device": "No device",
+    "offline": "unavailable",
+    "bad_url": "The stream address must start with http:// or https://",
+    "linein": "LINE IN from another Arylic",
+    "linein_hint": "When a device's LINE IN is fed by the output of another Arylic (a central radio, say), pick it here. The input then carries its name and the device shows what the other one plays (track, artist, cover).",
+    "linein_plain": "LINE IN: ordinary input",
+    "linein_from": "LINE IN = output of __name__",
+    "linein_name": "Input name"
+  }
+}

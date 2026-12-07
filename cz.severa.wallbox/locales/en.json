@@ -1,0 +1,36 @@
+{
+  "errors": {
+    "login": "Wallbox login failed. Check the e-mail and password in the device settings.",
+    "no_car": "No car is connected to the Wallbox.",
+    "rejected": "The Wallbox refused the command (no car connected, or the charger is locked).",
+    "current_range": "Charging current must be between __min__ and __max__ A.",
+    "login_rejected": "Wallbox rejected the login (HTTP __status__): __detail__. Check e-mail and password; an account created with Google/Apple sign-in has no Wallbox password.",
+    "login_other": "Could not reach the Wallbox login: __message__"
+  },
+  "warning": {
+    "offline": "The Wallbox is offline in the Wallbox cloud.",
+    "error": "The Wallbox reports an error.",
+    "updating": "The Wallbox is updating its firmware.",
+    "rate_limit": "Wallbox cloud: too many requests, polling slowed down for a while.",
+    "api": "Wallbox cloud is not responding, will retry."
+  },
+  "status": {
+    "ready": "Ready (no car)",
+    "charging": "Charging",
+    "discharging": "Discharging",
+    "paused": "Paused",
+    "scheduled": "Scheduled",
+    "waiting": "Waiting",
+    "waiting_car": "Waiting for car (finished)",
+    "queue_power_sharing": "Queued (Power Sharing)",
+    "queue_power_boost": "Queued (Power Boost)",
+    "queue_eco_smart": "Waiting for Eco-Smart",
+    "mid_error": "MID meter problem",
+    "locked": "Locked",
+    "locked_car": "Locked, car connected",
+    "updating": "Updating firmware",
+    "error": "Charger error",
+    "offline": "Charger offline",
+    "unknown": "Unknown"
+  }
+}

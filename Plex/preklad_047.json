@@ -1,0 +1,562 @@
+[
+ {
+  "ratingKey": "304490",
+  "section": "6",
+  "type": "episode",
+  "title": "Panika v parku",
+  "summary": "Zdá se, že někdo krade jídlo, které výzkumníci nechávají pokémonům v Cerisově parku. Aby viníka chytili, utáboří se tam Ash a Goh."
+ },
+ {
+  "ratingKey": "304491",
+  "section": "6",
+  "type": "episode",
+  "title": "Rakeťácká pohoda a klídek",
+  "summary": "Tým Raketa je poslán na dovolenou do regionu Sinnoh, ale jejich odpočinek přeruší příjezd Ashe a Goha, kteří hledají zvláštního pokémona."
+ },
+ {
+  "ratingKey": "304492",
+  "section": "6",
+  "type": "episode",
+  "title": "Shledání u zápasu",
+  "summary": "Ash a Goh míří do regionu Kalos, kde chce Goh chytat kaloské pokémony a Ash se zaměří na Bojový festival Světové korunovační série."
+ },
+ {
+  "ratingKey": "304493",
+  "section": "6",
+  "type": "episode",
+  "title": "Šplouch, skok a prásk za korunou",
+  "summary": "Goh přihlásí svého obřího Magikarpa do desátého ročníku Turnaje Magikarpů ve skoku do výšky. Pak s Ashem míří na ostrov Slowpoků v naději, že chytí Slowpoka."
+ },
+ {
+  "ratingKey": "304494",
+  "section": "6",
+  "type": "episode",
+  "title": "To zmákneme",
+  "summary": "Profesor Cerise dá Ashovi a Gohovi lístky na souboj mistrovské třídy Světové korunovační série v Galaru, kde se vyzyvatel Raihan utká se šampionem Leonem."
+ },
+ {
+  "ratingKey": "304495",
+  "section": "6",
+  "type": "episode",
+  "title": "Uplakaný Sobble",
+  "summary": "Sobble se připlíží k Ashovi a Gohovi, zatímco jedí v Pokémon centru ve Wyndonu. Aby ho chytili, musí sledovat stopu plačících lidí."
+ },
+ {
+  "ratingKey": "304496",
+  "section": "6",
+  "type": "episode",
+  "title": "Yamper má konkurenci",
+  "summary": "Yamper najde zraněného Pidova a přinese ho k rodině Cerisových, aby ho ošetřili, než dorazí jeho trenér. Yamper pak začne žárlit, protože Cerisovi věnují Pidovovi víc pozornosti než jemu. Chloe si vzpomene na dobu, kdy sama žárlila na Yampera, že dostává víc pozornosti než ona."
+ },
+ {
+  "ratingKey": "304497",
+  "section": "6",
+  "type": "episode",
+  "title": "Zrazený, zničený a ztrápený",
+  "summary": "Ash a Riolu jsou po posledním souboji Světové korunovační série v ráži a Pikachu žárlí! Když Ashova máma přijede na návštěvu, Pikachu ji následuje domů."
+ },
+ {
+  "ratingKey": "304498",
+  "section": "6",
+  "type": "episode",
+  "title": "Míra roztomilosti",
+  "summary": "Chloe požádá Ashe a Goha, aby zasáhli ve škole jejího mladšího bratra Parkera: jeho kamarádka Nami je smutná, protože ostatní děti říkají, že její Feebas není roztomilý."
+ },
+ {
+  "ratingKey": "304499",
+  "section": "6",
+  "type": "episode",
+  "title": "Zas a znova",
+  "summary": "Goh jede s rodiči na rodinnou dovolenou do regionu Johto. Při procházce lesem si vzpomene na setkání s jiným trenérem, se kterým se tam potkal před třemi lety."
+ },
+ {
+  "ratingKey": "304501",
+  "section": "6",
+  "type": "episode",
+  "title": "Samotářská a hrozivá",
+  "summary": "Ash cestuje do Saffronu utkat se se svým dalším soupeřem, ale když se dozví, že Mistr karate byl poražen, vyzve místo něj vítěze."
+ },
+ {
+  "ratingKey": "304502",
+  "section": "6",
+  "type": "episode",
+  "title": "Musím chytit... Co vlastně?",
+  "summary": "Goh se rozhodne chytit Pikachua a profesor Cerise mu řekne o hromadném výskytu Pikachuů v horách. Na lovu je však i Tým Raketa!"
+ },
+ {
+  "ratingKey": "304503",
+  "section": "6",
+  "type": "episode",
+  "title": "Zápasy v písečné bouři",
+  "summary": "Poté co se Ash utká s novými soupeři ve Světové korunovační sérii, míří výzkumníci z Cerisovy laboratoře do regionu Hoenn prozkoumat písečnou bouři."
+ },
+ {
+  "ratingKey": "304505",
+  "section": "6",
+  "type": "episode",
+  "title": "Obnovení a oživení",
+  "summary": "Ash a Goh s Chloe v závěsu navštíví Pewterské muzeum vědy. Goh míří na veřejné vykopávky, aby našel fosilního pokémona, ale je tam Tým Raketa!"
+ },
+ {
+  "ratingKey": "304506",
+  "section": "6",
+  "type": "episode",
+  "title": "Nerozhodný chapadlový zápas na stadionu",
+  "summary": "Goh a Ash cestují na stadion v Cianwoodu v regionu Johto, aby se Ash mohl utkat s Beou v odvetě Světové korunovační série."
+ },
+ {
+  "ratingKey": "304507",
+  "section": "6",
+  "type": "episode",
+  "title": "Třaskavý hromadný zápas",
+  "summary": "Když se horký den ve Vermilionu změní v bouřkový, mají Ash, Goh a profesor Cerise podezření, že někde poblíž je legendární ptačí pokémon Zapdos."
+ },
+ {
+  "ratingKey": "304508",
+  "section": "6",
+  "type": "episode",
+  "title": "Překlad Pikachu, hotovo!",
+  "summary": "Zatímco Meowth bojuje s nachlazením, Jessie a James procházejí video Ashova Pikachua. Při procházce lesem se Ash a Goh snaží pomoci divokému Marshtompovi."
+ },
+ {
+  "ratingKey": "304509",
+  "section": "6",
+  "type": "episode",
+  "title": "Meč a štít: Les odpočinku",
+  "summary": "Ash a Goh se vydávají do regionu Galar prozkoumat fenomén Dynamax. Během zpoždění vlaku potkají v tajemném lese podivné pokémony."
+ },
+ {
+  "ratingKey": "304510",
+  "section": "6",
+  "type": "episode",
+  "title": "Meč a štít: Nejtemnější den",
+  "summary": "Zatímco Goh a Sonia zkoumají Nejtemnější den v Turffieldu, Tým Raketa pronikne do Galarské elektrárny a míří tam i Ash s Leonem."
+ },
+ {
+  "ratingKey": "304511",
+  "section": "6",
+  "type": "episode",
+  "title": "Meč a štít: Odtud až k Eternatovi",
+  "summary": "Ash míří do Stow-on-Side za Sonií a Gohem, kteří dospějí k závěru, že Nejtemnější den je pokémon. V elektrárně se s ním Leon setká tváří v tvář."
+ },
+ {
+  "ratingKey": "304512",
+  "section": "6",
+  "type": "episode",
+  "title": "Meč a štít: Legendy se probouzejí",
+  "summary": "Na stadionu nestačí Leon ani Tým Raketa na Eternatuse. Ash se utká s předsedou Rosem, zatímco Goh bojuje s Oleanou, aby se probojovali dál a ukončili chaos."
+ },
+ {
+  "ratingKey": "304513",
+  "section": "6",
+  "type": "episode",
+  "title": "Ještě větší sousto, než jsme čekali",
+  "summary": "Když je na ostrově Cero zjištěna psychická energie, vyrážejí Ash a Goh v naději, že najdou Mewa. Když tam dorazí, potkají starého nepřítele: Mewtwa!"
+ },
+ {
+  "ratingKey": "304515",
+  "section": "6",
+  "type": "episode",
+  "title": "Skoro dokonalý... Jenom skoro",
+  "summary": "Na Gohově výherní cestě dorazí Ash a Goh do Castelie. Netuší, že na ně číhá Tým Raketa, aby unesl Pikachua!"
+ },
+ {
+  "ratingKey": "303111",
+  "section": "6",
+  "type": "episode",
+  "title": "Operation Atlantic",
+  "summary": "Podzim 1941. Posádka U 96 slaví v La Rochelle ve Francii poslední den na pevnině. Bujarost mužů není ničím jiným než strachem z další mise, která může být poslední. Válečný zpravodaj poručík Werner zdánlivé veselosti nerozumí, protože ještě nezná nelítostnou tvrdost války ve stísněné ponorce."
+ },
+ {
+  "ratingKey": "303112",
+  "section": "6",
+  "type": "episode",
+  "title": "On Search Course",
+  "summary": "Posádka se snaží splnit svou misi, která se ukazuje jako mimořádně obtížná."
+ },
+ {
+  "ratingKey": "303113",
+  "section": "6",
+  "type": "episode",
+  "title": "The First Attack",
+  "summary": "Ponorka už téměř čtyři týdny pluje jihozápadně od Irska a při prvním útoku na anglický konvoj ji torpédoborec drží pod vodou. Vybuchující hlubinné pumy uvrhnou posádku i ponorku do chaosu. „Starému“ se však podaří vymanévrovat U 96 z nebezpečné zóny. Poté se ponorka dostane do období bouří, které trvá přes tři týdny."
+ },
+ {
+  "ratingKey": "303114",
+  "section": "6",
+  "type": "episode",
+  "title": "Suicide Squad",
+  "summary": "U 96 narazí na konvoj a svými torpédy potopí tři nákladní lodě. Pak začíná čtyřiadvacetihodinové pronásledování ponorky dvěma torpédoborci, které shazují hlubinné pumy. „Starý“ se snaží uniknout v hloubce 230 metrů. Zdá se, že pro U 96 nastal konec."
+ },
+ {
+  "ratingKey": "303115",
+  "section": "6",
+  "type": "episode",
+  "title": "Because of",
+  "summary": "U 96 byla odvelena do Středomoří. Po doplnění zásob ve španělském Vigu začíná cesta ke Gibraltaru. Letecký útok během nočního plížení a křižující britské lodě donutí U 96 k vratkému ponoru – v hloubce 280 metrů ponorka narazí na dno oceánu…"
+ },
+ {
+  "ratingKey": "303116",
+  "section": "6",
+  "type": "episode",
+  "title": "In the Homeland",
+  "summary": "Těžce poškozená ponorka leží na dně oceánu v hloubce 280 metrů. Navzdory zdánlivě beznadějné situaci se posádka pustí do oprav a odváží se pokusit vynořit. Po mučivém napětí se U 96 konečně odlepí ode dna…"
+ },
+ {
+  "ratingKey": "331601",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 1",
+  "summary": "Na Bo-bae je bojující spisovatelka – a lidský elektrický vodič. Náhle narazí na Baek Ho-ranga, prvního člověka, který je vůči jejím jiskrám imunní."
+ },
+ {
+  "ratingKey": "331605",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 2",
+  "summary": "Když si Ho-rang uvědomí, že by Bo-baeiny podivné schopnosti mohly vyřešit potřeby baterie jeho srdce, pokusí se jí udělat nabídku, kterou nemůže odmítnout."
+ },
+ {
+  "ratingKey": "331606",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 3",
+  "summary": "Ho-rang a Bo-bae se stanou spolubydlícími a dají svému vztahu oficiální podobu. Podle smlouvy jdou kvůli Bo-baeinu výzkumu romantiky na první rande."
+ },
+ {
+  "ratingKey": "331607",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 4",
+  "summary": "Bo-bae se nakonec stane Ho-rangovou osobní asistentkou. Po napjatém narozeninovém obědě s rodinou je Ho-rang dojat Bo-baeiným prostým překvapením."
+ },
+ {
+  "ratingKey": "331608",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 5",
+  "summary": "Han Seol-hee přijde za Ho-rangem s nabídkou sňatku, ale on dá jasně najevo nezájem. Ji Eun-ho se mezitím snaží sblížit s Bo-bae."
+ },
+ {
+  "ratingKey": "331609",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 6",
+  "summary": "Bo-bae zaujme svými spisovatelskými schopnostmi, ale pohled na blízké pouto mezi Bo-bae a Eun-hem v Ho-rangovi zažehne žárlivé jiskry. Eun-ho učiní odvážný krok."
+ },
+ {
+  "ratingKey": "331610",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 7",
+  "summary": "Bo-bae se bojí, že ohrozí dalšího člověka, na kterém jí záleží, a drží si od Ho-ranga odstup. Intriky Do-yoona a Seol-hee vrcholí."
+ },
+ {
+  "ratingKey": "331611",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 8",
+  "summary": "Bo-bae a Ho-rang spolu konečně začnou chodit. Ho-rang se připravuje na oznámení svého nástupnictví – ale v den události po Bo-bae není ani stopy."
+ },
+ {
+  "ratingKey": "331612",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 9",
+  "summary": "Ho-rangův kolaps ho uvrhne do vážného nebezpečí – dokud v poslední chvíli nedorazí Bo-bae. Brzy však zjistí nebezpečnou pravdu o svých schopnostech."
+ },
+ {
+  "ratingKey": "331613",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 10",
+  "summary": "Když se Bo-bae dozví, že o své schopnosti možná přišla, přemýšlí, co to znamená pro ni – a pro její budoucnost s Ho-rangem. Dočká se její příběh nakonec šťastného konce?"
+ },
+ {
+  "ratingKey": "254926",
+  "section": "6",
+  "type": "episode",
+  "title": "Odcinek 1",
+  "summary": "Ve třech evropských městech jsou vyšetřovatelé Maria, Viktor a Serhij z různých policejních sborů stejně zmateni krutě zohavenými ženskými těly, z nichž každé bylo nalezeno s useknutou pravou paží."
+ },
+ {
+  "ratingKey": "254927",
+  "section": "6",
+  "type": "episode",
+  "title": "Odcinek 2",
+  "summary": "Vychází najevo spojitost mezi vraždami ve Varšavě a v Praze a Serhij začíná mít podezření, že zavražděná mladá žena je vzkazem místní mafii."
+ },
+ {
+  "ratingKey": "254928",
+  "section": "6",
+  "type": "episode",
+  "title": "Odcinek 3",
+  "summary": "Serhijovo podezření se zdá potvrzovat; Maria a Viktor shromažďují informace o zavražděné Veře Vitové a její kamarádce Lídě Beyerové."
+ },
+ {
+  "ratingKey": "254929",
+  "section": "6",
+  "type": "episode",
+  "title": "Odcinek 4",
+  "summary": "Mrtvá dívka v Oděse je identifikována jako mladá polská modelka Bożena Kaczmareková a ukazuje se, že Serhijovi je k ničemu, že zná jména svých mocných nepřátel."
+ },
+ {
+  "ratingKey": "254930",
+  "section": "6",
+  "type": "episode",
+  "title": "Odcinek 5",
+  "summary": "Spojitost mezi vraždami ve Varšavě, Praze a Oděse je pro vyšetřovatele zřejmá a Maria, Viktor a Serhij musí spolupracovat, aby pachatele usvědčili."
+ },
+ {
+  "ratingKey": "254931",
+  "section": "6",
+  "type": "episode",
+  "title": "Odcinek 6",
+  "summary": "Vyšetřování ve Varšavě, Praze a Oděse nikam nevede, dokud jim do sítě náhodou nevpluje malá ryba."
+ },
+ {
+  "ratingKey": "254932",
+  "section": "6",
+  "type": "episode",
+  "title": "Odcinek 7",
+  "summary": "Zatímco Maria ve Varšavě představuje potenciální klíčovou postavu v případu zavražděných modelek, otřese nejvyššími kruhy pražské společnosti sebevražda."
+ },
+ {
+  "ratingKey": "254933",
+  "section": "6",
+  "type": "episode",
+  "title": "Odcinek 8",
+  "summary": "Witold Bronisz je ve Varšavě opět podezřelý; Mariina pozornost se musí obrátit jinam; i Viktor dosáhne průlomu."
+ },
+ {
+  "ratingKey": "254934",
+  "section": "6",
+  "type": "episode",
+  "title": "Odcinek 9",
+  "summary": "Maria a Viktor si myslí, že se jejich vyšetřování blíží k závěru, ale vlivní nepřátelé zasadí Mariinu týmu zdrcující ránu."
+ },
+ {
+  "ratingKey": "254935",
+  "section": "6",
+  "type": "episode",
+  "title": "Odcinek 10",
+  "summary": "Při odpočinku doma otevře Maria jako Viktorova partnerka novou perspektivu. Když jí Serhij zavolá o pomoc, zjistí tři vyšetřovatelé, že jde o všechno."
+ },
+ {
+  "ratingKey": "270060",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 1",
+  "summary": "Polgar pozve Sokolíka do svého pořadu, kde Sokolík odhalí tajemnou fotografii neidentifikovaného ponořeného objektu, o kterém věří, že je mimozemský."
+ },
+ {
+  "ratingKey": "270061",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 2",
+  "summary": "Julia se trápí Sařinými hrůzami při náměsíčnosti a Polgar se setká s Josefem – farmářem z malého města, který tvrdí, že u svého domu viděl cizí bytosti."
+ },
+ {
+  "ratingKey": "270062",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 3",
+  "summary": "Wera cestuje do Truskasů, aby se Sokolíkovou pomocí vyfoukla Polgarovi horkou novinku přímo před nosem. Julia a Polgar odhalí šokujícího nového očitého svědka."
+ },
+ {
+  "ratingKey": "270063",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 4",
+  "summary": "Stát pořádá konferenci, na které má představit Polgarova zjištění, ale když Julia a Sara navštíví jezero, vyplave na povrch skrytá pravda o Antkově zmizení."
+ },
+ {
+  "ratingKey": "179357",
+  "section": "6",
+  "type": "episode",
+  "title": "Pilot",
+  "summary": "V Beacon Heights, zdánlivě dokonalém městě, se skupina tří vysokoškolských kamarádek potýká se stresem z toho, že jsou na sebe extrémně náročné. Po první vraždě ve městě se každá z Perfekcionistek skrývá za tajemství, lež a alibi."
+ },
+ {
+  "ratingKey": "179358",
+  "section": "6",
+  "type": "episode",
+  "title": "Sex, Lies and Alibis",
+  "summary": "Po Nolanově vraždě spojí Ava, Caitlin a Dylan síly, aby si na danou noc zajistili věrohodné alibi. Alison se střetne s Danou Bookerovou, novou šéfkou ostrahy BHU, která má podezření vůči Nolanově „dokonalé“ partě. A Mona začíná sklouzávat ke starým zvykům, zatímco zápasí s výčitkami svědomí."
+ },
+ {
+  "ratingKey": "179359",
+  "section": "6",
+  "type": "episode",
+  "title": "…If One of Them Is Dead",
+  "summary": "Perfekcionistky přeřadí ve vyšetřování na vyšší rychlost, když identifikují možného podezřelého z Nolanovy vraždy. Alison začíná zkoumat okolnosti záhadné sebevraždy Taylor Hotchkissové. A když vidí, jak Perfekcionistky žonglují s pátráním a náročnými studijními povinnostmi, rozhodne se využít svou minulost v Rosewoodu a provést je současnou situací jako mentorka."
+ },
+ {
+  "ratingKey": "179360",
+  "section": "6",
+  "type": "episode",
+  "title": "The Ghost Sonata",
+  "summary": "Alison pátrá po Taylor v domnění, že může být naživu a skrývat se. Caitlin, Ava a Dylan si uvědomí, že jejich nově nalezené skutečné přátelství ohrožují stále pohřbená tajemství, a zvažují, zda se jedna druhé svěřit. A Perfekcionistky se snaží utáhnout smyčku kolem podezřelého číslo jedna."
+ },
+ {
+  "ratingKey": "179361",
+  "section": "6",
+  "type": "episode",
+  "title": "The Patchwork Girl",
+  "summary": "Mona komunikuje s tajemným cizincem, který slibuje poznatky o Nolanově vraždě. Dylan se nedokáže soustředit na důležitý konkurz, protože ji rozptyluje vyšetřování Dany Bookerové. A plán Perfekcionistek očistit svá jména končí tragédií."
+ },
+ {
+  "ratingKey": "179362",
+  "section": "6",
+  "type": "episode",
+  "title": "Lost and Found",
+  "summary": "Když Alison zapojí Monu do vyšetřování Taylor, učiní Mona překvapivý objev. Při přípravách na školní módní přehlídku se Ava dostane do kontaktu se Zachem, spolužákem s nečekaným spojením s její minulostí. A Perfekcionistky se snaží vzpamatovat z nedávných událostí."
+ },
+ {
+  "ratingKey": "179363",
+  "section": "6",
+  "type": "episode",
+  "title": "Dead Week",
+  "summary": "Během Mrtvého týdne na BHU se Caitlin snaží dát do pořádku své studium a posunout vztah s Jeremym na vyšší úroveň. Ava se neochotně spojí se Zachem na školním úkolu a Dylanino poškození nervů ovlivní důležitý hudební projekt. Ali se dál sbližuje s Taylor, zatímco Mona pátrá, kdo jí nechal tajemný vzkaz."
+ },
+ {
+  "ratingKey": "179364",
+  "section": "6",
+  "type": "episode",
+  "title": "Hook, Line and Booker",
+  "summary": "Mona, Ali a Perfekcionistky vymyslí plán, jak obrátit karty proti Daně Bookerové. Ali a Mona každá zvlášť zjišťují, nakolik mohou Taylor jako člence týmu věřit. Caitlin je otřesená, když zjistí, že i Jeremy může mít svá tajemství."
+ },
+ {
+  "ratingKey": "179365",
+  "section": "6",
+  "type": "episode",
+  "title": "Lie Together, Die Together",
+  "summary": "V noci školního plesu je parta přesvědčená, že ví, kdo zabil Nolana, a vydá se to dokázat. Dana jim však dál komplikuje život tím, že odhalí zásadní tajemství mezi Perfekcionistkami."
+ },
+ {
+  "ratingKey": "179366",
+  "section": "6",
+  "type": "episode",
+  "title": "Enter the Professor",
+  "summary": "Po šokující události se Ali, Mona a Perfekcionistky snaží sebrat střípky svých životů. Vycházejí však najevo nové informace, kvůli kterým zpochybňují vše, co si myslely, že vědí."
+ },
+ {
+  "ratingKey": "285258",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 1",
+  "summary": "Přiznání sleduje policistu Steva Fulchera v podání Martina Freemana, který vede případ pohřešované dívky Sian. Seriál se zabývá mnoha životy, které zmizení zasáhlo, včetně dvou rodin i samotných policistů."
+ },
+ {
+  "ratingKey": "285259",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 2",
+  "summary": "Fulcher a jeho tým čelí možnosti, že za zmizením Sian O'Callaghanové by mohl stát vysoce postavený policista, který spáchal sebevraždu. Vynikající policejní práce však brzy ukáže na jednoznačného podezřelého: místního taxikáře."
+ },
+ {
+  "ratingKey": "285260",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 3",
+  "summary": "Vrchní komisař Steve Fulcher odveze hlavního podezřelého Christophera Halliwella na odlehlé místo, aby ho vyslechl ohledně zmizení Sian O'Callaghanové."
+ },
+ {
+  "ratingKey": "285261",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 4",
+  "summary": "Rodiny Sian a Becky zjišťují, že i přes přiznání Christophera Halliwella nebude získat spravedlnost pro jejich blízké jednoduché."
+ },
+ {
+  "ratingKey": "285262",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 5",
+  "summary": "Vrchní komisař Steve Fulcher je v médiích oslavován za vedení vyšetřování, při kterém byla nalezena nejen jedna, ale hned dvě těla obětí sériového vraha Christophera Halliwella. V zákulisí však čelí disciplinárnímu řízení."
+ },
+ {
+  "ratingKey": "285263",
+  "section": "6",
+  "type": "episode",
+  "title": "Díl 6",
+  "summary": "Karen nese svůj boj za spravedlnost až na Downing Street, ale bezvýsledně. Fulcherovo skandální jednání ho stojí kariéru. Poslední díl série."
+ },
+ {
+  "ratingKey": "323648",
+  "section": "6",
+  "type": "episode",
+  "title": "Tři oběti",
+  "summary": "Na začátku 90. let terorizuje Bratislavu brutální slovenský sériový vrah, který si vybírá ženy žijící samy v přízemních bytech. Zatímco se policie snaží pachatele identifikovat, jedinou použitelnou stopou je vrahova DNA zanechaná na místech činu."
+ },
+ {
+  "ratingKey": "324532",
+  "section": "6",
+  "type": "episode",
+  "title": "Pilot",
+  "summary": "Když je studentka vysokoškolského divadla záhadně nalezena mrtvá ve svém bytě ve výškové budově v New Yorku, Elsbeth okamžitě tuší nekalou hru a pouští se do souboje důvtipu s oblíbeným divadelním režisérem oběti Alexem Modarianem."
+ },
+ {
+  "ratingKey": "324533",
+  "section": "6",
+  "type": "episode",
+  "title": "A Classic New York Character",
+  "summary": "Poté co nenáviděná předsedkyně družstevní rady luxusní předválečné budovy spadne z balkonu a zemře, jsou Elsbeth a Kaya povolány na místo, aby hledaly stopu, a setkají se s Joann, vlivnou manhattanskou realitní makléřkou s obrovskými klienty a ještě většími tajemstvími."
+ },
+ {
+  "ratingKey": "324534",
+  "section": "6",
+  "type": "episode",
+  "title": "Reality Shock",
+  "summary": "Když je nepřehlédnutelná hvězda reality show nalezena mrtvá ve vaně, Elsbeth a Kaya vyšetřují okolnosti její smrti, aby zjistily, zda šlo o nehodu, nebo vraždu. Jak pronikají hlouběji do událostí kolem její smrti, setkají se se Skipem Masonem, náladovým producentem oblíbené reality show „Lavish Ladies“, který se stane hlavním podezřelým poté, co je obviněn, že kvůli „dobré televizi“ zachází do nebezpečných krajností."
+ },
+ {
+  "ratingKey": "324535",
+  "section": "6",
+  "type": "episode",
+  "title": "Love Knocked Off",
+  "summary": "Situace nabere smrtící směr, když elitní dohazovačka Margo Clarkeová zajde do krajnosti, aby její klientka z vyšší společnosti nezjistila pravdu o svém dokonalém novém manželovi. Když manžel zmizí, pověří kapitán Wagner vyšetřováním Elsbeth a Kayu."
+ },
+ {
+  "ratingKey": "324536",
+  "section": "6",
+  "type": "episode",
+  "title": "Ball Girl",
+  "summary": "Když světová tenisová jednička padne mrtvá na kurtu, zaměří se Elsbeth a Kaya na stoupající tenisovou hvězdu a jeho ctižádostivého otce a trenéra. Kapitán Wagner mezitím začíná tušit, že Elsbethin důvod pobytu v New Yorku sahá dál než k soudní dohodě."
+ },
+ {
+  "ratingKey": "324537",
+  "section": "6",
+  "type": "episode",
+  "title": "An Ear for an Ear",
+  "summary": "Poté co je nalezen mrtvý jeden z nejžádanějších plastických chirurgů v New Yorku, zaměří se Elsbeth na bývalou šéfovou oběti, doktorku Vanessu Holmesovou, o které věří, že má motivy hlubší než jen pod kůží. Kaya mezitím sleduje, kde se Elsbeth pohybuje, protože její vyšetřování kapitána Wagnera nabírá na obrátkách."
+ },
+ {
+  "ratingKey": "324538",
+  "section": "6",
+  "type": "episode",
+  "title": "Something Blue",
+  "summary": "Elsbeth tuší nekalou hru poté, co svatba v luxusním country klubu, pečlivě naplánovaná váženým, ale pochybným finančním poradcem Ashtonem Hayesem, skončí smrtí nešťastného ženicha v golfovém vozíku. Elsbeth navíc se starými přáteli plánuje kolaudační večírek."
+ },
+ {
+  "ratingKey": "324539",
+  "section": "6",
+  "type": "episode",
+  "title": "Artificial Genius",
+  "summary": "Elsbeth bojuje s umělou inteligencí, když Quinn, mladá ředitelka aplikace upozorňující na zločiny podle polohy, zavraždí novinářku a pomocí své aplikace svede úřady na falešnou stopu a vytvoří falešného vraha. Wagner mezitím kuje plán, jak se bránit vyšetřování ministerstva spravedlnosti."
+ },
+ {
+  "ratingKey": "324540",
+  "section": "6",
+  "type": "episode",
+  "title": "Sweet Justice",
+  "summary": "Charismatický majitel exkluzivního koktejlového baru si vyslechne, jak jeho oblíbená štamgastka mluví o nemilosrdné šikaně na vysoké škole, a rozhodne se ji pomstít, ale jeho touha po spravedlnosti vede ke smrtelné chybě a je na Elsbeth a Kaye, aby pospojovaly souvislosti. Poté co se Elsbeth a kapitán Wagner dozvědí, že vyšetřování ministerstva spravedlnosti je blízko obžalobě, spojí síly, aby odhalili skutečného zločince."
+ },
+ {
+  "ratingKey": "324541",
+  "section": "6",
+  "type": "episode",
+  "title": "A Fitting Finale",
+  "summary": "Když je uprostřed módní přehlídky zavražděn nesympatický módní fotograf, podezírají Elsbeth a tým, že vrahem je buď fotografova bývalá láska z vysoké školy a hlavní modelka přehlídky Nadine, nebo její žárlivý manžel."
+ }
+]

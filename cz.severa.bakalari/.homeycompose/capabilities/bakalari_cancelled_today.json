@@ -1,0 +1,12 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Cancelled today"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/cancelled_today.svg",
+  "decimals": 0,
+  "insights": false
+}

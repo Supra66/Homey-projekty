@@ -1,0 +1,1057 @@
+{
+  "id": "cz.severa.byd",
+  "version": "1.1.9",
+  "compatibility": ">=12.4.5",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "BYD Vehicle"
+  },
+  "description": {
+    "en": "Your BYD, charged and ready when you are."
+  },
+  "category": [
+    "energy"
+  ],
+  "tags": {
+    "en": [
+      "byd",
+      "electric car",
+      "ev",
+      "sealion",
+      "atto",
+      "seal",
+      "dolphin"
+    ]
+  },
+  "permissions": [
+    "homey:manager:geolocation"
+  ],
+  "brandColor": "#0E5B6F",
+  "author": {
+    "name": "Tomáš Severa"
+  },
+  "homeyCommunityTopicId": 161114,
+  "support": "https://community.homey.app/t/app-pro-byd-vehicle-unofficial-your-byd-electric-car-in-homey/161114",
+  "bugs": {
+    "url": "https://community.homey.app/t/app-pro-byd-vehicle-unofficial-your-byd-electric-car-in-homey/161114"
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "capabilities": {
+    "byd_range": {
+      "type": "number",
+      "title": {
+        "en": "Range"
+      },
+      "units": {
+        "en": "km"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/range.svg"
+    },
+    "byd_odometer": {
+      "type": "number",
+      "title": {
+        "en": "Odometer"
+      },
+      "units": {
+        "en": "km"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/odometer.svg"
+    },
+    "byd_time_to_full": {
+      "type": "number",
+      "title": {
+        "en": "Time to full"
+      },
+      "units": {
+        "en": "min"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false,
+      "icon": "/assets/capabilities/timer.svg"
+    },
+    "byd_battery_power": {
+      "type": "number",
+      "title": {
+        "en": "Battery power"
+      },
+      "units": {
+        "en": "W"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/power.svg"
+    },
+    "byd_tire_pressure": {
+      "type": "number",
+      "title": {
+        "en": "Tire pressure"
+      },
+      "units": {
+        "en": "bar"
+      },
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/tire.svg"
+    },
+    "byd_climate": {
+      "type": "boolean",
+      "title": {
+        "en": "Climate"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": true,
+      "icon": "/assets/capabilities/climate.svg"
+    },
+    "byd_online": {
+      "type": "boolean",
+      "title": {
+        "en": "Car awake"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false,
+      "icon": "/assets/capabilities/online.svg"
+    },
+    "byd_at_home": {
+      "type": "boolean",
+      "title": {
+        "en": "At home"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/home.svg"
+    },
+    "byd_location": {
+      "type": "string",
+      "title": {
+        "en": "Location"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/location.svg"
+    },
+    "byd_last_update": {
+      "type": "string",
+      "title": {
+        "en": "Last update"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/clock.svg"
+    },
+    "byd_fuel": {
+      "type": "number",
+      "title": {
+        "en": "Fuel"
+      },
+      "units": {
+        "en": "%"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/fuel.svg"
+    },
+    "byd_fuel_range": {
+      "type": "number",
+      "title": {
+        "en": "Fuel range"
+      },
+      "units": {
+        "en": "km"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/range.svg"
+    },
+    "byd_fuel_consumption": {
+      "type": "number",
+      "title": {
+        "en": "Fuel consumption last 50 km"
+      },
+      "units": {
+        "en": "L/100km"
+      },
+      "decimals": 1,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/fuel.svg"
+    },
+    "byd_fuel_consumption_avg": {
+      "type": "number",
+      "title": {
+        "en": "Average fuel consumption"
+      },
+      "units": {
+        "en": "L/100km"
+      },
+      "decimals": 1,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/fuel.svg"
+    }
+  },
+  "drivers": [
+    {
+      "id": "vehicle",
+      "name": {
+        "en": "BYD car"
+      },
+      "class": "car",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "energy": {
+        "electricCar": true
+      },
+      "capabilities": [
+        "measure_battery",
+        "ev_charging_state",
+        "byd_range",
+        "button.refresh",
+        "locked",
+        "byd_climate",
+        "target_temperature",
+        "measure_temperature",
+        "byd_time_to_full",
+        "byd_battery_power",
+        "alarm_generic.doors",
+        "alarm_generic.windows",
+        "byd_at_home",
+        "byd_location",
+        "byd_online",
+        "byd_odometer",
+        "byd_tire_pressure.fl",
+        "byd_tire_pressure.fr",
+        "byd_tire_pressure.rl",
+        "byd_tire_pressure.rr",
+        "byd_last_update"
+      ],
+      "capabilitiesOptions": {
+        "measure_battery": {
+          "title": {
+            "en": "Battery"
+          }
+        },
+        "target_temperature": {
+          "title": {
+            "en": "Climate temperature"
+          },
+          "min": 15,
+          "max": 31,
+          "step": 1,
+          "decimals": 0
+        },
+        "measure_temperature": {
+          "title": {
+            "en": "Interior temperature"
+          }
+        },
+        "locked": {
+          "title": {
+            "en": "Locked"
+          }
+        },
+        "alarm_generic.doors": {
+          "title": {
+            "en": "Door or trunk open"
+          }
+        },
+        "alarm_generic.windows": {
+          "title": {
+            "en": "Window open"
+          }
+        },
+        "byd_tire_pressure.fl": {
+          "title": {
+            "en": "Tire front left"
+          }
+        },
+        "byd_tire_pressure.fr": {
+          "title": {
+            "en": "Tire front right"
+          }
+        },
+        "byd_tire_pressure.rl": {
+          "title": {
+            "en": "Tire rear left"
+          }
+        },
+        "byd_tire_pressure.rr": {
+          "title": {
+            "en": "Tire rear right"
+          }
+        },
+        "button.refresh": {
+          "title": {
+            "en": "Refresh now"
+          }
+        }
+      },
+      "images": {
+        "small": "/drivers/vehicle/assets/images/small.png",
+        "large": "/drivers/vehicle/assets/images/large.png",
+        "xlarge": "/drivers/vehicle/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "login",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "prev": "login",
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "login"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Remote control"
+          },
+          "children": [
+            {
+              "id": "pin",
+              "type": "password",
+              "label": {
+                "en": "Control PIN"
+              },
+              "value": "",
+              "hint": {
+                "en": "The remote control PIN you set in the BYD app (Settings > Security). Needed for lock/unlock, climate, lights and windows. Several wrong attempts lock remote control for the rest of the day."
+              }
+            },
+            {
+              "id": "climate_duration",
+              "type": "dropdown",
+              "label": {
+                "en": "Climate run time"
+              },
+              "value": "10",
+              "hint": {
+                "en": "How long the climate runs when switched on from the device tile."
+              },
+              "values": [
+                {
+                  "id": "10",
+                  "label": {
+                    "en": "10 minutes"
+                  }
+                },
+                {
+                  "id": "15",
+                  "label": {
+                    "en": "15 minutes"
+                  }
+                },
+                {
+                  "id": "20",
+                  "label": {
+                    "en": "20 minutes"
+                  }
+                },
+                {
+                  "id": "25",
+                  "label": {
+                    "en": "25 minutes"
+                  }
+                },
+                {
+                  "id": "30",
+                  "label": {
+                    "en": "30 minutes"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Updates"
+          },
+          "children": [
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Update interval"
+              },
+              "value": 10,
+              "min": 5,
+              "max": 480,
+              "units": {
+                "en": "min"
+              },
+              "hint": {
+                "en": "How often the car status is requested. Every request can wake the car's telematics unit, so very short intervals drain the 12 V and traction battery. 10 minutes is a good balance."
+              }
+            },
+            {
+              "id": "poll_interval_charging",
+              "type": "number",
+              "label": {
+                "en": "Update interval while charging"
+              },
+              "value": 5,
+              "min": 5,
+              "max": 120,
+              "units": {
+                "en": "min"
+              }
+            },
+            {
+              "id": "gps_enabled",
+              "type": "checkbox",
+              "label": {
+                "en": "Read GPS position"
+              },
+              "value": true
+            },
+            {
+              "id": "home_radius",
+              "type": "number",
+              "label": {
+                "en": "Home radius"
+              },
+              "value": 200,
+              "min": 50,
+              "max": 5000,
+              "units": {
+                "en": "m"
+              },
+              "hint": {
+                "en": "The car counts as 'at home' when it is closer than this to the location of your Homey."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Vehicle"
+          },
+          "children": [
+            {
+              "id": "vin",
+              "type": "label",
+              "label": {
+                "en": "VIN"
+              },
+              "value": ""
+            },
+            {
+              "id": "model",
+              "type": "label",
+              "label": {
+                "en": "Model"
+              },
+              "value": ""
+            },
+            {
+              "id": "account",
+              "type": "label",
+              "label": {
+                "en": "BYD account"
+              },
+              "value": ""
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Diagnostics"
+          },
+          "children": [
+            {
+              "id": "diag_charging",
+              "type": "label",
+              "label": {
+                "en": "Last raw charging data"
+              },
+              "value": "",
+              "hint": {
+                "en": "Raw values from the BYD cloud at the last update. Useful when a status looks wrong."
+              }
+            },
+            {
+              "id": "diag_time",
+              "type": "label",
+              "label": {
+                "en": "Received"
+              },
+              "value": ""
+            },
+            {
+              "id": "diag_gps",
+              "type": "label",
+              "label": {
+                "en": "Last location update"
+              },
+              "value": "",
+              "hint": {
+                "en": "Result of the last GPS request: distance from home, or the error from the BYD cloud."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flow": {
+    "triggers": [
+      {
+        "id": "soc_below",
+        "title": {
+          "en": "Battery dropped below a level"
+        },
+        "titleFormatted": {
+          "en": "Battery dropped below [[threshold]] %"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "range",
+            "name": "threshold",
+            "title": {
+              "en": "Level"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "soc",
+            "type": "number",
+            "title": {
+              "en": "Battery %"
+            },
+            "example": 19
+          }
+        ]
+      },
+      {
+        "id": "soc_above",
+        "title": {
+          "en": "Battery rose above a level"
+        },
+        "titleFormatted": {
+          "en": "Battery rose above [[threshold]] %"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "range",
+            "name": "threshold",
+            "title": {
+              "en": "Level"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "soc",
+            "type": "number",
+            "title": {
+              "en": "Battery %"
+            },
+            "example": 81
+          }
+        ]
+      },
+      {
+        "id": "charging_started",
+        "title": {
+          "en": "Charging started"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "soc",
+            "type": "number",
+            "title": {
+              "en": "Battery %"
+            },
+            "example": 35
+          }
+        ]
+      },
+      {
+        "id": "charging_stopped",
+        "title": {
+          "en": "Charging stopped or finished"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "soc",
+            "type": "number",
+            "title": {
+              "en": "Battery %"
+            },
+            "example": 80
+          }
+        ]
+      },
+      {
+        "id": "plugged_in",
+        "title": {
+          "en": "Charging cable plugged in"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "soc",
+            "type": "number",
+            "title": {
+              "en": "Battery %"
+            },
+            "example": 42
+          }
+        ]
+      },
+      {
+        "id": "unplugged",
+        "title": {
+          "en": "Charging cable unplugged"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "soc",
+            "type": "number",
+            "title": {
+              "en": "Battery %"
+            },
+            "example": 80
+          }
+        ]
+      },
+      {
+        "id": "arrived_home",
+        "title": {
+          "en": "Car arrived home"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "left_home",
+        "title": {
+          "en": "Car left home"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "location_changed",
+        "title": {
+          "en": "Location changed"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "latitude",
+            "type": "number",
+            "title": {
+              "en": "Latitude"
+            },
+            "example": 50.32
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "title": {
+              "en": "Longitude"
+            },
+            "example": 12.73
+          },
+          {
+            "name": "distance_home",
+            "type": "number",
+            "title": {
+              "en": "Distance from home in km"
+            },
+            "example": 1.4
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "soc_above",
+        "title": {
+          "en": "Battery is !{{above|below}} a level"
+        },
+        "titleFormatted": {
+          "en": "Battery is !{{above|below}} [[threshold]] %"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "range",
+            "name": "threshold",
+            "title": {
+              "en": "Level"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "label": "%"
+          }
+        ]
+      },
+      {
+        "id": "is_charging",
+        "title": {
+          "en": "Is !{{|not}} charging"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "is_plugged_in",
+        "title": {
+          "en": "Charging cable is !{{|not}} plugged in"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "is_at_home",
+        "title": {
+          "en": "Car is !{{|not}} at home"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "is_awake",
+        "title": {
+          "en": "Car is !{{awake|asleep}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "refresh",
+        "title": {
+          "en": "Refresh status now"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "start_climate",
+        "title": {
+          "en": "Start climate"
+        },
+        "titleFormatted": {
+          "en": "Start climate at [[temperature]] °C for [[duration]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "range",
+            "name": "temperature",
+            "title": {
+              "en": "Temperature"
+            },
+            "min": 15,
+            "max": 31,
+            "step": 1,
+            "label": " °C"
+          },
+          {
+            "type": "dropdown",
+            "name": "duration",
+            "title": {
+              "en": "Duration"
+            },
+            "values": [
+              {
+                "id": "10",
+                "label": {
+                  "en": "10 minutes"
+                }
+              },
+              {
+                "id": "15",
+                "label": {
+                  "en": "15 minutes"
+                }
+              },
+              {
+                "id": "20",
+                "label": {
+                  "en": "20 minutes"
+                }
+              },
+              {
+                "id": "25",
+                "label": {
+                  "en": "25 minutes"
+                }
+              },
+              {
+                "id": "30",
+                "label": {
+                  "en": "30 minutes"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stop_climate",
+        "title": {
+          "en": "Stop climate"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "flash_lights",
+        "title": {
+          "en": "Flash the lights"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "find_car",
+        "title": {
+          "en": "Find the car"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "hint": {
+          "en": "Sounds the horn and flashes the lights so you can find the car."
+        }
+      },
+      {
+        "id": "close_windows",
+        "title": {
+          "en": "Close all windows"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "start_charging",
+        "title": {
+          "en": "Start charging"
+        },
+        "hint": {
+          "en": "Starts charging when the charging cable is plugged in. Tested on a BYD Sealion 7."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "stop_charging",
+        "title": {
+          "en": "Stop charging"
+        },
+        "hint": {
+          "en": "Stops charging while the charging cable is plugged in. Tested on a BYD Sealion 7."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      }
+    ]
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "Joel Kåberg, pyBYD and hass-byd-vehicle"
+      },
+      {
+        "name": "TA2k, ioBroker.byd"
+      }
+    ]
+  }
+}

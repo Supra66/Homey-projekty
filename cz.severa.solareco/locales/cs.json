@@ -1,0 +1,28 @@
+{
+  "pair": {
+    "title": "Připojení regulátoru",
+    "intro": "Zadej IP adresu WiFi modulu regulátoru SolarEco. Data se čtou přímo v domácí síti z portu 8899, bez cloudu.",
+    "host": "IP adresa",
+    "port": "Port",
+    "connect": "Připojit",
+    "discover": "Vyhledat v síti",
+    "discovering": "Hledám WiFi moduly v síti…",
+    "discover_none": "Žádný modul se neozval. Zadej IP adresu ručně (najdeš ji v routeru).",
+    "discover_found": "Nalezené moduly (klepnutím vybereš):",
+    "connecting": "Připojuji a čekám na data z regulátoru…",
+    "connected": "Spojení funguje.",
+    "today": "dnes",
+    "error_no_host": "Zadej IP adresu WiFi modulu.",
+    "error_connect": "Nepodařilo se načíst data z __endpoint__ (__error__). Zkontroluj IP adresu a port. Regulátor posílá data jen při výrobě, v noci bývá vypnutý.",
+    "device_name": "Solární ohřev vody"
+  },
+  "device": {
+    "no_host": "Není nastavená IP adresa WiFi modulu.",
+    "unreachable": "WiFi modul na __endpoint__ neodpovídá.",
+    "state_connected": "Připojeno",
+    "state_error": "Chyba"
+  },
+  "settings": {
+    "invalid_host": "Neplatná IP adresa."
+  }
+}

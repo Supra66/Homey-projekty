@@ -1,0 +1,132 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Wallbox status",
+    "de": "Wallbox-Status"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/status.svg",
+  "values": [
+    {
+      "id": "ready",
+      "title": {
+        "en": "Ready (no car)",
+        "de": "Bereit (kein Auto)"
+      }
+    },
+    {
+      "id": "charging",
+      "title": {
+        "en": "Charging",
+        "de": "Lädt"
+      }
+    },
+    {
+      "id": "discharging",
+      "title": {
+        "en": "Discharging",
+        "de": "Entlädt"
+      }
+    },
+    {
+      "id": "paused",
+      "title": {
+        "en": "Paused",
+        "de": "Pausiert"
+      }
+    },
+    {
+      "id": "scheduled",
+      "title": {
+        "en": "Scheduled",
+        "de": "Geplant"
+      }
+    },
+    {
+      "id": "waiting",
+      "title": {
+        "en": "Waiting",
+        "de": "Wartet"
+      }
+    },
+    {
+      "id": "waiting_car",
+      "title": {
+        "en": "Waiting for car (finished)",
+        "de": "Wartet auf Auto (fertig)"
+      }
+    },
+    {
+      "id": "queue_power_sharing",
+      "title": {
+        "en": "Queued (Power Sharing)",
+        "de": "Warteschlange (Power Sharing)"
+      }
+    },
+    {
+      "id": "queue_power_boost",
+      "title": {
+        "en": "Queued (Power Boost)",
+        "de": "Warteschlange (Power Boost)"
+      }
+    },
+    {
+      "id": "queue_eco_smart",
+      "title": {
+        "en": "Waiting for Eco-Smart",
+        "de": "Wartet auf Eco-Smart"
+      }
+    },
+    {
+      "id": "mid_error",
+      "title": {
+        "en": "MID meter problem",
+        "de": "Problem mit MID-Zähler"
+      }
+    },
+    {
+      "id": "locked",
+      "title": {
+        "en": "Locked",
+        "de": "Gesperrt"
+      }
+    },
+    {
+      "id": "locked_car",
+      "title": {
+        "en": "Locked, car connected",
+        "de": "Gesperrt, Auto verbunden"
+      }
+    },
+    {
+      "id": "updating",
+      "title": {
+        "en": "Updating firmware",
+        "de": "Firmware-Update"
+      }
+    },
+    {
+      "id": "error",
+      "title": {
+        "en": "Charger error",
+        "de": "Störung"
+      }
+    },
+    {
+      "id": "offline",
+      "title": {
+        "en": "Charger offline",
+        "de": "Wallbox offline"
+      }
+    },
+    {
+      "id": "unknown",
+      "title": {
+        "en": "Unknown",
+        "de": "Unbekannt"
+      }
+    }
+  ]
+}

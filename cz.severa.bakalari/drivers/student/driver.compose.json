@@ -1,0 +1,58 @@
+{
+  "name": {
+    "en": "Student"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "bakalari_next_lesson",
+    "bakalari_lessons_today",
+    "bakalari_school_start",
+    "bakalari_school_end",
+    "bakalari_cancelled_today",
+    "bakalari_lessons_tomorrow",
+    "bakalari_tomorrow_start",
+    "bakalari_cancelled_tomorrow",
+    "bakalari_average",
+    "bakalari_last_mark",
+    "bakalari_unread_messages",
+    "bakalari_open_homework",
+    "bakalari_summary_today",
+    "bakalari_summary_next"
+  ],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "login",
+      "navigation": {
+        "next": "list_devices"
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "prev": "login",
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "repair": [
+    {
+      "id": "login"
+    }
+  ]
+}

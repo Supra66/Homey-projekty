@@ -1,0 +1,11 @@
+{
+  "name": "cz.severa.wallbox",
+  "version": "1.0.1",
+  "private": true,
+  "main": "app.js",
+  "scripts": {
+    "test": "node test/run.js && node test/api.js"
+  },
+  "license": "GPL-3.0",
+  "dependencies": {}
+}

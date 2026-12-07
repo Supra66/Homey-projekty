@@ -1,0 +1,29 @@
+{
+  "id": "cz.severa.wallbox",
+  "version": "1.0.1",
+  "compatibility": ">=12.4.5",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Wallbox Pulsar"
+  },
+  "description": {
+    "en": "Your Wallbox Pulsar Max in Homey, with reliable car plugged-in detection",
+    "de": "Deine Wallbox Pulsar Max in Homey, mit zuverlässiger Erkennung des angeschlossenen Autos"
+  },
+  "category": [
+    "energy"
+  ],
+  "permissions": [],
+  "brandColor": "#0E8F7E",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Tomáš Severa"
+  }
+}

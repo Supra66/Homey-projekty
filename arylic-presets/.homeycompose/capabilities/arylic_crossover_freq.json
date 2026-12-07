@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Crossover frequency",
+    "de": "Trennfrequenz",
+    "cs": "Dělicí frekvence"
+  },
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "uiComponent": "slider",
+  "min": 50,
+  "max": 300,
+  "step": 5,
+  "decimals": 0,
+  "units": {
+    "en": "Hz"
+  },
+  "icon": "/assets/tone.svg"
+}

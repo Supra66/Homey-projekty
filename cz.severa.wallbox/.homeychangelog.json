@@ -1,0 +1,10 @@
+{
+  "1.0.0": {
+    "en": "First version: Wallbox Pulsar Max with reliable car plugged-in detection",
+    "de": "Erste Version: Wallbox Pulsar Max mit zuverlässiger Erkennung des angeschlossenen Autos"
+  },
+  "1.0.1": {
+    "en": "Login fix: accented characters in the password, clearer login errors",
+    "de": "Anmeldung: Umlaute/Akzente im Passwort, klarere Fehlermeldungen"
+  }
+}

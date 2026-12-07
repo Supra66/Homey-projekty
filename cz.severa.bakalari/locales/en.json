@@ -1,0 +1,21 @@
+{
+  "pair": {
+    "title": "Log in to Bakaláři",
+    "intro": "Use the same login as on your school's Bakaláři website. Add each child separately.",
+    "url": "School Bakaláři address",
+    "url_hint": "Copy it from the browser, e.g. https://bakalari.skola.cz or https://www.skola.cz/bakaweb",
+    "username": "Username",
+    "password": "Password",
+    "login": "Log in",
+    "repair_title": "Update Bakaláři login",
+    "missing": "Fill in the address, username and password.",
+    "not_logged_in": "Log in first."
+  },
+  "error": {
+    "auth": "Login failed: wrong username or password.",
+    "url": "No Bakaláři found at this address. Use the address where you log in to Bakaláři.",
+    "network": "The school server could not be reached. Check the address and try again.",
+    "auth_device": "Login to Bakaláři failed. Use Repair to enter the login again.",
+    "partial": "Some data could not be loaded: __modules__"
+  }
+}

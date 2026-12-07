@@ -1,0 +1,71 @@
+{
+  "id": "cz.severa.arylicpresets",
+  "version": "2.4.3",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Arylic Plus",
+    "cs": "Arylic Plus",
+    "de": "Arylic Plus"
+  },
+  "description": {
+    "en": "Full local control of Arylic / Up2Stream (A31) devices",
+    "cs": "Plné místní ovládání přístrojů Arylic / Up2Stream (A31)",
+    "de": "Volle lokale Steuerung von Arylic / Up2Stream (A31) Geräten"
+  },
+  "category": [
+    "music"
+  ],
+  "permissions": [],
+  "brandColor": "#2B6CB0",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Tomáš Severa",
+    "email": "tom.supra66@gmail.com"
+  },
+  "api": {
+    "getStations": {
+      "method": "GET",
+      "path": "/stations"
+    },
+    "putStations": {
+      "method": "PUT",
+      "path": "/stations"
+    },
+    "search": {
+      "method": "GET",
+      "path": "/search"
+    },
+    "importPresets": {
+      "method": "POST",
+      "path": "/import"
+    },
+    "getDevices": {
+      "method": "GET",
+      "path": "/devices"
+    },
+    "test": {
+      "method": "POST",
+      "path": "/test"
+    },
+    "getLineIn": {
+      "method": "GET",
+      "path": "/linein"
+    },
+    "putLineIn": {
+      "method": "PUT",
+      "path": "/linein"
+    },
+    "getDiag": {
+      "method": "GET",
+      "path": "/diag"
+    }
+  }
+}

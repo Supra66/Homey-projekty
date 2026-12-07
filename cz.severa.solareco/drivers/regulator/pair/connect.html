@@ -1,0 +1,110 @@
+<style>
+  .se-intro { margin-bottom: 1em; line-height: 1.4; }
+  .se-row { display: flex; gap: 0.6em; }
+  .se-row .homey-form-group:first-child { flex: 3; }
+  .se-row .homey-form-group:last-child { flex: 1; }
+  .se-found { display: flex; flex-wrap: wrap; gap: 0.4em; margin: 0.4em 0 1em; }
+  .se-chip { border: 1px solid #ccc; border-radius: 1em; padding: 0.25em 0.8em; background: transparent; cursor: pointer; font-size: 0.9em; }
+  .se-status { margin-top: 1em; min-height: 3em; line-height: 1.4; white-space: pre-line; }
+  .se-status.error { color: #d32f2f; }
+  .se-status.ok { color: #2e7d32; }
+  .se-buttons { display: flex; flex-direction: column; gap: 0.6em; margin-top: 1em; }
+</style>
+
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="pair.title"></h1>
+  <p class="homey-subtitle se-intro" data-i18n="pair.intro"></p>
+</header>
+
+<form class="homey-form" id="se-form" onsubmit="return false;">
+  <div class="se-row">
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="se-host" data-i18n="pair.host"></label>
+      <input class="homey-form-input" id="se-host" type="text" placeholder="192.168.0.101" autocomplete="off" />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="se-port" data-i18n="pair.port"></label>
+      <input class="homey-form-input" id="se-port" type="number" value="8899" min="1" max="65535" />
+    </div>
+  </div>
+  <div class="se-found" id="se-found"></div>
+
+  <div class="se-buttons">
+    <button class="homey-button-primary-full" id="se-connect" data-i18n="pair.connect"></button>
+    <button class="homey-button-secondary-full" id="se-discover" data-i18n="pair.discover"></button>
+  </div>
+
+  <div class="se-status" id="se-status"></div>
+</form>
+
+<script type="text/javascript">
+  (function () {
+    var hostEl = document.getElementById('se-host');
+    var portEl = document.getElementById('se-port');
+    var statusEl = document.getElementById('se-status');
+    var foundEl = document.getElementById('se-found');
+    var connectBtn = document.getElementById('se-connect');
+    var discoverBtn = document.getElementById('se-discover');
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = Homey.__(el.getAttribute('data-i18n'));
+    });
+
+    function status(text, cls) {
+      statusEl.textContent = text || '';
+      statusEl.className = 'se-status' + (cls ? ' ' + cls : '');
+    }
+
+    function busy(on) {
+      connectBtn.disabled = on;
+      discoverBtn.disabled = on;
+    }
+
+    discoverBtn.addEventListener('click', function () {
+      busy(true);
+      status(Homey.__('pair.discovering'));
+      foundEl.innerHTML = '';
+      Homey.emit('discover', {}).then(function (modules) {
+        busy(false);
+        if (!modules || !modules.length) {
+          status(Homey.__('pair.discover_none'));
+          return;
+        }
+        status(Homey.__('pair.discover_found'));
+        modules.forEach(function (m) {
+          var chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'se-chip';
+          chip.textContent = m.host + (m.model ? ' (' + m.model + ')' : '');
+          chip.addEventListener('click', function () { hostEl.value = m.host; });
+          foundEl.appendChild(chip);
+        });
+        if (!hostEl.value) hostEl.value = modules[0].host;
+      }).catch(function (err) {
+        busy(false);
+        status(err.message || String(err), 'error');
+      });
+    });
+
+    connectBtn.addEventListener('click', function () {
+      var host = hostEl.value.trim();
+      var port = parseInt(portEl.value, 10) || 8899;
+      if (!host) {
+        status(Homey.__('pair.error_no_host'), 'error');
+        return;
+      }
+      busy(true);
+      status(Homey.__('pair.connecting'));
+      Homey.emit('test_connection', { host: host, port: port }).then(function (data) {
+        var parts = [data.power + ' W', data.voltage + ' V'];
+        if (typeof data.temperature === 'number') parts.push(data.temperature + ' °C');
+        if (typeof data.energyWh === 'number') parts.push(Homey.__('pair.today') + ' ' + data.energyWh + ' Wh');
+        status(Homey.__('pair.connected') + '\n' + parts.join(' · '), 'ok');
+        setTimeout(function () { Homey.showView('list_devices'); }, 1500);
+      }).catch(function (err) {
+        busy(false);
+        status(err.message || String(err), 'error');
+      });
+    });
+  })();
+</script>

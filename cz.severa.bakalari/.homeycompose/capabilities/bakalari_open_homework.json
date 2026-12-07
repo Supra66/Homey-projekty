@@ -1,0 +1,12 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Open homework"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/open_homework.svg",
+  "decimals": 0,
+  "insights": false
+}

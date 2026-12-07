@@ -1,0 +1,7 @@
+node_modules/
+.homeybuild/
+*.zip
+env.json
+*.log
+__pycache__/
+kontrola_dilu_cache/

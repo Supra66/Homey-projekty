@@ -1,0 +1,34 @@
+{
+  "id": "button_pressed",
+  "title": {
+    "en": "Na panelu bylo stisknuto tlačítko"
+  },
+  "titleFormatted": {
+    "en": "Na panelu bylo stisknuto tlačítko [[button]]"
+  },
+  "hint": {
+    "en": "Tlačítka přidáš v nastavení aplikace Nástěnné panely (dlaždice „Tlačítko pro flow“). Sem dej, co má tlačítko udělat, třeba zapnout TV přes SofaBaton."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "button",
+      "title": { "en": "Tlačítko" },
+      "placeholder": { "en": "Vyber tlačítko" }
+    }
+  ],
+  "tokens": [
+    {
+      "type": "string",
+      "name": "button",
+      "title": { "en": "Tlačítko" },
+      "example": { "en": "Televize" }
+    },
+    {
+      "type": "string",
+      "name": "panel",
+      "title": { "en": "Panel" },
+      "example": { "en": "Panel kuchyn" }
+    }
+  ]
+}

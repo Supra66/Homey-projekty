@@ -1,0 +1,298 @@
+{
+  "triggers": [
+    {
+      "id": "car_plugged_in",
+      "title": {
+        "en": "The car was plugged in",
+        "de": "Auto wurde eingesteckt"
+      },
+      "hint": {
+        "en": "Fires whenever the Wallbox sees a car connected, whatever it does next (charge, wait, pause, schedule, locked).",
+        "de": "Wird ausgelöst, sobald die Wallbox ein verbundenes Auto erkennt, egal was danach passiert."
+      }
+    },
+    {
+      "id": "car_unplugged",
+      "title": {
+        "en": "The car was unplugged",
+        "de": "Auto wurde ausgesteckt"
+      }
+    },
+    {
+      "id": "charging_finished",
+      "title": {
+        "en": "Charging finished (car stopped taking power)",
+        "de": "Laden beendet (Auto nimmt keinen Strom mehr)"
+      },
+      "tokens": [
+        {
+          "name": "session_energy",
+          "type": "number",
+          "title": {
+            "en": "Session energy (kWh)",
+            "de": "Sitzungsenergie (kWh)"
+          },
+          "example": 12.4
+        }
+      ]
+    },
+    {
+      "id": "wallbox_status_changed",
+      "title": {
+        "en": "The Wallbox status changed",
+        "de": "Wallbox-Status hat sich geändert"
+      },
+      "tokens": [
+        {
+          "name": "status",
+          "type": "string",
+          "title": {
+            "en": "Status",
+            "de": "Status"
+          },
+          "example": {
+            "en": "Charging",
+            "de": "Lädt"
+          }
+        },
+        {
+          "name": "status_code",
+          "type": "number",
+          "title": {
+            "en": "Status code",
+            "de": "Statuscode"
+          },
+          "example": 194
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "car_is_connected",
+      "title": {
+        "en": "The car is connected",
+        "de": "Auto ist verbunden"
+      },
+      "titleFormatted": {
+        "en": "The car !{{is|isn't}} connected",
+        "de": "Auto !{{ist|ist nicht}} verbunden"
+      }
+    },
+    {
+      "id": "wallbox_status_is",
+      "title": {
+        "en": "The Wallbox status is",
+        "de": "Wallbox-Status ist"
+      },
+      "titleFormatted": {
+        "en": "The Wallbox status !{{is|isn't}} [[status]]",
+        "de": "Wallbox-Status !{{ist|ist nicht}} [[status]]"
+      },
+      "args": [
+        {
+          "name": "status",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "ready",
+              "title": {
+                "en": "Ready (no car)",
+                "de": "Bereit (kein Auto)"
+              }
+            },
+            {
+              "id": "charging",
+              "title": {
+                "en": "Charging",
+                "de": "Lädt"
+              }
+            },
+            {
+              "id": "discharging",
+              "title": {
+                "en": "Discharging",
+                "de": "Entlädt"
+              }
+            },
+            {
+              "id": "paused",
+              "title": {
+                "en": "Paused",
+                "de": "Pausiert"
+              }
+            },
+            {
+              "id": "scheduled",
+              "title": {
+                "en": "Scheduled",
+                "de": "Geplant"
+              }
+            },
+            {
+              "id": "waiting",
+              "title": {
+                "en": "Waiting",
+                "de": "Wartet"
+              }
+            },
+            {
+              "id": "waiting_car",
+              "title": {
+                "en": "Waiting for car (finished)",
+                "de": "Wartet auf Auto (fertig)"
+              }
+            },
+            {
+              "id": "queue_power_sharing",
+              "title": {
+                "en": "Queued (Power Sharing)",
+                "de": "Warteschlange (Power Sharing)"
+              }
+            },
+            {
+              "id": "queue_power_boost",
+              "title": {
+                "en": "Queued (Power Boost)",
+                "de": "Warteschlange (Power Boost)"
+              }
+            },
+            {
+              "id": "queue_eco_smart",
+              "title": {
+                "en": "Waiting for Eco-Smart",
+                "de": "Wartet auf Eco-Smart"
+              }
+            },
+            {
+              "id": "mid_error",
+              "title": {
+                "en": "MID meter problem",
+                "de": "Problem mit MID-Zähler"
+              }
+            },
+            {
+              "id": "locked",
+              "title": {
+                "en": "Locked",
+                "de": "Gesperrt"
+              }
+            },
+            {
+              "id": "locked_car",
+              "title": {
+                "en": "Locked, car connected",
+                "de": "Gesperrt, Auto verbunden"
+              }
+            },
+            {
+              "id": "updating",
+              "title": {
+                "en": "Updating firmware",
+                "de": "Firmware-Update"
+              }
+            },
+            {
+              "id": "error",
+              "title": {
+                "en": "Charger error",
+                "de": "Störung"
+              }
+            },
+            {
+              "id": "offline",
+              "title": {
+                "en": "Charger offline",
+                "de": "Wallbox offline"
+              }
+            },
+            {
+              "id": "unknown",
+              "title": {
+                "en": "Unknown",
+                "de": "Unbekannt"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "set_charge_current",
+      "title": {
+        "en": "Set charging current",
+        "de": "Ladestrom einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set charging current to [[current]] A",
+        "de": "Ladestrom auf [[current]] A setzen"
+      },
+      "args": [
+        {
+          "name": "current",
+          "type": "number",
+          "min": 6,
+          "max": 32,
+          "step": 1,
+          "placeholder": {
+            "en": "16",
+            "de": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_eco_smart",
+      "title": {
+        "en": "Set Eco-Smart",
+        "de": "Eco-Smart einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set Eco-Smart to [[mode]]",
+        "de": "Eco-Smart auf [[mode]] setzen"
+      },
+      "hint": {
+        "en": "Needs a Wallbox power meter for solar charging.",
+        "de": "Benötigt einen Wallbox-Energiezähler für Solarladen."
+      },
+      "args": [
+        {
+          "name": "mode",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off",
+                "de": "Aus"
+              }
+            },
+            {
+              "id": "eco",
+              "title": {
+                "en": "Eco mode",
+                "de": "Eco-Modus"
+              }
+            },
+            {
+              "id": "full_solar",
+              "title": {
+                "en": "Full solar",
+                "de": "Nur Solar"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refresh_status",
+      "title": {
+        "en": "Refresh status now",
+        "de": "Status jetzt aktualisieren"
+      }
+    }
+  ]
+}

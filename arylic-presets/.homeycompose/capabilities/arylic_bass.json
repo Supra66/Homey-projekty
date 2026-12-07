@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Bass",
+    "de": "Bass",
+    "cs": "Basy"
+  },
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "uiComponent": "slider",
+  "min": -10,
+  "max": 10,
+  "step": 1,
+  "decimals": 0,
+  "icon": "/assets/tone.svg"
+}

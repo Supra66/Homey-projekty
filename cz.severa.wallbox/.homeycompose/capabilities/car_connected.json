@@ -1,0 +1,20 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Car connected",
+    "de": "Auto verbunden"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/car.svg",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Car plugged in",
+    "de": "Auto eingesteckt"
+  },
+  "insightsTitleFalse": {
+    "en": "Car unplugged",
+    "de": "Auto ausgesteckt"
+  }
+}

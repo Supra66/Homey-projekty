@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    .status { margin: 0 0 18px; padding: 12px 14px; border-radius: 10px; background: rgba(0, 0, 0, 0.05); line-height: 1.5; }
+    .status a { word-break: break-all; }
+    .err { color: #d32f2f; font-weight: 600; }
+    .muted { opacity: 0.65; font-size: 13px; }
+    .saved { color: #16924f; margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <header class="homey-header">
+    <h1 class="homey-title">Stránka pro lednici</h1>
+    <p class="homey-subtitle">Rozvrh, úkoly a upozornění obou dětí na jedné stránce, volitelně střídané se stránkou PoGo.</p>
+  </header>
+
+  <div class="status" id="status">Zjišťuji stav…</div>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend">Nastavení</legend>
+    <div class="homey-form-group">
+      <label class="homey-form-checkbox">
+        <input class="homey-form-checkbox-input" id="enabled" type="checkbox" />
+        <span class="homey-form-checkbox-checkmark"></span>
+        <span class="homey-form-checkbox-text">Stránka zapnutá</span>
+      </label>
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="port">Port (výchozí 8766, PoGo má 8765)</label>
+      <input class="homey-form-input" id="port" type="number" min="1024" max="65535" />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="theme">Vzhled</label>
+      <select class="homey-form-select" id="theme">
+        <option value="dark">Tmavý</option>
+        <option value="light">Světlý</option>
+        <option value="auto">Automaticky (20:00–6:00 tmavý)</option>
+      </select>
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="layout">Střídání (/stridani)</label>
+      <select class="homey-form-select" id="layout">
+        <option value="per_student">Každé dítě na vlastní stránce, pak druhá stránka</option>
+        <option value="together">Obě děti na jedné stránce, pak druhá stránka</option>
+      </select>
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="seconds">Střídání – sekund na každou stránku</label>
+      <input class="homey-form-input" id="seconds" type="number" min="10" max="600" />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="url">Druhá stránka pro střídání</label>
+      <input class="homey-form-input" id="url" type="text" placeholder="prázdné = stránka PoGo na tomto Homey" />
+      <p class="muted" id="url-hint"></p>
+    </div>
+  </fieldset>
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend">Předčítání po částech</legend>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="cps">Rychlost řeči – znaků za sekundu</label>
+      <input class="homey-form-input" id="cps" type="number" min="5" max="30" />
+      <p class="muted">Delší texty (tlačítko „Read out…“) jdou do reproduktoru po částech max. 200 znaků. Když další část skočí do předchozí, číslo snižte; když jsou mezi částmi dlouhé pauzy, zvyšte. Výchozí 13.</p>
+    </div>
+  </fieldset>
+  <button class="homey-button-primary-full" id="save">Uložit</button>
+  <span class="saved" id="saved"></span>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      function $(id) { return document.getElementById(id); }
+      function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+      function showStatus() {
+        Homey.get('status_dashboard', function (err, st) {
+          if (err || !st) { $('status').innerHTML = 'Stav zatím není k dispozici.'; return; }
+          if (!st.enabled) { $('status').innerHTML = '<span class="muted">Stránka je vypnutá.</span>'; return; }
+          if (!st.running) { $('status').innerHTML = '<span class="err">Stránka neběží: ' + esc(st.error) + '</span>'; return; }
+          $('status').innerHTML =
+            '<b>Jen Bakaláři:</b> <a href="' + esc(st.url) + '" target="_blank">' + esc(st.url) + '</a><br>' +
+            '<b>Střídání s PoGo:</b> <a href="' + esc(st.rotateUrl) + '" target="_blank">' + esc(st.rotateUrl) + '</a><br>' +
+            '<span class="muted">Na lednici otevři aplikaci Internet a ulož si adresu pro střídání do záložek. Funguje jen v domácí síti.</span>';
+          $('url-hint').innerHTML = 'Výchozí: ' + esc(st.pogoDefault);
+        });
+      }
+
+      Homey.get('dashboard_enabled', function (e, v) { $('enabled').checked = v !== false; });
+      Homey.get('dashboard_port', function (e, v) { $('port').value = v || 8766; });
+      Homey.get('dashboard_theme', function (e, v) { $('theme').value = v || 'dark'; });
+      Homey.get('rotate_page_seconds', function (e, v) { $('seconds').value = v || 30; });
+      Homey.get('rotate_layout', function (e, v) { $('layout').value = v === 'together' ? 'together' : 'per_student'; });
+      Homey.get('rotate_url', function (e, v) { $('url').value = v || ''; });
+      Homey.get('speech_cps', function (e, v) { $('cps').value = v || 13; });
+      showStatus();
+      Homey.on('settings.set', function (key) { if (key === 'status_dashboard') showStatus(); });
+
+      $('save').addEventListener('click', function () {
+        var port = parseInt($('port').value, 10) || 8766;
+        var seconds = parseInt($('seconds').value, 10) || 30;
+        Homey.set('dashboard_theme', $('theme').value);
+        Homey.set('rotate_page_seconds', Math.min(600, Math.max(10, seconds)));
+        Homey.set('rotate_layout', $('layout').value);
+        Homey.set('rotate_url', $('url').value.trim());
+        Homey.set('speech_cps', Math.min(30, Math.max(5, parseInt($('cps').value, 10) || 13)));
+        Homey.set('dashboard_port', Math.min(65535, Math.max(1024, port)));
+        Homey.set('dashboard_enabled', $('enabled').checked, function () {
+          $('saved').innerHTML = 'Uloženo';
+          setTimeout(function () { $('saved').innerHTML = ''; }, 2500);
+        });
+      });
+
+      Homey.ready();
+    }
+  </script>
+</body>
+</html>

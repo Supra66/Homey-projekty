@@ -1,0 +1,397 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "cz.severa.panely",
+  "version": "1.24.1",
+  "compatibility": ">=12.9.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Nástěnné panely"
+  },
+  "description": {
+    "en": "Dotykové panely openHASP na zdi jako ovladač Homey: světla a skupiny světel s jasem a barvami, spínače, termostaty, čidla, rádio a tlačítka pro flow"
+  },
+  "category": [
+    "tools"
+  ],
+  "permissions": [
+    "homey:manager:api",
+    "homey:manager:geolocation"
+  ],
+  "brandColor": "#E8A33D",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Tomáš Severa",
+    "email": "tom.supra66@gmail.com"
+  },
+  "api": {
+    "getState": {
+      "method": "GET",
+      "path": "/state"
+    },
+    "getLights": {
+      "method": "GET",
+      "path": "/lights"
+    },
+    "putPanel": {
+      "method": "PUT",
+      "path": "/panel/:node"
+    },
+    "postRedraw": {
+      "method": "POST",
+      "path": "/panel/:node/redraw"
+    },
+    "postIdentify": {
+      "method": "POST",
+      "path": "/panel/:node/identify"
+    },
+    "putBroker": {
+      "method": "PUT",
+      "path": "/broker"
+    },
+    "getLog": {
+      "method": "GET",
+      "path": "/log"
+    },
+    "postPlay": {
+      "method": "POST",
+      "path": "/panel/:node/play"
+    },
+    "getFlows": {
+      "method": "GET",
+      "path": "/flows"
+    },
+    "putCamEvent": {
+      "method": "PUT",
+      "path": "/camevent/:kind"
+    },
+    "postCamEventTest": {
+      "method": "POST",
+      "path": "/camevent/:kind/test"
+    },
+    "putWeather": {
+      "method": "PUT",
+      "path": "/weather"
+    },
+    "putOptions": {
+      "method": "PUT",
+      "path": "/options"
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "button_pressed",
+        "title": {
+          "en": "Na panelu bylo stisknuto tlačítko"
+        },
+        "titleFormatted": {
+          "en": "Na panelu bylo stisknuto tlačítko [[button]]"
+        },
+        "hint": {
+          "en": "Tlačítka přidáš v nastavení aplikace Nástěnné panely (dlaždice „Tlačítko pro flow“). Sem dej, co má tlačítko udělat, třeba zapnout TV přes SofaBaton."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "button",
+            "title": {
+              "en": "Tlačítko"
+            },
+            "placeholder": {
+              "en": "Vyber tlačítko"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "type": "string",
+            "name": "button",
+            "title": {
+              "en": "Tlačítko"
+            },
+            "example": {
+              "en": "Televize"
+            }
+          },
+          {
+            "type": "string",
+            "name": "panel",
+            "title": {
+              "en": "Panel"
+            },
+            "example": {
+              "en": "Panel kuchyn"
+            }
+          }
+        ]
+      },
+      {
+        "id": "panel_ok",
+        "title": {
+          "en": "Panel zase funguje"
+        },
+        "hint": {
+          "en": "Panel, který byl zamrzlý nebo offline, zase odpovídá."
+        },
+        "tokens": [
+          {
+            "type": "string",
+            "name": "panel",
+            "title": {
+              "en": "Panel"
+            },
+            "example": {
+              "en": "Panel wc"
+            }
+          },
+          {
+            "type": "string",
+            "name": "problem",
+            "title": {
+              "en": "Co se stalo"
+            },
+            "example": {
+              "en": "zase reaguje"
+            }
+          }
+        ]
+      },
+      {
+        "id": "panel_problem",
+        "title": {
+          "en": "Panel přestal fungovat"
+        },
+        "hint": {
+          "en": "Aplikace panely hlídá: panel, který zamrzl (nereaguje, i když je připojený), nebo je déle než 5 minut offline. Sem dej upozornění, třeba push na telefon."
+        },
+        "tokens": [
+          {
+            "type": "string",
+            "name": "panel",
+            "title": {
+              "en": "Panel"
+            },
+            "example": {
+              "en": "Panel wc"
+            }
+          },
+          {
+            "type": "string",
+            "name": "problem",
+            "title": {
+              "en": "Co se děje"
+            },
+            "example": {
+              "en": "zamrzl a nereaguje – odpoj ho na chvíli od napájení"
+            }
+          }
+        ]
+      },
+      {
+        "id": "radio_on_speaker",
+        "title": {
+          "en": "Panel pouští rádio na reproduktoru"
+        },
+        "titleFormatted": {
+          "en": "Panel pouští rádio na [[speaker]]"
+        },
+        "hint": {
+          "en": "Pro panel, který hraje přes Echo nebo reproduktor Google. Aplikace nesmí spouštět karty jiných aplikací, proto rádio pustí tenhle flow: u Echa karta „Přehrát [[Název pro Alexu]] na TuneIn“, u Googlu „Cast audio URL [[Adresa streamu]]“."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "speaker",
+            "title": {
+              "en": "Reproduktor"
+            },
+            "placeholder": {
+              "en": "Vyber Echo nebo reproduktor Google"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "type": "string",
+            "name": "station",
+            "title": {
+              "en": "Rádio"
+            },
+            "example": {
+              "en": "Evropa 2 - Flashback"
+            }
+          },
+          {
+            "type": "string",
+            "name": "search",
+            "title": {
+              "en": "Název pro Alexu"
+            },
+            "example": {
+              "en": "Evropa 2 Flashback"
+            }
+          },
+          {
+            "type": "string",
+            "name": "url",
+            "title": {
+              "en": "Adresa streamu"
+            },
+            "example": {
+              "en": "https://ice.impuls.cz/impuls.mp3"
+            }
+          },
+          {
+            "type": "string",
+            "name": "panel",
+            "title": {
+              "en": "Panel"
+            },
+            "example": {
+              "en": "loznice"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "show_camera",
+        "title": {
+          "en": "Ukázat kameru na všech panelech"
+        },
+        "titleFormatted": {
+          "en": "Ukázat [[camera]] na všech panelech na [[seconds]] s s nadpisem [[text]]"
+        },
+        "hint": {
+          "en": "Panely se probudí, ukážou obraz z kamery (snímek se po pár sekundách obnoví) a pak se vrátí, kde byly. Dotyk obraz zavře."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "camera",
+            "title": {
+              "en": "Kamera"
+            },
+            "placeholder": {
+              "en": "Vyber kameru"
+            }
+          },
+          {
+            "type": "number",
+            "name": "seconds",
+            "title": {
+              "en": "Sekund"
+            },
+            "min": 5,
+            "max": 120,
+            "step": 1,
+            "placeholder": {
+              "en": "10"
+            }
+          },
+          {
+            "type": "text",
+            "name": "text",
+            "title": {
+              "en": "Nadpis"
+            },
+            "placeholder": {
+              "en": "Někdo zvoní"
+            },
+            "required": false
+          }
+        ]
+      },
+      {
+        "id": "panel_wake",
+        "title": {
+          "en": "Probudit obrazovku"
+        },
+        "hint": {
+          "en": "Rozsvítí obrazovku panelu, jako by se jí někdo dotkl. Hodí se třeba při pohybu nebo otevření dveří. Panel zase sám zhasne podle nastavení openHASP."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=panel"
+          }
+        ]
+      },
+      {
+        "id": "panel_sleep",
+        "title": {
+          "en": "Uspat obrazovku"
+        },
+        "hint": {
+          "en": "Hned ztlumí a zhasne obrazovku panelu. Dotykem se zase probudí."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=panel"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Nástěnný panel"
+      },
+      "class": "other",
+      "capabilities": [
+        "onoff",
+        "dim"
+      ],
+      "capabilitiesOptions": {
+        "onoff": {
+          "title": {
+            "en": "Obrazovka"
+          }
+        },
+        "dim": {
+          "title": {
+            "en": "Jas obrazovky"
+          },
+          "min": 0.01
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/panel/assets/images/small.png",
+        "large": "/drivers/panel/assets/images/large.png",
+        "xlarge": "/drivers/panel/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "panel"
+    }
+  ]
+}

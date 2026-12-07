@@ -1,0 +1,85 @@
+{
+  "_popis": "Panel jidelna, stránka Světla po instalaci 1.23.2 (Zhasnout dům = 56 světel ze seznamu; except = zahrada, BYD stání, Káď, šuplíky, vánoční oblouky, ventilátor WC). Stránky Hudba a Počasí zůstávají.",
+  "page1": {
+    "name": "Světla",
+    "tiles": [
+      {
+        "type": "device",
+        "id": "6c421d2c-b378-4ef9-9a74-e7e98b1f65cf",
+        "label": "Stůl"
+      },
+      {
+        "type": "device",
+        "id": "dec6ad0b-662b-4b3e-b43b-9b0282d29334",
+        "label": "U dveří"
+      },
+      {
+        "type": "group",
+        "id": "gjidden",
+        "name": "Denní bílá 100 %",
+        "ids": [
+          "6c421d2c-b378-4ef9-9a74-e7e98b1f65cf",
+          "dec6ad0b-662b-4b3e-b43b-9b0282d29334"
+        ],
+        "mode": "scene",
+        "level": 1,
+        "white": "day"
+      },
+      {
+        "type": "group",
+        "id": "gjidtep",
+        "name": "Teplá bílá 15 %",
+        "ids": [
+          "6c421d2c-b378-4ef9-9a74-e7e98b1f65cf",
+          "dec6ad0b-662b-4b3e-b43b-9b0282d29334"
+        ],
+        "mode": "scene",
+        "level": 0.15,
+        "white": "warm"
+      },
+      {
+        "type": "button",
+        "id": "bjidosv",
+        "name": "Osvěžovač",
+        "icon": "fan",
+        "stateId": "574ba23c-9e21-4711-9f0c-2e264c973350"
+      },
+      {
+        "type": "device",
+        "id": "10647e81-b96e-42d0-8bf3-8fa108b4c913",
+        "label": "Lucerny"
+      },
+      {
+        "type": "device",
+        "id": "067c2ba5-fc11-4e5a-8a2a-058ed8ec0eea",
+        "caps": [
+          "measure_temperature"
+        ],
+        "label": "Venku"
+      },
+      {
+        "type": "alloff",
+        "scope": "home",
+        "except": [
+          "0da52343-5ab8-4b77-973a-5c18efd39791",
+          "2bf1ae91-cc23-4735-9bdb-dccff54f4226",
+          "463cccfc-5a41-4df9-997f-59acc15abc48",
+          "4f28e76a-6382-4995-b794-31a6ebd6fc88",
+          "54c9fe45-6345-48ce-8c82-622e18630598",
+          "6f6fcf8d-6485-4792-8714-f0ed717af51e",
+          "74dafb19-2d1f-40d7-940b-7400e00ffbae",
+          "771df9ec-cb92-4fc6-a8bc-da4bba1e2be3",
+          "806caa12-9cfb-48e4-80ea-e59dcc69f023",
+          "84986a60-0231-4620-8f16-d41dad81a71e",
+          "98eba179-c82f-4f0b-99cc-013e4c1ee505",
+          "9ca8abc8-f037-4d2c-898d-f797f663eea4",
+          "a9e710ca-a903-4cb0-9769-f304e19814a3",
+          "aaf46722-1b8d-4e9c-ba02-79c0188001e4",
+          "b2141df6-707b-47f3-a053-918a3a12e85c",
+          "c88ef60d-7880-4324-9282-fc48574c73eb",
+          "d0cfc512-a764-4693-8a7f-8c68f5494d56"
+        ]
+      }
+    ]
+  }
+}

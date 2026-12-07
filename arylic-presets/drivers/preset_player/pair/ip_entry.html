@@ -1,0 +1,53 @@
+<style>
+  .ap-intro { margin-bottom: 1.5em; line-height: 1.4; }
+  .ap-actions { margin-top: 1.5em; }
+</style>
+
+<p class="ap-intro" id="ap-intro"></p>
+
+<form class="homey-form" id="ap-form" onsubmit="return false;">
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="ap-ip" id="ap-label"></label>
+    <input class="homey-form-input" id="ap-ip" type="text" inputmode="decimal"
+           autocomplete="off" placeholder="192.168.1.50" />
+  </div>
+  <div class="ap-actions">
+    <button class="homey-button-primary-full" id="ap-next" type="submit"></button>
+  </div>
+</form>
+
+<script type="text/javascript">
+  (function () {
+    var intro = document.getElementById('ap-intro');
+    var label = document.getElementById('ap-label');
+    var input = document.getElementById('ap-ip');
+    var button = document.getElementById('ap-next');
+    var form = document.getElementById('ap-form');
+
+    Homey.setTitle(Homey.__('pair.ip_entry.title'));
+    intro.textContent = Homey.__('pair.ip_entry.intro');
+    label.textContent = Homey.__('pair.ip_entry.label');
+    button.textContent = Homey.__('pair.ip_entry.button');
+
+    var busy = false;
+    form.addEventListener('submit', function () {
+      if (busy) return;
+      busy = true;
+      button.classList.add('is-loading');
+      button.disabled = true;
+
+      Homey.emit('set_ip', input.value.trim())
+        .then(function () {
+          Homey.showView('list_devices');
+        })
+        .catch(function (err) {
+          Homey.alert((err && err.message) || String(err), 'error');
+        })
+        .then(function () {
+          busy = false;
+          button.classList.remove('is-loading');
+          button.disabled = false;
+        });
+    });
+  })();
+</script>
